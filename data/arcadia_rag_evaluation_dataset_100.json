@@ -1,0 +1,3236 @@
+{
+  "evaluation_dataset_name": "Arcadia RAG Evaluation Dataset",
+  "version": "1.0.0",
+  "language": "ko",
+  "source_knowledge_dataset": {
+    "file": "arcadia_character_knowledge_dataset_100.json",
+    "dataset_name": "아르카디아 세계관 가상 캐릭터 지식 데이터셋",
+    "dataset_version": "1.0.0",
+    "character_count": 100,
+    "document_unit": "캐릭터 1명당 JSON 객체 1개를 하나의 검색 문서로 취급하는 것을 기준으로 함."
+  },
+  "summary": {
+    "total_questions": 100,
+    "answerable_questions": 90,
+    "unanswerable_questions": 10,
+    "question_type_counts": {
+      "single_character": 25,
+      "relationship": 20,
+      "multi_hop": 20,
+      "organization_region": 15,
+      "compound": 10,
+      "unanswerable": 10
+    }
+  },
+  "evaluation_protocol": {
+    "primary_retrieval_k": 5,
+    "recommended_additional_k": [
+      3,
+      10
+    ],
+    "retrieval_metrics": [
+      "Recall@K",
+      "Precision@K",
+      "MRR",
+      "nDCG@K"
+    ],
+    "ragas_metrics": [
+      "Faithfulness",
+      "Answer Relevancy",
+      "Context Precision",
+      "Context Recall"
+    ],
+    "ragas_fields": [
+      "user_input",
+      "response",
+      "retrieved_contexts",
+      "reference",
+      "reference_contexts"
+    ],
+    "ir_relevance_grades": {
+      "0": "관련 없음",
+      "1": "간접적으로 유용한 보조 근거",
+      "2": "질문에 직접 답하거나 정답 도출에 필요한 핵심 근거"
+    },
+    "scoring_rules": [
+      "각 answerable 질문은 reference_document_ids 및 relevant_documents를 qrels(정답 문서 판정표)로 사용한다.",
+      "현재 gold 문서는 모두 직접 관련 문서로 relevance_grade=2로 지정했다. 검색 결과의 순위에 따라 Recall@K, Precision@K, MRR, nDCG@K를 계산한다.",
+      "unanswerable 10개는 정답 문서가 없으므로 Recall@K, Precision@K, MRR, nDCG@K 및 기본 RAGAS 평균에서 제외하고, 별도의 답변 거부/환각 방지 평가에 사용한다.",
+      "RAGAS 평가 실행 후 각 질문의 response와 retrieved_contexts를 채운다. retrieved_document_ids는 검색 결과 문서 ID를 순위 순서대로 기록한다.",
+      "RAGAS의 Context Precision/Recall은 RAGAS 버전과 선택한 metric 구현의 요구 필드를 확인한 뒤 실행한다. reference_contexts는 원문 근거를 보존하기 위한 gold context다.",
+      "검색 전략 비교(Vector, BM25, Hybrid 등)에서는 동일한 질문, 동일한 문서 단위, 동일한 K 및 동일한 임베딩/인덱스 조건을 유지한다."
+    ],
+    "aggregation": "전체 answerable 90개 평균과 question_type별 평균을 모두 보고한다. 가능하면 질문별 점수와 bootstrap 95% 신뢰구간도 함께 보관한다."
+  },
+  "source_data_quality_notes": [
+    "원본 Knowledge Dataset에서 CH013(도린)-CH016(셀린) 관계 레코드의 설명은 도린과 브람(CH017)의 협력을 언급해 대상 ID와 설명이 일치하지 않는다. 이 관계는 평가 질문의 정답 근거로 사용하지 않았다.",
+    "원본 Knowledge Dataset에서 CH084(에녹)-CH091(하나) 관계 레코드의 설명은 에녹과 이사벨(CH031)의 협력을 언급해 대상 ID와 설명이 일치하지 않는다. 이 관계는 평가 질문의 정답 근거로 사용하지 않았다.",
+    "위 관계 오류가 검색 품질 평가에 영향을 주지 않도록 해당 오류 관계를 정답으로 삼는 질문은 제외했다. 최종 프로젝트 평가 전에 원본 Knowledge Dataset의 관계 레코드도 정정하는 것이 좋다."
+  ],
+  "questions": [
+    {
+      "question_id": "Q001",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "아린의 직업과 대표적인 전투 능력은 무엇인가?",
+      "reference": "아린은 마도검사이며, 화염 마법과 검술을 결합한 홍염검을 사용한다.",
+      "reference_contexts": [
+        "아린은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 마도검사이다. 나이는 25세이며 백월 기사단에 소속되어 있다. 변방 마을 출신으로 마물 습격 때 세리아에게 구조된 뒤 기사단에 입단했다. 성격은 침착하지만 실패를 오래 곱씹는다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 화염 마법과 검술을 결합한 홍염검이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 아린과 세리아는 서로 사랑하는 연인이다. 세리아가 과거 아린을 구한 일을 계기로 가까워졌으며 서로의 독립적인 선택을 존중한다. 미레나는 아린에게 마력 제어와 전술 판단을 가르친 스승이다. 에단과 아린은 여러 원정에서 함께한 전우이며 서로의 판단을 신뢰한다."
+      ],
+      "reference_document_ids": [
+        "CH001"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH001",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q002",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "세리아는 과거 어떤 신분이었으며, 이후 무엇을 위해 힘썼는가?",
+      "reference": "세리아는 귀족가의 후계자였으나 정치적 거래를 거부했고, 평민 병사들의 처우 개선에 힘썼다.",
+      "reference_contexts": [
+        "세리아은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 성광 치유사이다. 나이는 27세이며 백월 기사단에 소속되어 있다. 귀족가 후계자였으나 정치적 거래를 거부하고 평민 병사의 처우 개선에 힘쓴다. 성격은 다정하고 단호하며 타인의 고통을 외면하지 못한다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 상처 봉합과 독 정화이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 아린과 세리아는 서로 사랑하는 연인이다. 세리아가 과거 아린을 구한 일을 계기로 가까워졌으며 서로의 독립적인 선택을 존중한다."
+      ],
+      "reference_document_ids": [
+        "CH002"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH002",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q003",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "카엘이 과거 명령을 어긴 이유는 무엇인가?",
+      "reference": "카엘은 민간인을 구하기 위해 명령을 어긴 전력이 있다.",
+      "reference_contexts": [
+        "카엘은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 검술 교관이다. 나이는 31세이며 백월 기사단에 소속되어 있다. 가난한 병사 집안의 장남으로 민간인을 구하려 명령을 어긴 전력이 있다. 성격은 무뚝뚝하고 원칙적이며 약자에게 약하다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 반격 검술과 방패 없는 근접전이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 카엘은 이안의 형이다. 이안은 형을 존경하지만 자신만의 정찰 방식으로 인정받고 싶어 한다. 로웬과 카엘은 훈련 방식은 다르지만 서로의 검술을 인정하는 라이벌이다."
+      ],
+      "reference_document_ids": [
+        "CH003"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH003",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q004",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "이안이 정면 승부보다 재능을 보이는 분야는 무엇인가?",
+      "reference": "이안은 정면 승부보다 정찰과 정보 수집에 재능이 있으며, 흔적 추적과 바람 도약을 활용한다.",
+      "reference_contexts": [
+        "이안은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 정찰 기사이다. 나이는 24세이며 백월 기사단에 소속되어 있다. 카엘의 동생으로 정면 승부보다 정찰과 정보 수집에 재능이 있다. 성격은 호기심이 많고 말이 빠르며 독립심이 강하다 외형은 활동하기 편한 가죽 장비를 착용하고 몸 곳곳에 작은 흉터가 있다. 주요 능력은 흔적 추적과 바람 도약이다. 다만 직접적인 근접 전투에는 상대적으로 취약하다. 현재의 목표는 과거 사건의 진실을 밝혀 피해를 입은 사람들의 명예를 회복하는 것 대표 소지품은 중요한 장소와 인물의 이름을 적은 접이식 수첩이다. 인물 관계: 카엘은 이안의 형이다. 이안은 형을 존경하지만 자신만의 정찰 방식으로 인정받고 싶어 한다."
+      ],
+      "reference_document_ids": [
+        "CH004"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH004",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q005",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "미레나가 전문적으로 다루는 마법 전술 능력은 무엇인가?",
+      "reference": "미레나는 전장 결계와 마력 흐름 분석을 전문적으로 다룬다.",
+      "reference_contexts": [
+        "미레나은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 마법 전술관이다. 나이는 46세이며 백월 기사단에 소속되어 있다. 민간인 희생을 낳은 왕실 마법 실험을 폭로한 뒤 기사단으로 옮겼다. 성격은 냉철하고 분석적이며 제자에게 엄격하다 외형은 밝은 색 천과 개인적인 장신구를 즐겨 사용하며 표정 변화가 풍부하다. 주요 능력은 전장 결계와 마력 흐름 분석이다. 다만 넓은 지역을 대상으로 능력을 쓰면 집중력이 급격히 저하된다. 현재의 목표는 잃어버린 가족 또는 동료에 관한 단서를 찾아 관계를 회복하는 것 대표 소지품은 직접 손질한 도구 또는 무기와 작은 수리 키트이다. 인물 관계: 미레나는 아린에게 마력 제어와 전술 판단을 가르친 스승이다."
+      ],
+      "reference_document_ids": [
+        "CH005"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH005",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q006",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "백월 기사단에서 보급 책임을 맡은 인물은 누구이며, 어떤 경험을 바탕으로 일하는가?",
+      "reference": "에단은 보급 책임관이다. 상단 출신으로 전쟁 중 보급로를 지킨 경험을 살려 병참을 담당한다.",
+      "reference_contexts": [
+        "에단은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 보급 책임관이다. 나이는 34세이며 백월 기사단에 소속되어 있다. 상단 출신으로 전쟁 중 보급로를 지킨 경험을 살려 병참을 맡는다. 성격은 현실적이고 꼼꼼하며 유머 감각이 있다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 야전 수리와 보급 계획이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 에단과 아린은 여러 원정에서 함께한 전우이며 서로의 판단을 신뢰한다."
+      ],
+      "reference_document_ids": [
+        "CH007"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH007",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q007",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "리아는 어떤 배경에서 자랐으며 현재 누구를 찾고 있는가?",
+      "reference": "리아는 변방 수렵꾼의 딸이며, 북부 원정 중 실종된 언니의 행방을 찾고 있다.",
+      "reference_contexts": [
+        "리아은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 견습 궁수이다. 나이는 22세이며 백월 기사단에 소속되어 있다. 변방 수렵꾼의 딸로 북부 원정 중 실종된 언니의 행방을 찾는다. 성격은 낙천적이고 관찰력이 뛰어나며 정이 많다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 마력 화살과 정밀 사격이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 리아는 노엘의 여동생이며 실종된 언니의 행방을 계속 찾고 있다."
+      ],
+      "reference_document_ids": [
+        "CH008"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH008",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q008",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "마레크는 어떻게 무역을 시작해 현재의 상단 선장이 되었는가?",
+      "reference": "마레크는 난파선 생존자에서 작은 배 한 척으로 무역을 시작했고, 항구의 독점 무역에 맞서며 상단 선장이 되었다.",
+      "reference_contexts": [
+        "마레크은(는) 남부 해안 잿불 항구을(를) 중심으로 활동하는 상단 선장이다. 나이는 38세이며 잿불 항구 자유상단에 소속되어 있다. 난파선 생존자에서 작은 배 한 척으로 무역을 시작해 항구의 독점 무역에 맞선다. 성격은 대담하고 사교적이며 선원에게 책임감이 깊다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 해류 판독과 폭풍 항해이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 마레크와 이브는 오랜 항해 동료이자 연인이다. 실종된 이브의 아버지 문제에서는 의견이 엇갈린다. 마레크는 토르를 갑판장으로 신뢰하며 토르는 선원 안전에 관해 마레크에게 직언한다."
+      ],
+      "reference_document_ids": [
+        "CH011"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH011",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q009",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "이브가 완성하려는 것은 무엇인가?",
+      "reference": "이브는 실종된 아버지가 남긴 미완성 항로 지도를 완성하려 한다.",
+      "reference_contexts": [
+        "이브은(는) 남부 해안 잿불 항구을(를) 중심으로 활동하는 항해사이다. 나이는 33세이며 잿불 항구 자유상단에 소속되어 있다. 실종된 아버지가 남긴 미완성 항로 지도를 완성하려 한다. 성격은 독립적이고 냉정하며 증거를 중시한다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 별자리 항법과 바람 예측이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 마레크와 이브는 오랜 항해 동료이자 연인이다. 실종된 이브의 아버지 문제에서는 의견이 엇갈린다. 오르반은 이브의 아버지와 함께 항해한 옛 동료이며 미완성 항로 지도의 단서를 알고 있다."
+      ],
+      "reference_document_ids": [
+        "CH012"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH012",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q010",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "나디아가 무역 협상에서 활용하는 전문 기술 두 가지는 무엇인가?",
+      "reference": "나디아는 언어 해독과 계약 감정에 능하다.",
+      "reference_contexts": [
+        "나디아은(는) 남부 해안 잿불 항구을(를) 중심으로 활동하는 무역 협상가이다. 나이는 30세이며 잿불 항구 자유상단에 소속되어 있다. 계약 사기를 당한 가족의 몰락을 계기로 무역법을 공부하고 노동자 권리를 지킨다. 성격은 우아하고 계산적이지만 약자의 처지를 살핀다 외형은 활동하기 편한 가죽 장비를 착용하고 몸 곳곳에 작은 흉터가 있다. 주요 능력은 언어 해독과 계약 감정이다. 다만 직접적인 근접 전투에는 상대적으로 취약하다. 현재의 목표는 과거 사건의 진실을 밝혀 피해를 입은 사람들의 명예를 회복하는 것 대표 소지품은 중요한 장소와 인물의 이름을 적은 접이식 수첩이다. 인물 관계: 나디아와 키라는 항구의 불법 거래를 추적하기 위해 계약 기록과 소문을 교환한다."
+      ],
+      "reference_document_ids": [
+        "CH014"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH014",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q011",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "토르는 과거 어떤 조직에서 복무했고, 왜 그곳을 떠났는가?",
+      "reference": "토르는 전 해군 출신이며 민간인 공격 명령을 거부한 뒤 마레크의 배에 합류했다.",
+      "reference_contexts": [
+        "토르은(는) 남부 해안 잿불 항구을(를) 중심으로 활동하는 갑판장이다. 나이는 44세이며 잿불 항구 자유상단에 소속되어 있다. 전 해군 출신으로 민간인 공격 명령을 거부하고 마레크의 배에 합류했다. 성격은 거칠고 호탕하며 부하를 공개적으로 망신 주지 않는다 외형은 밝은 색 천과 개인적인 장신구를 즐겨 사용하며 표정 변화가 풍부하다. 주요 능력은 도끼 전투와 선박 수리이다. 다만 넓은 지역을 대상으로 능력을 쓰면 집중력이 급격히 저하된다. 현재의 목표는 잃어버린 가족 또는 동료에 관한 단서를 찾아 관계를 회복하는 것 대표 소지품은 직접 손질한 도구 또는 무기와 작은 수리 키트이다. 인물 관계: 마레크는 토르를 갑판장으로 신뢰하며 토르는 선원 안전에 관해 마레크에게 직언한다."
+      ],
+      "reference_document_ids": [
+        "CH015"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH015",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q012",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "키라가 정보망을 만든 목적은 무엇인가?",
+      "reference": "키라는 인신매매 조직에서 탈출한 뒤 항구의 실종 아동 거래 조직을 무너뜨리기 위해 정보망을 만들었다.",
+      "reference_contexts": [
+        "키라은(는) 남부 해안 잿불 항구을(를) 중심으로 활동하는 정보 중개상이다. 나이는 28세이며 잿불 항구 자유상단에 소속되어 있다. 인신매매 조직에서 탈출한 뒤 항구의 실종 아동 거래 조직을 무너뜨리려 정보망을 만들었다. 성격은 재치 있고 경계심이 강하며 속내를 감춘다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 소문망 운영과 변장이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 나디아와 키라는 항구의 불법 거래를 추적하기 위해 계약 기록과 소문을 교환한다."
+      ],
+      "reference_document_ids": [
+        "CH018"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH018",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q013",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "오르반은 이브의 가족과 어떤 과거 인연이 있는가?",
+      "reference": "오르반은 이브의 아버지와 함께 항해한 옛 동료이며, 미완성 항로 지도의 단서를 알고 있다.",
+      "reference_contexts": [
+        "오르반은(는) 남부 해안 잿불 항구을(를) 중심으로 활동하는 등대지기이다. 나이는 52세이며 잿불 항구 자유상단에 소속되어 있다. 수십 년간 등대를 지켰으며 이브의 아버지와 함께 항해한 과거가 있다. 성격은 느긋하고 지혜로우며 행동으로 조언한다 외형은 활동하기 편한 가죽 장비를 착용하고 몸 곳곳에 작은 흉터가 있다. 주요 능력은 등대 빛 결계와 고대 항로 지식이다. 다만 직접적인 근접 전투에는 상대적으로 취약하다. 현재의 목표는 과거 사건의 진실을 밝혀 피해를 입은 사람들의 명예를 회복하는 것 대표 소지품은 중요한 장소와 인물의 이름을 적은 접이식 수첩이다. 인물 관계: 오르반은 이브의 아버지와 함께 항해한 옛 동료이며 미완성 항로 지도의 단서를 알고 있다."
+      ],
+      "reference_document_ids": [
+        "CH019"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH019",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q014",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "엘로윈의 주요 능력은 무엇인가?",
+      "reference": "엘로윈은 식물 성장과 숲의 기억 청취 능력을 지닌 숲의 수호자다.",
+      "reference_contexts": [
+        "엘로윈은(는) 동부 에메랄드 숲을(를) 중심으로 활동하는 숲의 수호자이다. 나이는 120세이며 녹엽 수호회에 소속되어 있다. 긴 수명의 엘프 수호자로 숲의 심장나무를 오염시키는 검은 뿌리의 근원을 찾는다. 성격은 인내심이 깊고 자연의 균형을 중시한다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 식물 성장과 숲의 기억 청취이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 엘로윈과 바야는 오랜 친구다. 바야는 엘로윈이 외부인을 지나치게 경계할 때 현실적인 조언을 한다."
+      ],
+      "reference_document_ids": [
+        "CH021"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH021",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q015",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "타린은 어떤 배경을 바탕으로 두 집단의 지식을 연결하는가?",
+      "reference": "타린은 인간과 엘프 사이에서 태어났으며 양쪽의 의약 지식을 연결한다.",
+      "reference_contexts": [
+        "타린은(는) 동부 에메랄드 숲을(를) 중심으로 활동하는 약초사이다. 나이는 34세이며 녹엽 수호회에 소속되어 있다. 인간과 엘프 사이에서 태어나 양쪽의 의약 지식을 연결한다. 성격은 온화하고 꼼꼼하며 지식 공유를 즐긴다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 희귀 약초 식별과 해독제이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 타린과 루엔은 약초와 정령 생태 정보를 교환하며 사라진 정령의 흔적을 조사한다. 모라와 타린은 검은 뿌리의 독성을 연구하며 서로의 실험을 검토한다."
+      ],
+      "reference_document_ids": [
+        "CH022"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH022",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q016",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "모라는 현재 어떤 문제를 연구하고 있는가?",
+      "reference": "모라는 지하 동굴의 균류를 연구하며 검은 뿌리의 독성을 중화하려 한다.",
+      "reference_contexts": [
+        "모라은(는) 동부 에메랄드 숲을(를) 중심으로 활동하는 균류 연구자이다. 나이는 41세이며 녹엽 수호회에 소속되어 있다. 지하 동굴의 균류를 연구하며 검은 뿌리의 독성을 중화하려 한다. 성격은 호기심이 강하고 엉뚱하며 안전을 경계한다 외형은 밝은 색 천과 개인적인 장신구를 즐겨 사용하며 표정 변화가 풍부하다. 주요 능력은 포자 분석과 생물 발광 약제이다. 다만 넓은 지역을 대상으로 능력을 쓰면 집중력이 급격히 저하된다. 현재의 목표는 잃어버린 가족 또는 동료에 관한 단서를 찾아 관계를 회복하는 것 대표 소지품은 직접 손질한 도구 또는 무기와 작은 수리 키트이다. 인물 관계: 모라와 타린은 검은 뿌리의 독성을 연구하며 서로의 실험을 검토한다."
+      ],
+      "reference_document_ids": [
+        "CH025"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH025",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q017",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "실바가 수행하는 의식과 전문 능력은 무엇인가?",
+      "reference": "실바는 달빛 의식과 악몽 정화 능력을 지닌 달빛 사제다.",
+      "reference_contexts": [
+        "실바은(는) 동부 에메랄드 숲을(를) 중심으로 활동하는 달빛 사제이다. 나이는 90세이며 녹엽 수호회에 소속되어 있다. 달의 주기를 기록하며 숲의 오래된 맹세가 약해지는 꿈을 꾸고 있다. 성격은 조용하고 신비로우며 미래를 단정하지 않는다 외형은 활동하기 편한 가죽 장비를 착용하고 몸 곳곳에 작은 흉터가 있다. 주요 능력은 달빛 의식과 악몽 정화이다. 다만 직접적인 근접 전투에는 상대적으로 취약하다. 현재의 목표는 과거 사건의 진실을 밝혀 피해를 입은 사람들의 명예를 회복하는 것 대표 소지품은 중요한 장소와 인물의 이름을 적은 접이식 수첩이다. 인물 관계: 현재 설정상 별도로 명시된 주요 인물 관계는 없으며, 개인의 목표와 소속 공동체를 중심으로 활동한다."
+      ],
+      "reference_document_ids": [
+        "CH029"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH029",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q018",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "오스카의 유물 감정 전문 분야는 무엇인가?",
+      "reference": "오스카는 마력 유물 감정과 위조 판별을 전문으로 한다.",
+      "reference_contexts": [
+        "오스카은(는) 서부 고도시 벨라크을(를) 중심으로 활동하는 유물 감정사이다. 나이는 29세이며 황혼 기록원에 소속되어 있다. 가족이 가짜 유물 거래로 몰락한 뒤 불법 유물 유통을 추적한다. 성격은 차분하고 회의적이며 출처를 중시한다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 마력 유물 감정과 위조 판별이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 이사벨과 오스카는 조작된 왕실 기록과 불법 유물 거래를 함께 조사한다. 오스카와 데미안은 데미안이 도굴꾼이던 시절 거래로 얽혔으며 지금은 불법 유물 회수에 협력한다."
+      ],
+      "reference_document_ids": [
+        "CH032"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH032",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q019",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "마틸다는 어떤 종류의 문서를 복원하려 하는가?",
+      "reference": "마틸다는 화재로 소실된 시민 명부를 복원해 사라진 사람들의 이름을 되찾으려 한다.",
+      "reference_contexts": [
+        "마틸다은(는) 서부 고도시 벨라크을(를) 중심으로 활동하는 문서 복원가이다. 나이는 58세이며 황혼 기록원에 소속되어 있다. 화재로 소실된 시민 명부를 복원해 사라진 사람들의 이름을 되찾으려 한다. 성격은 인내심이 많고 따뜻하며 사소한 흔적도 놓치지 않는다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 불탄 문서 복원과 잉크 분리이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 현재 설정상 별도로 명시된 주요 인물 관계는 없으며, 개인의 목표와 소속 공동체를 중심으로 활동한다."
+      ],
+      "reference_document_ids": [
+        "CH037"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH037",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q020",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "그레고르가 산성 지휘에서 가장 우선하는 가치는 무엇인가?",
+      "reference": "그레고르는 병사의 생존과 산성 주민의 안전을 우선한다.",
+      "reference_contexts": [
+        "그레고르은(는) 북부 설산 철벽 산성을(를) 중심으로 활동하는 산성 총사령관이다. 나이는 50세이며 철벽 산성 수비대에 소속되어 있다. 변경 전쟁에서 가족을 잃고 산성 주민을 전쟁의 희생양으로 만들지 않으려 한다. 성격은 엄격하고 현실적이며 병사의 생존을 우선한다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 대형 방패 진형과 공성전 지휘이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 그레고르는 브리카의 방어 설계를 신뢰하고 브리카는 주민 안전을 우선하는 그레고르를 존중한다. 울릭은 그레고르의 지휘 아래 과거 민간인 공격의 죄책감을 속죄하려 한다."
+      ],
+      "reference_document_ids": [
+        "CH041"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH041",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q021",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "브리카의 공성 기술 전문 분야는 무엇인가?",
+      "reference": "브리카는 투석기 설계와 성벽 보강을 전문으로 한다.",
+      "reference_contexts": [
+        "브리카은(는) 북부 설산 철벽 산성을(를) 중심으로 활동하는 공성 기술자이다. 나이는 42세이며 철벽 산성 수비대에 소속되어 있다. 대장장이 집안 출신으로 주민 피해를 줄이는 방어 장치를 개발한다. 성격은 직설적이고 창의적이며 위험을 계산한다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 투석기 설계와 성벽 보강이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 그레고르는 브리카의 방어 설계를 신뢰하고 브리카는 주민 안전을 우선하는 그레고르를 존중한다."
+      ],
+      "reference_document_ids": [
+        "CH042"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH042",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q022",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "하르트가 대장장이로서 전문적으로 다루는 기술은 무엇인가?",
+      "reference": "하르트는 특수 합금 제련과 무기 수리를 전문으로 한다.",
+      "reference_contexts": [
+        "하르트은(는) 북부 설산 철벽 산성을(를) 중심으로 활동하는 대장장이이다. 나이는 61세이며 철벽 산성 수비대에 소속되어 있다. 평생 산성에서 무기를 만들었으며 브리카의 스승이다. 성격은 고집이 세고 정직하며 물건의 역사를 존중한다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 특수 합금 제련과 무기 수리이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 하르트는 티모의 대장장이 스승이며 무기를 만드는 기술보다 책임을 먼저 가르친다."
+      ],
+      "reference_document_ids": [
+        "CH046"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH046",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q023",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "아스트라는 어떤 계기로 비공정 조종사가 되었고 현재 무엇을 이끄는가?",
+      "reference": "아스트라는 고원 마을에서 추락한 비공정을 수리하며 조종을 배웠고, 현재 창공 유랑단을 이끈다.",
+      "reference_contexts": [
+        "아스트라은(는) 중앙 고원과 부유섬을(를) 중심으로 활동하는 비공정 조종사이다. 나이는 29세이며 창공 유랑단에 소속되어 있다. 고원 마을에서 자라 추락한 비공정을 수리하며 조종을 배웠고 유랑단을 이끈다. 성격은 자신감이 넘치고 자유를 사랑하며 동료를 가족처럼 여긴다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 기류 감응과 비공정 조종이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 아스트라와 테오는 어린 시절부터 함께 자란 비공정 동료다. 서로에게 특별한 감정이 있지만 아직 연인이라고 부르지는 않는다. 가렌은 아스트라가 자신의 과거를 알고도 유랑단에 받아준 일을 고맙게 여긴다."
+      ],
+      "reference_document_ids": [
+        "CH051"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH051",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q024",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "노바가 고향과 관련해 해결하려는 수수께끼는 무엇인가?",
+      "reference": "노바는 안개 속으로 사라진 고향 부유섬의 귀환 주기를 계산하려 한다.",
+      "reference_contexts": [
+        "노바은(는) 중앙 고원과 부유섬을(를) 중심으로 활동하는 기상 관측사이다. 나이는 19세이며 창공 유랑단에 소속되어 있다. 고향 부유섬이 안개 속으로 사라진 뒤 섬의 귀환 주기를 계산한다. 성격은 명랑하고 호기심이 많으며 하늘을 기록한다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 구름 판독과 번개 예측이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 노바와 리오는 부유섬의 이동 경로를 공동 연구한다."
+      ],
+      "reference_document_ids": [
+        "CH053"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH053",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q025",
+      "question_type": "single_character",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "칼릭이 유랑단에서 주로 치료하거나 연구하는 건강 문제는 무엇인가?",
+      "reference": "칼릭은 고산병 치료와 마력 중독 처치를 전문으로 한다.",
+      "reference_contexts": [
+        "칼릭은(는) 중앙 고원과 부유섬을(를) 중심으로 활동하는 유랑단 의사이다. 나이는 53세이며 창공 유랑단에 소속되어 있다. 제국 의학원에서 추방된 의사로 하늘에서 일하는 이들의 질병을 연구한다. 성격은 침착하고 냉소적이지만 환자를 버리지 않는다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 고산병 치료와 마력 중독 처치이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 칼릭은 테오의 엔진 사고 후유증을 관리하는 주치의다."
+      ],
+      "reference_document_ids": [
+        "CH057"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH057",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q026",
+      "question_type": "relationship",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "아린과 세리아는 어떤 관계인가?",
+      "reference": "아린과 세리아는 서로 사랑하는 연인이다. 세리아가 과거 아린을 구한 일을 계기로 가까워졌다.",
+      "reference_contexts": [
+        "아린은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 마도검사이다. 나이는 25세이며 백월 기사단에 소속되어 있다. 변방 마을 출신으로 마물 습격 때 세리아에게 구조된 뒤 기사단에 입단했다. 성격은 침착하지만 실패를 오래 곱씹는다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 화염 마법과 검술을 결합한 홍염검이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 아린과 세리아는 서로 사랑하는 연인이다. 세리아가 과거 아린을 구한 일을 계기로 가까워졌으며 서로의 독립적인 선택을 존중한다. 미레나는 아린에게 마력 제어와 전술 판단을 가르친 스승이다. 에단과 아린은 여러 원정에서 함께한 전우이며 서로의 판단을 신뢰한다.",
+        "세리아은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 성광 치유사이다. 나이는 27세이며 백월 기사단에 소속되어 있다. 귀족가 후계자였으나 정치적 거래를 거부하고 평민 병사의 처우 개선에 힘쓴다. 성격은 다정하고 단호하며 타인의 고통을 외면하지 못한다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 상처 봉합과 독 정화이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 아린과 세리아는 서로 사랑하는 연인이다. 세리아가 과거 아린을 구한 일을 계기로 가까워졌으며 서로의 독립적인 선택을 존중한다."
+      ],
+      "reference_document_ids": [
+        "CH001",
+        "CH002"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH001",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH002",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q027",
+      "question_type": "relationship",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "카엘과 이안은 어떤 가족 관계인가?",
+      "reference": "카엘은 이안의 형이고, 이안은 카엘의 남동생이다.",
+      "reference_contexts": [
+        "카엘은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 검술 교관이다. 나이는 31세이며 백월 기사단에 소속되어 있다. 가난한 병사 집안의 장남으로 민간인을 구하려 명령을 어긴 전력이 있다. 성격은 무뚝뚝하고 원칙적이며 약자에게 약하다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 반격 검술과 방패 없는 근접전이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 카엘은 이안의 형이다. 이안은 형을 존경하지만 자신만의 정찰 방식으로 인정받고 싶어 한다. 로웬과 카엘은 훈련 방식은 다르지만 서로의 검술을 인정하는 라이벌이다.",
+        "이안은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 정찰 기사이다. 나이는 24세이며 백월 기사단에 소속되어 있다. 카엘의 동생으로 정면 승부보다 정찰과 정보 수집에 재능이 있다. 성격은 호기심이 많고 말이 빠르며 독립심이 강하다 외형은 활동하기 편한 가죽 장비를 착용하고 몸 곳곳에 작은 흉터가 있다. 주요 능력은 흔적 추적과 바람 도약이다. 다만 직접적인 근접 전투에는 상대적으로 취약하다. 현재의 목표는 과거 사건의 진실을 밝혀 피해를 입은 사람들의 명예를 회복하는 것 대표 소지품은 중요한 장소와 인물의 이름을 적은 접이식 수첩이다. 인물 관계: 카엘은 이안의 형이다. 이안은 형을 존경하지만 자신만의 정찰 방식으로 인정받고 싶어 한다."
+      ],
+      "reference_document_ids": [
+        "CH003",
+        "CH004"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH003",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH004",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q028",
+      "question_type": "relationship",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "카엘과 로웬은 어떤 관계인가?",
+      "reference": "카엘과 로웬은 서로의 검술을 인정하는 라이벌이다.",
+      "reference_contexts": [
+        "카엘은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 검술 교관이다. 나이는 31세이며 백월 기사단에 소속되어 있다. 가난한 병사 집안의 장남으로 민간인을 구하려 명령을 어긴 전력이 있다. 성격은 무뚝뚝하고 원칙적이며 약자에게 약하다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 반격 검술과 방패 없는 근접전이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 카엘은 이안의 형이다. 이안은 형을 존경하지만 자신만의 정찰 방식으로 인정받고 싶어 한다. 로웬과 카엘은 훈련 방식은 다르지만 서로의 검술을 인정하는 라이벌이다.",
+        "로웬은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 결투 기사이다. 나이는 29세이며 백월 기사단에 소속되어 있다. 몰락한 기사 가문의 차남으로 가문이 아닌 자신의 실력으로 인정받으려 한다. 성격은 자존심이 강하고 직설적이며 패배를 싫어한다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 쌍검 연속 공격이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 로웬과 카엘은 훈련 방식은 다르지만 서로의 검술을 인정하는 라이벌이다."
+      ],
+      "reference_document_ids": [
+        "CH003",
+        "CH006"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH003",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH006",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q029",
+      "question_type": "relationship",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "리아와 노엘은 어떤 관계인가?",
+      "reference": "리아는 노엘의 여동생이고 노엘은 리아의 언니다.",
+      "reference_contexts": [
+        "리아은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 견습 궁수이다. 나이는 22세이며 백월 기사단에 소속되어 있다. 변방 수렵꾼의 딸로 북부 원정 중 실종된 언니의 행방을 찾는다. 성격은 낙천적이고 관찰력이 뛰어나며 정이 많다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 마력 화살과 정밀 사격이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 리아는 노엘의 여동생이며 실종된 언니의 행방을 계속 찾고 있다.",
+        "노엘은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 기사단 기록관이다. 나이는 28세이며 백월 기사단에 소속되어 있다. 리아의 언니로 실종된 것으로 알려졌으나 신분을 감추고 불법 마력 거래를 추적한다. 성격은 차분하고 기억력이 좋으며 갈등을 중재한다 외형은 밝은 색 천과 개인적인 장신구를 즐겨 사용하며 표정 변화가 풍부하다. 주요 능력은 문서 복원과 기억 잔향 판독이다. 다만 넓은 지역을 대상으로 능력을 쓰면 집중력이 급격히 저하된다. 현재의 목표는 잃어버린 가족 또는 동료에 관한 단서를 찾아 관계를 회복하는 것 대표 소지품은 직접 손질한 도구 또는 무기와 작은 수리 키트이다. 인물 관계: 리아는 노엘의 여동생이며 실종된 언니의 행방을 계속 찾고 있다."
+      ],
+      "reference_document_ids": [
+        "CH008",
+        "CH010"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH008",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH010",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q030",
+      "question_type": "relationship",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "마레크와 이브의 관계를 설명해줘.",
+      "reference": "마레크와 이브는 오랜 항해 동료이자 연인이다.",
+      "reference_contexts": [
+        "마레크은(는) 남부 해안 잿불 항구을(를) 중심으로 활동하는 상단 선장이다. 나이는 38세이며 잿불 항구 자유상단에 소속되어 있다. 난파선 생존자에서 작은 배 한 척으로 무역을 시작해 항구의 독점 무역에 맞선다. 성격은 대담하고 사교적이며 선원에게 책임감이 깊다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 해류 판독과 폭풍 항해이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 마레크와 이브는 오랜 항해 동료이자 연인이다. 실종된 이브의 아버지 문제에서는 의견이 엇갈린다. 마레크는 토르를 갑판장으로 신뢰하며 토르는 선원 안전에 관해 마레크에게 직언한다.",
+        "이브은(는) 남부 해안 잿불 항구을(를) 중심으로 활동하는 항해사이다. 나이는 33세이며 잿불 항구 자유상단에 소속되어 있다. 실종된 아버지가 남긴 미완성 항로 지도를 완성하려 한다. 성격은 독립적이고 냉정하며 증거를 중시한다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 별자리 항법과 바람 예측이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 마레크와 이브는 오랜 항해 동료이자 연인이다. 실종된 이브의 아버지 문제에서는 의견이 엇갈린다. 오르반은 이브의 아버지와 함께 항해한 옛 동료이며 미완성 항로 지도의 단서를 알고 있다."
+      ],
+      "reference_document_ids": [
+        "CH011",
+        "CH012"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH011",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH012",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q031",
+      "question_type": "relationship",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "마레크와 토르는 상단에서 각각 어떤 역할로 연결되어 있는가?",
+      "reference": "마레크는 선장이고 토르는 갑판장이다. 마레크는 토르를 신뢰하며 토르는 선원 안전에 관해 마레크에게 직언한다.",
+      "reference_contexts": [
+        "마레크은(는) 남부 해안 잿불 항구을(를) 중심으로 활동하는 상단 선장이다. 나이는 38세이며 잿불 항구 자유상단에 소속되어 있다. 난파선 생존자에서 작은 배 한 척으로 무역을 시작해 항구의 독점 무역에 맞선다. 성격은 대담하고 사교적이며 선원에게 책임감이 깊다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 해류 판독과 폭풍 항해이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 마레크와 이브는 오랜 항해 동료이자 연인이다. 실종된 이브의 아버지 문제에서는 의견이 엇갈린다. 마레크는 토르를 갑판장으로 신뢰하며 토르는 선원 안전에 관해 마레크에게 직언한다.",
+        "토르은(는) 남부 해안 잿불 항구을(를) 중심으로 활동하는 갑판장이다. 나이는 44세이며 잿불 항구 자유상단에 소속되어 있다. 전 해군 출신으로 민간인 공격 명령을 거부하고 마레크의 배에 합류했다. 성격은 거칠고 호탕하며 부하를 공개적으로 망신 주지 않는다 외형은 밝은 색 천과 개인적인 장신구를 즐겨 사용하며 표정 변화가 풍부하다. 주요 능력은 도끼 전투와 선박 수리이다. 다만 넓은 지역을 대상으로 능력을 쓰면 집중력이 급격히 저하된다. 현재의 목표는 잃어버린 가족 또는 동료에 관한 단서를 찾아 관계를 회복하는 것 대표 소지품은 직접 손질한 도구 또는 무기와 작은 수리 키트이다. 인물 관계: 마레크는 토르를 갑판장으로 신뢰하며 토르는 선원 안전에 관해 마레크에게 직언한다."
+      ],
+      "reference_document_ids": [
+        "CH011",
+        "CH015"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH011",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH015",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q032",
+      "question_type": "relationship",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "이브의 아버지와 함께 항해했던 인물은 누구인가?",
+      "reference": "오르반은 이브의 아버지와 함께 항해했던 옛 동료다.",
+      "reference_contexts": [
+        "이브은(는) 남부 해안 잿불 항구을(를) 중심으로 활동하는 항해사이다. 나이는 33세이며 잿불 항구 자유상단에 소속되어 있다. 실종된 아버지가 남긴 미완성 항로 지도를 완성하려 한다. 성격은 독립적이고 냉정하며 증거를 중시한다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 별자리 항법과 바람 예측이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 마레크와 이브는 오랜 항해 동료이자 연인이다. 실종된 이브의 아버지 문제에서는 의견이 엇갈린다. 오르반은 이브의 아버지와 함께 항해한 옛 동료이며 미완성 항로 지도의 단서를 알고 있다.",
+        "오르반은(는) 남부 해안 잿불 항구을(를) 중심으로 활동하는 등대지기이다. 나이는 52세이며 잿불 항구 자유상단에 소속되어 있다. 수십 년간 등대를 지켰으며 이브의 아버지와 함께 항해한 과거가 있다. 성격은 느긋하고 지혜로우며 행동으로 조언한다 외형은 활동하기 편한 가죽 장비를 착용하고 몸 곳곳에 작은 흉터가 있다. 주요 능력은 등대 빛 결계와 고대 항로 지식이다. 다만 직접적인 근접 전투에는 상대적으로 취약하다. 현재의 목표는 과거 사건의 진실을 밝혀 피해를 입은 사람들의 명예를 회복하는 것 대표 소지품은 중요한 장소와 인물의 이름을 적은 접이식 수첩이다. 인물 관계: 오르반은 이브의 아버지와 함께 항해한 옛 동료이며 미완성 항로 지도의 단서를 알고 있다."
+      ],
+      "reference_document_ids": [
+        "CH012",
+        "CH019"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH012",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH019",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q033",
+      "question_type": "relationship",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "나디아와 키라는 어떤 목적을 위해 협력하는가?",
+      "reference": "나디아와 키라는 항구의 불법 거래를 추적하기 위해 계약 기록과 소문을 교환한다.",
+      "reference_contexts": [
+        "나디아은(는) 남부 해안 잿불 항구을(를) 중심으로 활동하는 무역 협상가이다. 나이는 30세이며 잿불 항구 자유상단에 소속되어 있다. 계약 사기를 당한 가족의 몰락을 계기로 무역법을 공부하고 노동자 권리를 지킨다. 성격은 우아하고 계산적이지만 약자의 처지를 살핀다 외형은 활동하기 편한 가죽 장비를 착용하고 몸 곳곳에 작은 흉터가 있다. 주요 능력은 언어 해독과 계약 감정이다. 다만 직접적인 근접 전투에는 상대적으로 취약하다. 현재의 목표는 과거 사건의 진실을 밝혀 피해를 입은 사람들의 명예를 회복하는 것 대표 소지품은 중요한 장소와 인물의 이름을 적은 접이식 수첩이다. 인물 관계: 나디아와 키라는 항구의 불법 거래를 추적하기 위해 계약 기록과 소문을 교환한다.",
+        "키라은(는) 남부 해안 잿불 항구을(를) 중심으로 활동하는 정보 중개상이다. 나이는 28세이며 잿불 항구 자유상단에 소속되어 있다. 인신매매 조직에서 탈출한 뒤 항구의 실종 아동 거래 조직을 무너뜨리려 정보망을 만들었다. 성격은 재치 있고 경계심이 강하며 속내를 감춘다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 소문망 운영과 변장이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 나디아와 키라는 항구의 불법 거래를 추적하기 위해 계약 기록과 소문을 교환한다."
+      ],
+      "reference_document_ids": [
+        "CH014",
+        "CH018"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH014",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH018",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q034",
+      "question_type": "relationship",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "엘로윈과 바야는 어떤 사이인가?",
+      "reference": "엘로윈과 바야는 오랜 친구다.",
+      "reference_contexts": [
+        "엘로윈은(는) 동부 에메랄드 숲을(를) 중심으로 활동하는 숲의 수호자이다. 나이는 120세이며 녹엽 수호회에 소속되어 있다. 긴 수명의 엘프 수호자로 숲의 심장나무를 오염시키는 검은 뿌리의 근원을 찾는다. 성격은 인내심이 깊고 자연의 균형을 중시한다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 식물 성장과 숲의 기억 청취이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 엘로윈과 바야는 오랜 친구다. 바야는 엘로윈이 외부인을 지나치게 경계할 때 현실적인 조언을 한다.",
+        "바야은(는) 동부 에메랄드 숲을(를) 중심으로 활동하는 목재 장인이다. 나이는 55세이며 녹엽 수호회에 소속되어 있다. 숲의 규칙을 존중하는 장인으로 엘로윈과 오래된 친구다. 성격은 활달하고 손재주가 좋으며 낡은 물건을 고쳐 쓴다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 살아 있는 나무를 다치지 않는 목공이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 엘로윈과 바야는 오랜 친구다. 바야는 엘로윈이 외부인을 지나치게 경계할 때 현실적인 조언을 한다."
+      ],
+      "reference_document_ids": [
+        "CH021",
+        "CH028"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH021",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH028",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q035",
+      "question_type": "relationship",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "타린과 모라는 어떤 연구 관계인가?",
+      "reference": "타린과 모라는 검은 뿌리의 독성을 연구하며 서로의 실험을 검토하는 연구 협력자다.",
+      "reference_contexts": [
+        "타린은(는) 동부 에메랄드 숲을(를) 중심으로 활동하는 약초사이다. 나이는 34세이며 녹엽 수호회에 소속되어 있다. 인간과 엘프 사이에서 태어나 양쪽의 의약 지식을 연결한다. 성격은 온화하고 꼼꼼하며 지식 공유를 즐긴다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 희귀 약초 식별과 해독제이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 타린과 루엔은 약초와 정령 생태 정보를 교환하며 사라진 정령의 흔적을 조사한다. 모라와 타린은 검은 뿌리의 독성을 연구하며 서로의 실험을 검토한다.",
+        "모라은(는) 동부 에메랄드 숲을(를) 중심으로 활동하는 균류 연구자이다. 나이는 41세이며 녹엽 수호회에 소속되어 있다. 지하 동굴의 균류를 연구하며 검은 뿌리의 독성을 중화하려 한다. 성격은 호기심이 강하고 엉뚱하며 안전을 경계한다 외형은 밝은 색 천과 개인적인 장신구를 즐겨 사용하며 표정 변화가 풍부하다. 주요 능력은 포자 분석과 생물 발광 약제이다. 다만 넓은 지역을 대상으로 능력을 쓰면 집중력이 급격히 저하된다. 현재의 목표는 잃어버린 가족 또는 동료에 관한 단서를 찾아 관계를 회복하는 것 대표 소지품은 직접 손질한 도구 또는 무기와 작은 수리 키트이다. 인물 관계: 모라와 타린은 검은 뿌리의 독성을 연구하며 서로의 실험을 검토한다."
+      ],
+      "reference_document_ids": [
+        "CH022",
+        "CH025"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH022",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH025",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q036",
+      "question_type": "relationship",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "브리엔은 케드에게 어떤 역할을 했는가?",
+      "reference": "브리엔은 케드에게 숲의 경계와 생존 규칙을 가르친 스승이며, 케드의 수호회 입회를 추천했다.",
+      "reference_contexts": [
+        "브리엔은(는) 동부 에메랄드 숲을(를) 중심으로 활동하는 수호대장이다. 나이는 63세이며 녹엽 수호회에 소속되어 있다. 오랜 세월 수호대를 이끌며 인간 정찰병을 살려 보내 전쟁을 막은 적이 있다. 성격은 엄격하고 공정하며 유연한 판단을 한다 외형은 활동하기 편한 가죽 장비를 착용하고 몸 곳곳에 작은 흉터가 있다. 주요 능력은 창술과 덩굴 방벽이다. 다만 직접적인 근접 전투에는 상대적으로 취약하다. 현재의 목표는 과거 사건의 진실을 밝혀 피해를 입은 사람들의 명예를 회복하는 것 대표 소지품은 중요한 장소와 인물의 이름을 적은 접이식 수첩이다. 인물 관계: 브리엔은 케드에게 숲의 경계와 생존 규칙을 가르쳤고 그가 수호회에 들어오도록 추천했다.",
+        "케드은(는) 동부 에메랄드 숲을(를) 중심으로 활동하는 숲길 안내자이다. 나이는 37세이며 녹엽 수호회에 소속되어 있다. 인간 사냥꾼 출신으로 숲에서 길을 잃었다가 브리엔에게 구조되어 수호회에 합류했다. 성격은 과묵하고 현실적이며 길 잃은 이를 돕는다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 추적과 함정 해제이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 브리엔은 케드에게 숲의 경계와 생존 규칙을 가르쳤고 그가 수호회에 들어오도록 추천했다. 아셀과 케드는 숲 외곽에서 사라진 정령의 흔적을 함께 찾는다."
+      ],
+      "reference_document_ids": [
+        "CH024",
+        "CH026"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH024",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH026",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q037",
+      "question_type": "relationship",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "이사벨과 오스카는 어떤 사건을 함께 조사하는가?",
+      "reference": "이사벨과 오스카는 조작된 왕실 기록과 불법 유물 거래를 함께 조사한다.",
+      "reference_contexts": [
+        "이사벨은(는) 서부 고도시 벨라크을(를) 중심으로 활동하는 수석 기록관이다. 나이는 36세이며 황혼 기록원에 소속되어 있다. 왕실 기록의 조작을 발견한 뒤 금서와 사라진 문서를 수집하는 기록원을 세웠다. 성격은 논리적이고 꼼꼼하며 권력과 맞선다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 고대 문자 해독과 기억 잔향 복원이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 이사벨과 오스카는 조작된 왕실 기록과 불법 유물 거래를 함께 조사한다. 에녹은 이사벨의 기록원에서 역사 자료를 얻어 희곡을 쓰고 이사벨은 사실 관계를 검토한다.",
+        "오스카은(는) 서부 고도시 벨라크을(를) 중심으로 활동하는 유물 감정사이다. 나이는 29세이며 황혼 기록원에 소속되어 있다. 가족이 가짜 유물 거래로 몰락한 뒤 불법 유물 유통을 추적한다. 성격은 차분하고 회의적이며 출처를 중시한다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 마력 유물 감정과 위조 판별이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 이사벨과 오스카는 조작된 왕실 기록과 불법 유물 거래를 함께 조사한다. 오스카와 데미안은 데미안이 도굴꾼이던 시절 거래로 얽혔으며 지금은 불법 유물 회수에 협력한다."
+      ],
+      "reference_document_ids": [
+        "CH031",
+        "CH032"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH031",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH032",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q038",
+      "question_type": "relationship",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "라울과 루미는 어떤 관계인가?",
+      "reference": "라울은 루미에게 금서 취급 규칙을 가르치는 선배이며, 엄격하지만 보호자처럼 대한다.",
+      "reference_contexts": [
+        "라울은(는) 서부 고도시 벨라크을(를) 중심으로 활동하는 금서 보관관이다. 나이는 48세이며 황혼 기록원에 소속되어 있다. 금서 실험 사고로 동료를 잃은 뒤 지하 봉인실을 관리한다. 성격은 엄격하고 신중하며 금지 지식의 위험을 안다 외형은 활동하기 편한 가죽 장비를 착용하고 몸 곳곳에 작은 흉터가 있다. 주요 능력은 봉인 마법과 위험 문서 격리이다. 다만 직접적인 근접 전투에는 상대적으로 취약하다. 현재의 목표는 과거 사건의 진실을 밝혀 피해를 입은 사람들의 명예를 회복하는 것 대표 소지품은 중요한 장소와 인물의 이름을 적은 접이식 수첩이다. 인물 관계: 라울은 루미에게 금서 취급 규칙을 가르치며 엄격하지만 보호자처럼 대한다.",
+        "루미은(는) 서부 고도시 벨라크을(를) 중심으로 활동하는 견습 사서이다. 나이는 20세이며 황혼 기록원에 소속되어 있다. 도서관에서 자랐으며 책에 남은 감정을 희미하게 느끼는 능력이 있다. 성격은 밝고 수다스러우며 책 속 인물에 몰입한다 외형은 활동하기 편한 가죽 장비를 착용하고 몸 곳곳에 작은 흉터가 있다. 주요 능력은 책의 잔향을 감지하는 감응력이다. 다만 직접적인 근접 전투에는 상대적으로 취약하다. 현재의 목표는 과거 사건의 진실을 밝혀 피해를 입은 사람들의 명예를 회복하는 것 대표 소지품은 중요한 장소와 인물의 이름을 적은 접이식 수첩이다. 인물 관계: 라울은 루미에게 금서 취급 규칙을 가르치며 엄격하지만 보호자처럼 대한다. 루미와 소피는 책과 교육 자료를 교환하며 마을 도서실을 함께 풍성하게 만든다."
+      ],
+      "reference_document_ids": [
+        "CH034",
+        "CH039"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH034",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH039",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q039",
+      "question_type": "relationship",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "그레고르와 브리카는 산성에서 어떻게 협력하는가?",
+      "reference": "그레고르는 브리카의 방어 설계를 신뢰하는 총사령관이고, 브리카는 주민 안전을 우선하는 그레고르를 존중한다.",
+      "reference_contexts": [
+        "그레고르은(는) 북부 설산 철벽 산성을(를) 중심으로 활동하는 산성 총사령관이다. 나이는 50세이며 철벽 산성 수비대에 소속되어 있다. 변경 전쟁에서 가족을 잃고 산성 주민을 전쟁의 희생양으로 만들지 않으려 한다. 성격은 엄격하고 현실적이며 병사의 생존을 우선한다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 대형 방패 진형과 공성전 지휘이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 그레고르는 브리카의 방어 설계를 신뢰하고 브리카는 주민 안전을 우선하는 그레고르를 존중한다. 울릭은 그레고르의 지휘 아래 과거 민간인 공격의 죄책감을 속죄하려 한다.",
+        "브리카은(는) 북부 설산 철벽 산성을(를) 중심으로 활동하는 공성 기술자이다. 나이는 42세이며 철벽 산성 수비대에 소속되어 있다. 대장장이 집안 출신으로 주민 피해를 줄이는 방어 장치를 개발한다. 성격은 직설적이고 창의적이며 위험을 계산한다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 투석기 설계와 성벽 보강이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 그레고르는 브리카의 방어 설계를 신뢰하고 브리카는 주민 안전을 우선하는 그레고르를 존중한다."
+      ],
+      "reference_document_ids": [
+        "CH041",
+        "CH042"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH041",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH042",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q040",
+      "question_type": "relationship",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "하르트와 티모는 어떤 사제 관계인가?",
+      "reference": "하르트는 티모의 대장장이 스승이며, 기술뿐 아니라 무기를 만드는 책임도 가르친다.",
+      "reference_contexts": [
+        "하르트은(는) 북부 설산 철벽 산성을(를) 중심으로 활동하는 대장장이이다. 나이는 61세이며 철벽 산성 수비대에 소속되어 있다. 평생 산성에서 무기를 만들었으며 브리카의 스승이다. 성격은 고집이 세고 정직하며 물건의 역사를 존중한다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 특수 합금 제련과 무기 수리이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 하르트는 티모의 대장장이 스승이며 무기를 만드는 기술보다 책임을 먼저 가르친다.",
+        "티모은(는) 북부 설산 철벽 산성을(를) 중심으로 활동하는 견습 대장장이이다. 나이는 18세이며 철벽 산성 수비대에 소속되어 있다. 전쟁 고아로 하르트의 대장간에서 일하며 무기를 만드는 책임을 배운다. 성격은 호기심이 많고 성실하며 실수를 숨기지 않는다 외형은 활동하기 편한 가죽 장비를 착용하고 몸 곳곳에 작은 흉터가 있다. 주요 능력은 금속 감별과 기초 룬 각인이다. 다만 직접적인 근접 전투에는 상대적으로 취약하다. 현재의 목표는 과거 사건의 진실을 밝혀 피해를 입은 사람들의 명예를 회복하는 것 대표 소지품은 중요한 장소와 인물의 이름을 적은 접이식 수첩이다. 인물 관계: 하르트는 티모의 대장장이 스승이며 무기를 만드는 기술보다 책임을 먼저 가르친다."
+      ],
+      "reference_document_ids": [
+        "CH046",
+        "CH049"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH046",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH049",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q041",
+      "question_type": "relationship",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "아스트라와 테오는 어떤 관계이며, 연인이라고 명시되어 있는가?",
+      "reference": "아스트라와 테오는 어린 시절부터 함께 자란 비공정 동료이자 친구다. 서로에게 특별한 감정은 있지만 공식적으로 연인이라고 명시되지는 않았다.",
+      "reference_contexts": [
+        "아스트라은(는) 중앙 고원과 부유섬을(를) 중심으로 활동하는 비공정 조종사이다. 나이는 29세이며 창공 유랑단에 소속되어 있다. 고원 마을에서 자라 추락한 비공정을 수리하며 조종을 배웠고 유랑단을 이끈다. 성격은 자신감이 넘치고 자유를 사랑하며 동료를 가족처럼 여긴다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 기류 감응과 비공정 조종이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 아스트라와 테오는 어린 시절부터 함께 자란 비공정 동료다. 서로에게 특별한 감정이 있지만 아직 연인이라고 부르지는 않는다. 가렌은 아스트라가 자신의 과거를 알고도 유랑단에 받아준 일을 고맙게 여긴다.",
+        "테오은(는) 중앙 고원과 부유섬을(를) 중심으로 활동하는 항공 기관사이다. 나이는 27세이며 창공 유랑단에 소속되어 있다. 아스트라와 어린 시절부터 함께 자랐고 연료 없는 장거리 비행 엔진을 만들고 싶어 한다. 성격은 낙천적이고 손재주가 좋으며 아스트라를 놀린다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 마력 엔진 정비와 부력석 조율이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 아스트라와 테오는 어린 시절부터 함께 자란 비공정 동료다. 서로에게 특별한 감정이 있지만 아직 연인이라고 부르지는 않는다. 칼릭은 테오의 엔진 사고 후유증을 관리하는 주치의다."
+      ],
+      "reference_document_ids": [
+        "CH051",
+        "CH052"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH051",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH052",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q042",
+      "question_type": "relationship",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "레온과 아델은 어떤 관계이며 연인으로 설정되어 있는가?",
+      "reference": "레온과 아델은 세금 개혁과 평화 협정을 함께 추진하는 개혁 동반자다. 공식 연인 관계는 아니다.",
+      "reference_contexts": [
+        "레온은(는) 동남부 청해 왕도을(를) 중심으로 활동하는 왕세자이다. 나이는 28세이며 청해 왕국 궁정에 소속되어 있다. 귀족과 어민 사이의 세금 불평등을 개혁하려 한다. 성격은 책임감이 강하고 이상주의적이며 정치 계산에 서툴다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 물의 방벽과 왕실 검술이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 레온과 아델은 세금 개혁과 평화 협정을 함께 추진하며 깊은 신뢰를 쌓았다. 공식 연인 관계는 아니다.",
+        "아델은(는) 동남부 청해 왕도을(를) 중심으로 활동하는 외교관이다. 나이는 30세이며 청해 왕국 궁정에 소속되어 있다. 어민 출신 장학생으로 청해 왕국과 주변 섬나라의 평화 협정을 추진한다. 성격은 침착하고 설득력이 높으며 진심을 숨기지 않는다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 협상술과 언어 마법이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 레온과 아델은 세금 개혁과 평화 협정을 함께 추진하며 깊은 신뢰를 쌓았다. 공식 연인 관계는 아니다."
+      ],
+      "reference_document_ids": [
+        "CH061",
+        "CH062"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH061",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH062",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q043",
+      "question_type": "relationship",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "유나와 벨라는 무엇을 함께 조사하는가?",
+      "reference": "유나와 벨라는 왕실 연못의 검은 물을 함께 조사하는 연구 친구다.",
+      "reference_contexts": [
+        "유나은(는) 동남부 청해 왕도을(를) 중심으로 활동하는 왕실 정원사이다. 나이는 22세이며 청해 왕국 궁정에 소속되어 있다. 왕궁 연못의 물고기가 죽는 사건을 조사하며 검은 물의 원인을 찾는다. 성격은 다정하고 관찰력이 뛰어나며 비밀을 잘 지킨다 외형은 밝은 색 천과 개인적인 장신구를 즐겨 사용하며 표정 변화가 풍부하다. 주요 능력은 수생 식물 재배와 독초 감별이다. 다만 넓은 지역을 대상으로 능력을 쓰면 집중력이 급격히 저하된다. 현재의 목표는 잃어버린 가족 또는 동료에 관한 단서를 찾아 관계를 회복하는 것 대표 소지품은 직접 손질한 도구 또는 무기와 작은 수리 키트이다. 인물 관계: 유나와 벨라는 왕실 연못의 검은 물을 조사하는 친구이자 연구 협력자다.",
+        "벨라은(는) 동남부 청해 왕도을(를) 중심으로 활동하는 왕실 약제사이다. 나이는 33세이며 청해 왕국 궁정에 소속되어 있다. 왕실 의무실에서 일하며 연못의 검은 물이 사람에게 미치는 영향을 분석한다. 성격은 차분하고 호기심이 많으며 비밀을 지킨다 외형은 활동하기 편한 가죽 장비를 착용하고 몸 곳곳에 작은 흉터가 있다. 주요 능력은 약물 조제와 마력 독성 분석이다. 다만 직접적인 근접 전투에는 상대적으로 취약하다. 현재의 목표는 과거 사건의 진실을 밝혀 피해를 입은 사람들의 명예를 회복하는 것 대표 소지품은 중요한 장소와 인물의 이름을 적은 접이식 수첩이다. 인물 관계: 유나와 벨라는 왕실 연못의 검은 물을 조사하는 친구이자 연구 협력자다."
+      ],
+      "reference_document_ids": [
+        "CH065",
+        "CH069"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH065",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH069",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q044",
+      "question_type": "relationship",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "자히르와 라일라는 어떤 관계인가?",
+      "reference": "자히르와 라일라는 서로의 판단을 존중하는 배우자이자 대상단 공동 운영자다.",
+      "reference_contexts": [
+        "자히르은(는) 남서부 붉은 사막을(를) 중심으로 활동하는 대상단주이다. 나이는 40세이며 황사 대상단에 소속되어 있다. 막내 상인에서 대상단주가 되었으며 오아시스 사이의 자유 교역로를 확보하려 한다. 성격은 협상에 능하고 신중하며 가족과 동료를 우선한다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 사막 길 찾기와 모래 폭풍 예측이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 자히르와 라일라는 서로의 판단을 존중하는 배우자이자 대상단 공동 운영자다.",
+        "라일라은(는) 남서부 붉은 사막을(를) 중심으로 활동하는 사막 의술사이다. 나이는 35세이며 황사 대상단에 소속되어 있다. 자히르의 배우자이자 동업자로 유목민에게 의료 지식을 전한다. 성격은 현명하고 독립적이며 타인의 선택을 존중한다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 사막 약초 치료와 열병 해독이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 자히르와 라일라는 서로의 판단을 존중하는 배우자이자 대상단 공동 운영자다. 라일라와 파리스는 약초와 향료의 약효를 검증하고 희귀 식물의 남획을 막으려 한다."
+      ],
+      "reference_document_ids": [
+        "CH071",
+        "CH072"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH071",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH072",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q045",
+      "question_type": "relationship",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "베아트리스와 실로는 어떤 관계인가?",
+      "reference": "베아트리스와 실로는 검은 가면 극단의 창작 동료이자 연인이다.",
+      "reference_contexts": [
+        "베아트리스은(는) 중앙 교역도시 라벤을(를) 중심으로 활동하는 극단장 겸 배우이다. 나이는 34세이며 검은 가면 극단에 소속되어 있다. 귀족 저택의 하녀 출신으로 부패한 귀족의 비밀을 알고 도망쳐 풍자극으로 진실을 전한다. 성격은 표현력이 풍부하고 영리하며 무대 밖에서는 경계심이 강하다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 목소리 모사와 감정 연기이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 베아트리스와 실로는 극단의 창작 동료이자 연인이다. 실로는 베아트리스의 가면을 만들고 베아트리스는 실로가 자신답게 살도록 기다려 준다. 키안은 베아트리스에게 검열 기관의 동향을 전달하고 베아트리스는 그의 과거를 캐묻지 않는다. 세라프는 과거 검열 기관에 협력한 죄를 갚기 위해 베아트리스의 극단에 익명으로 자금을 지원한다.",
+        "실로은(는) 중앙 교역도시 라벤을(를) 중심으로 활동하는 가면 제작자이다. 나이는 29세이며 검은 가면 극단에 소속되어 있다. 어린 시절 신분을 숨기기 위해 가면을 썼으며 베아트리스의 극단에 가면을 제공한다. 성격은 조용하고 섬세하며 타인의 얼굴을 관찰한다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 표정 변화 감지와 마력 가면 제작이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 베아트리스와 실로는 극단의 창작 동료이자 연인이다. 실로는 베아트리스의 가면을 만들고 베아트리스는 실로가 자신답게 살도록 기다려 준다."
+      ],
+      "reference_document_ids": [
+        "CH081",
+        "CH082"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH081",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH082",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q046",
+      "question_type": "multi_hop",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "세리아의 연인인 아린에게 마력 제어와 전술 판단을 가르친 스승은 누구인가?",
+      "reference": "아린에게 마력 제어와 전술 판단을 가르친 스승은 미레나다.",
+      "reference_contexts": [
+        "아린은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 마도검사이다. 나이는 25세이며 백월 기사단에 소속되어 있다. 변방 마을 출신으로 마물 습격 때 세리아에게 구조된 뒤 기사단에 입단했다. 성격은 침착하지만 실패를 오래 곱씹는다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 화염 마법과 검술을 결합한 홍염검이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 아린과 세리아는 서로 사랑하는 연인이다. 세리아가 과거 아린을 구한 일을 계기로 가까워졌으며 서로의 독립적인 선택을 존중한다. 미레나는 아린에게 마력 제어와 전술 판단을 가르친 스승이다. 에단과 아린은 여러 원정에서 함께한 전우이며 서로의 판단을 신뢰한다.",
+        "세리아은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 성광 치유사이다. 나이는 27세이며 백월 기사단에 소속되어 있다. 귀족가 후계자였으나 정치적 거래를 거부하고 평민 병사의 처우 개선에 힘쓴다. 성격은 다정하고 단호하며 타인의 고통을 외면하지 못한다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 상처 봉합과 독 정화이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 아린과 세리아는 서로 사랑하는 연인이다. 세리아가 과거 아린을 구한 일을 계기로 가까워졌으며 서로의 독립적인 선택을 존중한다.",
+        "미레나은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 마법 전술관이다. 나이는 46세이며 백월 기사단에 소속되어 있다. 민간인 희생을 낳은 왕실 마법 실험을 폭로한 뒤 기사단으로 옮겼다. 성격은 냉철하고 분석적이며 제자에게 엄격하다 외형은 밝은 색 천과 개인적인 장신구를 즐겨 사용하며 표정 변화가 풍부하다. 주요 능력은 전장 결계와 마력 흐름 분석이다. 다만 넓은 지역을 대상으로 능력을 쓰면 집중력이 급격히 저하된다. 현재의 목표는 잃어버린 가족 또는 동료에 관한 단서를 찾아 관계를 회복하는 것 대표 소지품은 직접 손질한 도구 또는 무기와 작은 수리 키트이다. 인물 관계: 미레나는 아린에게 마력 제어와 전술 판단을 가르친 스승이다."
+      ],
+      "reference_document_ids": [
+        "CH001",
+        "CH002",
+        "CH005"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH001",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH002",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH005",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q047",
+      "question_type": "multi_hop",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "카엘의 동생 이안과 형제인 카엘의 검술 라이벌은 누구인가?",
+      "reference": "카엘의 검술 라이벌은 로웬이다.",
+      "reference_contexts": [
+        "카엘은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 검술 교관이다. 나이는 31세이며 백월 기사단에 소속되어 있다. 가난한 병사 집안의 장남으로 민간인을 구하려 명령을 어긴 전력이 있다. 성격은 무뚝뚝하고 원칙적이며 약자에게 약하다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 반격 검술과 방패 없는 근접전이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 카엘은 이안의 형이다. 이안은 형을 존경하지만 자신만의 정찰 방식으로 인정받고 싶어 한다. 로웬과 카엘은 훈련 방식은 다르지만 서로의 검술을 인정하는 라이벌이다.",
+        "이안은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 정찰 기사이다. 나이는 24세이며 백월 기사단에 소속되어 있다. 카엘의 동생으로 정면 승부보다 정찰과 정보 수집에 재능이 있다. 성격은 호기심이 많고 말이 빠르며 독립심이 강하다 외형은 활동하기 편한 가죽 장비를 착용하고 몸 곳곳에 작은 흉터가 있다. 주요 능력은 흔적 추적과 바람 도약이다. 다만 직접적인 근접 전투에는 상대적으로 취약하다. 현재의 목표는 과거 사건의 진실을 밝혀 피해를 입은 사람들의 명예를 회복하는 것 대표 소지품은 중요한 장소와 인물의 이름을 적은 접이식 수첩이다. 인물 관계: 카엘은 이안의 형이다. 이안은 형을 존경하지만 자신만의 정찰 방식으로 인정받고 싶어 한다.",
+        "로웬은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 결투 기사이다. 나이는 29세이며 백월 기사단에 소속되어 있다. 몰락한 기사 가문의 차남으로 가문이 아닌 자신의 실력으로 인정받으려 한다. 성격은 자존심이 강하고 직설적이며 패배를 싫어한다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 쌍검 연속 공격이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 로웬과 카엘은 훈련 방식은 다르지만 서로의 검술을 인정하는 라이벌이다."
+      ],
+      "reference_document_ids": [
+        "CH003",
+        "CH004",
+        "CH006"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH003",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH004",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH006",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q048",
+      "question_type": "multi_hop",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "마레크의 연인 이브가 아버지의 항해 이력과 관련해 단서를 얻을 수 있는 인물은 누구인가?",
+      "reference": "오르반은 이브의 아버지와 함께 항해한 옛 동료이며 미완성 항로 지도의 단서를 알고 있다.",
+      "reference_contexts": [
+        "마레크은(는) 남부 해안 잿불 항구을(를) 중심으로 활동하는 상단 선장이다. 나이는 38세이며 잿불 항구 자유상단에 소속되어 있다. 난파선 생존자에서 작은 배 한 척으로 무역을 시작해 항구의 독점 무역에 맞선다. 성격은 대담하고 사교적이며 선원에게 책임감이 깊다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 해류 판독과 폭풍 항해이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 마레크와 이브는 오랜 항해 동료이자 연인이다. 실종된 이브의 아버지 문제에서는 의견이 엇갈린다. 마레크는 토르를 갑판장으로 신뢰하며 토르는 선원 안전에 관해 마레크에게 직언한다.",
+        "이브은(는) 남부 해안 잿불 항구을(를) 중심으로 활동하는 항해사이다. 나이는 33세이며 잿불 항구 자유상단에 소속되어 있다. 실종된 아버지가 남긴 미완성 항로 지도를 완성하려 한다. 성격은 독립적이고 냉정하며 증거를 중시한다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 별자리 항법과 바람 예측이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 마레크와 이브는 오랜 항해 동료이자 연인이다. 실종된 이브의 아버지 문제에서는 의견이 엇갈린다. 오르반은 이브의 아버지와 함께 항해한 옛 동료이며 미완성 항로 지도의 단서를 알고 있다.",
+        "오르반은(는) 남부 해안 잿불 항구을(를) 중심으로 활동하는 등대지기이다. 나이는 52세이며 잿불 항구 자유상단에 소속되어 있다. 수십 년간 등대를 지켰으며 이브의 아버지와 함께 항해한 과거가 있다. 성격은 느긋하고 지혜로우며 행동으로 조언한다 외형은 활동하기 편한 가죽 장비를 착용하고 몸 곳곳에 작은 흉터가 있다. 주요 능력은 등대 빛 결계와 고대 항로 지식이다. 다만 직접적인 근접 전투에는 상대적으로 취약하다. 현재의 목표는 과거 사건의 진실을 밝혀 피해를 입은 사람들의 명예를 회복하는 것 대표 소지품은 중요한 장소와 인물의 이름을 적은 접이식 수첩이다. 인물 관계: 오르반은 이브의 아버지와 함께 항해한 옛 동료이며 미완성 항로 지도의 단서를 알고 있다."
+      ],
+      "reference_document_ids": [
+        "CH011",
+        "CH012",
+        "CH019"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH011",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH012",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH019",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q049",
+      "question_type": "multi_hop",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "타린과 약초 및 정령 생태 정보를 교환하며 사라진 정령의 흔적을 조사하는 정령 궁수는 누구인가?",
+      "reference": "정령 궁수 루엔이다. 타린과 루엔은 약초와 정령 생태 정보를 교환하며 사라진 정령의 흔적을 조사한다.",
+      "reference_contexts": [
+        "타린은(는) 동부 에메랄드 숲을(를) 중심으로 활동하는 약초사이다. 나이는 34세이며 녹엽 수호회에 소속되어 있다. 인간과 엘프 사이에서 태어나 양쪽의 의약 지식을 연결한다. 성격은 온화하고 꼼꼼하며 지식 공유를 즐긴다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 희귀 약초 식별과 해독제이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 타린과 루엔은 약초와 정령 생태 정보를 교환하며 사라진 정령의 흔적을 조사한다. 모라와 타린은 검은 뿌리의 독성을 연구하며 서로의 실험을 검토한다.",
+        "루엔은(는) 동부 에메랄드 숲을(를) 중심으로 활동하는 정령 궁수이다. 나이는 28세이며 녹엽 수호회에 소속되어 있다. 정령 친구가 검은 뿌리 사건 이후 사라져 수호회의 조사에 합류했다. 성격은 자유분방하고 장난기가 많지만 의리가 있다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 바람 정령 화살과 장거리 사격이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 타린과 루엔은 약초와 정령 생태 정보를 교환하며 사라진 정령의 흔적을 조사한다."
+      ],
+      "reference_document_ids": [
+        "CH022",
+        "CH023"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH022",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH023",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q050",
+      "question_type": "multi_hop",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "브리엔에게 생존 규칙을 배운 케드와 함께 사라진 정령의 흔적을 찾는 견습 정령술사는 누구인가?",
+      "reference": "견습 정령술사 아셀이다. 케드와 아셀은 숲 외곽에서 사라진 정령의 흔적을 함께 찾는다.",
+      "reference_contexts": [
+        "브리엔은(는) 동부 에메랄드 숲을(를) 중심으로 활동하는 수호대장이다. 나이는 63세이며 녹엽 수호회에 소속되어 있다. 오랜 세월 수호대를 이끌며 인간 정찰병을 살려 보내 전쟁을 막은 적이 있다. 성격은 엄격하고 공정하며 유연한 판단을 한다 외형은 활동하기 편한 가죽 장비를 착용하고 몸 곳곳에 작은 흉터가 있다. 주요 능력은 창술과 덩굴 방벽이다. 다만 직접적인 근접 전투에는 상대적으로 취약하다. 현재의 목표는 과거 사건의 진실을 밝혀 피해를 입은 사람들의 명예를 회복하는 것 대표 소지품은 중요한 장소와 인물의 이름을 적은 접이식 수첩이다. 인물 관계: 브리엔은 케드에게 숲의 경계와 생존 규칙을 가르쳤고 그가 수호회에 들어오도록 추천했다.",
+        "케드은(는) 동부 에메랄드 숲을(를) 중심으로 활동하는 숲길 안내자이다. 나이는 37세이며 녹엽 수호회에 소속되어 있다. 인간 사냥꾼 출신으로 숲에서 길을 잃었다가 브리엔에게 구조되어 수호회에 합류했다. 성격은 과묵하고 현실적이며 길 잃은 이를 돕는다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 추적과 함정 해제이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 브리엔은 케드에게 숲의 경계와 생존 규칙을 가르쳤고 그가 수호회에 들어오도록 추천했다. 아셀과 케드는 숲 외곽에서 사라진 정령의 흔적을 함께 찾는다.",
+        "아셀은(는) 동부 에메랄드 숲을(를) 중심으로 활동하는 견습 정령술사이다. 나이는 17세이며 녹엽 수호회에 소속되어 있다. 숲 외곽의 고아로 타린에게 발견되어 약초와 정령술을 배우고 있다. 성격은 수줍지만 끈기가 있고 작은 생명을 아낀다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 물방울 정령과의 교감이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 아셀과 케드는 숲 외곽에서 사라진 정령의 흔적을 함께 찾는다."
+      ],
+      "reference_document_ids": [
+        "CH024",
+        "CH026",
+        "CH027"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH024",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH026",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH027",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q051",
+      "question_type": "multi_hop",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "이사벨과 함께 불법 유물 거래를 조사하는 유물 감정사는 누구인가?",
+      "reference": "유물 감정사 오스카다. 이사벨과 오스카는 조작된 왕실 기록과 불법 유물 거래를 함께 조사한다.",
+      "reference_contexts": [
+        "이사벨은(는) 서부 고도시 벨라크을(를) 중심으로 활동하는 수석 기록관이다. 나이는 36세이며 황혼 기록원에 소속되어 있다. 왕실 기록의 조작을 발견한 뒤 금서와 사라진 문서를 수집하는 기록원을 세웠다. 성격은 논리적이고 꼼꼼하며 권력과 맞선다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 고대 문자 해독과 기억 잔향 복원이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 이사벨과 오스카는 조작된 왕실 기록과 불법 유물 거래를 함께 조사한다. 에녹은 이사벨의 기록원에서 역사 자료를 얻어 희곡을 쓰고 이사벨은 사실 관계를 검토한다.",
+        "오스카은(는) 서부 고도시 벨라크을(를) 중심으로 활동하는 유물 감정사이다. 나이는 29세이며 황혼 기록원에 소속되어 있다. 가족이 가짜 유물 거래로 몰락한 뒤 불법 유물 유통을 추적한다. 성격은 차분하고 회의적이며 출처를 중시한다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 마력 유물 감정과 위조 판별이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 이사벨과 오스카는 조작된 왕실 기록과 불법 유물 거래를 함께 조사한다. 오스카와 데미안은 데미안이 도굴꾼이던 시절 거래로 얽혔으며 지금은 불법 유물 회수에 협력한다."
+      ],
+      "reference_document_ids": [
+        "CH031",
+        "CH032"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH031",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH032",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q052",
+      "question_type": "multi_hop",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "네리와 함께 실종된 지하 도서관의 암호와 공간 구조를 연구하는 인물은 누구인가?",
+      "reference": "마력 지도 제작자 제온이다.",
+      "reference_contexts": [
+        "네리은(는) 서부 고도시 벨라크을(를) 중심으로 활동하는 암호 연구원이다. 나이는 24세이며 황혼 기록원에 소속되어 있다. 실종된 스승이 남긴 마지막 암호를 풀기 위해 기록원에서 연구한다. 성격은 빠르고 예민하며 수수께끼를 즐긴다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 다중 치환 암호와 마력 암호 해독이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 네리와 제온은 실종된 지하 도서관의 암호와 공간 구조를 공동 연구한다.",
+        "제온은(는) 서부 고도시 벨라크을(를) 중심으로 활동하는 마력 지도 제작자이다. 나이는 27세이며 황혼 기록원에 소속되어 있다. 도시 지하에서 현실에 존재하지 않는 복도를 발견하고 지하 도서관을 찾는다. 성격은 상상력이 풍부하고 조용하며 혼자 일한다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 공간 왜곡 흔적 탐지이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 네리와 제온은 실종된 지하 도서관의 암호와 공간 구조를 공동 연구한다."
+      ],
+      "reference_document_ids": [
+        "CH033",
+        "CH036"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH033",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH036",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q053",
+      "question_type": "multi_hop",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "라울에게 금서 취급 규칙을 배운 루미와 책·교육 자료를 교환하는 마을 교사는 누구인가?",
+      "reference": "경계 마을 연합의 학교 교사 소피다.",
+      "reference_contexts": [
+        "라울은(는) 서부 고도시 벨라크을(를) 중심으로 활동하는 금서 보관관이다. 나이는 48세이며 황혼 기록원에 소속되어 있다. 금서 실험 사고로 동료를 잃은 뒤 지하 봉인실을 관리한다. 성격은 엄격하고 신중하며 금지 지식의 위험을 안다 외형은 활동하기 편한 가죽 장비를 착용하고 몸 곳곳에 작은 흉터가 있다. 주요 능력은 봉인 마법과 위험 문서 격리이다. 다만 직접적인 근접 전투에는 상대적으로 취약하다. 현재의 목표는 과거 사건의 진실을 밝혀 피해를 입은 사람들의 명예를 회복하는 것 대표 소지품은 중요한 장소와 인물의 이름을 적은 접이식 수첩이다. 인물 관계: 라울은 루미에게 금서 취급 규칙을 가르치며 엄격하지만 보호자처럼 대한다.",
+        "루미은(는) 서부 고도시 벨라크을(를) 중심으로 활동하는 견습 사서이다. 나이는 20세이며 황혼 기록원에 소속되어 있다. 도서관에서 자랐으며 책에 남은 감정을 희미하게 느끼는 능력이 있다. 성격은 밝고 수다스러우며 책 속 인물에 몰입한다 외형은 활동하기 편한 가죽 장비를 착용하고 몸 곳곳에 작은 흉터가 있다. 주요 능력은 책의 잔향을 감지하는 감응력이다. 다만 직접적인 근접 전투에는 상대적으로 취약하다. 현재의 목표는 과거 사건의 진실을 밝혀 피해를 입은 사람들의 명예를 회복하는 것 대표 소지품은 중요한 장소와 인물의 이름을 적은 접이식 수첩이다. 인물 관계: 라울은 루미에게 금서 취급 규칙을 가르치며 엄격하지만 보호자처럼 대한다. 루미와 소피는 책과 교육 자료를 교환하며 마을 도서실을 함께 풍성하게 만든다.",
+        "소피은(는) 서북부 안개 경계지대을(를) 중심으로 활동하는 학교 교사이다. 나이는 26세이며 경계 마을 연합에 소속되어 있다. 도시 학교에서 차별을 경험한 뒤 고향으로 돌아와 작은 도서실을 운영한다. 성격은 인내심이 많고 정의감이 강하며 질문을 존중한다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 기초 문자 교육과 역사 구술이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 루미와 소피는 책과 교육 자료를 교환하며 마을 도서실을 함께 풍성하게 만든다. 레나와 소피는 마을 아이들을 위한 생태 수업을 함께 연다."
+      ],
+      "reference_document_ids": [
+        "CH034",
+        "CH039",
+        "CH098"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH034",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH039",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH098",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q054",
+      "question_type": "multi_hop",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "그레고르의 지휘 아래 복무하며 과거 민간인 공격에 대한 죄책감을 속죄하려는 중장보병은 누구인가?",
+      "reference": "중장보병 울릭이다.",
+      "reference_contexts": [
+        "그레고르은(는) 북부 설산 철벽 산성을(를) 중심으로 활동하는 산성 총사령관이다. 나이는 50세이며 철벽 산성 수비대에 소속되어 있다. 변경 전쟁에서 가족을 잃고 산성 주민을 전쟁의 희생양으로 만들지 않으려 한다. 성격은 엄격하고 현실적이며 병사의 생존을 우선한다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 대형 방패 진형과 공성전 지휘이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 그레고르는 브리카의 방어 설계를 신뢰하고 브리카는 주민 안전을 우선하는 그레고르를 존중한다. 울릭은 그레고르의 지휘 아래 과거 민간인 공격의 죄책감을 속죄하려 한다.",
+        "울릭은(는) 북부 설산 철벽 산성을(를) 중심으로 활동하는 중장보병이다. 나이는 35세이며 철벽 산성 수비대에 소속되어 있다. 용병 시절 민간인 마을을 공격한 죄책감으로 수비대에서 속죄하려 한다. 성격은 과묵하고 충성심이 강하며 약속을 무겁게 여긴다 외형은 활동하기 편한 가죽 장비를 착용하고 몸 곳곳에 작은 흉터가 있다. 주요 능력은 중갑 전투와 통로 방어이다. 다만 직접적인 근접 전투에는 상대적으로 취약하다. 현재의 목표는 과거 사건의 진실을 밝혀 피해를 입은 사람들의 명예를 회복하는 것 대표 소지품은 중요한 장소와 인물의 이름을 적은 접이식 수첩이다. 인물 관계: 울릭은 그레고르의 지휘 아래 과거 민간인 공격의 죄책감을 속죄하려 한다."
+      ],
+      "reference_document_ids": [
+        "CH041",
+        "CH044"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH041",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH044",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q055",
+      "question_type": "multi_hop",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "펜과 함께 산악 통신 경로를 점검하는 산악 정찰병은 누구인가?",
+      "reference": "산악 정찰병 소렌이다.",
+      "reference_contexts": [
+        "펜은(는) 북부 설산 철벽 산성을(를) 중심으로 활동하는 통신병이다. 나이는 23세이며 철벽 산성 수비대에 소속되어 있다. 산길에 익숙한 목동 출신으로 전선 사이 통신 지연을 줄이려 한다. 성격은 빠르고 낙천적이며 긴장을 잘 푼다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 신호 마법과 장거리 전령이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 펜과 소렌은 산악 통신 경로를 함께 점검하는 친구로 서로의 성격을 보완한다.",
+        "소렌은(는) 북부 설산 철벽 산성을(를) 중심으로 활동하는 산악 정찰병이다. 나이는 28세이며 철벽 산성 수비대에 소속되어 있다. 산악 안내자 집안 출신으로 산 너머의 야간 불빛을 조사한다. 성격은 독립적이고 예민하며 위험을 미리 감지한다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 빙벽 등반과 눈보라 흔적 추적이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 펜과 소렌은 산악 통신 경로를 함께 점검하는 친구로 서로의 성격을 보완한다."
+      ],
+      "reference_document_ids": [
+        "CH043",
+        "CH047"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH043",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH047",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q056",
+      "question_type": "multi_hop",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "하르트에게 대장장이 기술과 책임을 배우는 견습생은 누구인가?",
+      "reference": "견습 대장장이 티모다.",
+      "reference_contexts": [
+        "하르트은(는) 북부 설산 철벽 산성을(를) 중심으로 활동하는 대장장이이다. 나이는 61세이며 철벽 산성 수비대에 소속되어 있다. 평생 산성에서 무기를 만들었으며 브리카의 스승이다. 성격은 고집이 세고 정직하며 물건의 역사를 존중한다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 특수 합금 제련과 무기 수리이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 하르트는 티모의 대장장이 스승이며 무기를 만드는 기술보다 책임을 먼저 가르친다.",
+        "티모은(는) 북부 설산 철벽 산성을(를) 중심으로 활동하는 견습 대장장이이다. 나이는 18세이며 철벽 산성 수비대에 소속되어 있다. 전쟁 고아로 하르트의 대장간에서 일하며 무기를 만드는 책임을 배운다. 성격은 호기심이 많고 성실하며 실수를 숨기지 않는다 외형은 활동하기 편한 가죽 장비를 착용하고 몸 곳곳에 작은 흉터가 있다. 주요 능력은 금속 감별과 기초 룬 각인이다. 다만 직접적인 근접 전투에는 상대적으로 취약하다. 현재의 목표는 과거 사건의 진실을 밝혀 피해를 입은 사람들의 명예를 회복하는 것 대표 소지품은 중요한 장소와 인물의 이름을 적은 접이식 수첩이다. 인물 관계: 하르트는 티모의 대장장이 스승이며 무기를 만드는 기술보다 책임을 먼저 가르친다."
+      ],
+      "reference_document_ids": [
+        "CH046",
+        "CH049"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH046",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH049",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q057",
+      "question_type": "multi_hop",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "아스트라와 함께 비공정에서 일하는 기관사 테오의 후유증을 관리하는 의사는 누구인가?",
+      "reference": "유랑단 의사 칼릭이 테오의 엔진 사고 후유증을 관리한다.",
+      "reference_contexts": [
+        "아스트라은(는) 중앙 고원과 부유섬을(를) 중심으로 활동하는 비공정 조종사이다. 나이는 29세이며 창공 유랑단에 소속되어 있다. 고원 마을에서 자라 추락한 비공정을 수리하며 조종을 배웠고 유랑단을 이끈다. 성격은 자신감이 넘치고 자유를 사랑하며 동료를 가족처럼 여긴다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 기류 감응과 비공정 조종이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 아스트라와 테오는 어린 시절부터 함께 자란 비공정 동료다. 서로에게 특별한 감정이 있지만 아직 연인이라고 부르지는 않는다. 가렌은 아스트라가 자신의 과거를 알고도 유랑단에 받아준 일을 고맙게 여긴다.",
+        "테오은(는) 중앙 고원과 부유섬을(를) 중심으로 활동하는 항공 기관사이다. 나이는 27세이며 창공 유랑단에 소속되어 있다. 아스트라와 어린 시절부터 함께 자랐고 연료 없는 장거리 비행 엔진을 만들고 싶어 한다. 성격은 낙천적이고 손재주가 좋으며 아스트라를 놀린다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 마력 엔진 정비와 부력석 조율이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 아스트라와 테오는 어린 시절부터 함께 자란 비공정 동료다. 서로에게 특별한 감정이 있지만 아직 연인이라고 부르지는 않는다. 칼릭은 테오의 엔진 사고 후유증을 관리하는 주치의다.",
+        "칼릭은(는) 중앙 고원과 부유섬을(를) 중심으로 활동하는 유랑단 의사이다. 나이는 53세이며 창공 유랑단에 소속되어 있다. 제국 의학원에서 추방된 의사로 하늘에서 일하는 이들의 질병을 연구한다. 성격은 침착하고 냉소적이지만 환자를 버리지 않는다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 고산병 치료와 마력 중독 처치이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 칼릭은 테오의 엔진 사고 후유증을 관리하는 주치의다."
+      ],
+      "reference_document_ids": [
+        "CH051",
+        "CH052",
+        "CH057"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH051",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH052",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH057",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q058",
+      "question_type": "multi_hop",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "노바와 함께 부유섬의 이동 경로를 연구하는 지도 제작자는 누구인가?",
+      "reference": "지도 제작자 리오다.",
+      "reference_contexts": [
+        "노바은(는) 중앙 고원과 부유섬을(를) 중심으로 활동하는 기상 관측사이다. 나이는 19세이며 창공 유랑단에 소속되어 있다. 고향 부유섬이 안개 속으로 사라진 뒤 섬의 귀환 주기를 계산한다. 성격은 명랑하고 호기심이 많으며 하늘을 기록한다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 구름 판독과 번개 예측이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 노바와 리오는 부유섬의 이동 경로를 공동 연구한다.",
+        "리오은(는) 중앙 고원과 부유섬을(를) 중심으로 활동하는 지도 제작자이다. 나이는 32세이며 창공 유랑단에 소속되어 있다. 유랑 상인 집안에서 자라 모든 부유섬을 연결하는 공개 항로 지도를 만들려 한다. 성격은 차분하고 낭만적이며 길을 잃는 일을 두려워하지 않는다 외형은 밝은 색 천과 개인적인 장신구를 즐겨 사용하며 표정 변화가 풍부하다. 주요 능력은 공간 좌표 기록과 별자리 지도이다. 다만 넓은 지역을 대상으로 능력을 쓰면 집중력이 급격히 저하된다. 현재의 목표는 잃어버린 가족 또는 동료에 관한 단서를 찾아 관계를 회복하는 것 대표 소지품은 직접 손질한 도구 또는 무기와 작은 수리 키트이다. 인물 관계: 노바와 리오는 부유섬의 이동 경로를 공동 연구한다."
+      ],
+      "reference_document_ids": [
+        "CH053",
+        "CH055"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH053",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH055",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q059",
+      "question_type": "multi_hop",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "레온과 세금 개혁 및 평화 협정을 추진하는 외교관은 누구인가?",
+      "reference": "외교관 아델이다.",
+      "reference_contexts": [
+        "레온은(는) 동남부 청해 왕도을(를) 중심으로 활동하는 왕세자이다. 나이는 28세이며 청해 왕국 궁정에 소속되어 있다. 귀족과 어민 사이의 세금 불평등을 개혁하려 한다. 성격은 책임감이 강하고 이상주의적이며 정치 계산에 서툴다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 물의 방벽과 왕실 검술이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 레온과 아델은 세금 개혁과 평화 협정을 함께 추진하며 깊은 신뢰를 쌓았다. 공식 연인 관계는 아니다.",
+        "아델은(는) 동남부 청해 왕도을(를) 중심으로 활동하는 외교관이다. 나이는 30세이며 청해 왕국 궁정에 소속되어 있다. 어민 출신 장학생으로 청해 왕국과 주변 섬나라의 평화 협정을 추진한다. 성격은 침착하고 설득력이 높으며 진심을 숨기지 않는다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 협상술과 언어 마법이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 레온과 아델은 세금 개혁과 평화 협정을 함께 추진하며 깊은 신뢰를 쌓았다. 공식 연인 관계는 아니다."
+      ],
+      "reference_document_ids": [
+        "CH061",
+        "CH062"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH061",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH062",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q060",
+      "question_type": "multi_hop",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "마리엘과 항만의 불법 화물 및 안전 규정 위반을 조사하는 항만 담당자는 누구인가?",
+      "reference": "항만 감독관 라심이다.",
+      "reference_contexts": [
+        "마리엘은(는) 동남부 청해 왕도을(를) 중심으로 활동하는 왕실 해군 지휘관이다. 나이는 26세이며 청해 왕국 궁정에 소속되어 있다. 부패한 상관의 명령을 거부해 좌천된 뒤 해군 개혁을 추진한다. 성격은 단호하고 용감하며 규율을 중시한다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 해상 전술과 창술이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 마리엘과 라심은 항만의 불법 화물과 안전 규정 위반을 조사한다.",
+        "라심은(는) 동남부 청해 왕도을(를) 중심으로 활동하는 항만 감독관이다. 나이는 37세이며 청해 왕국 궁정에 소속되어 있다. 어민 집안 출신으로 부두 노동자의 안전 규정을 강화하려 한다. 성격은 실용적이고 말이 적으며 노동자의 사정을 이해한다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 항만 운영과 수중 구조이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 마리엘과 라심은 항만의 불법 화물과 안전 규정 위반을 조사한다."
+      ],
+      "reference_document_ids": [
+        "CH063",
+        "CH068"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH063",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH068",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q061",
+      "question_type": "multi_hop",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "유나가 조사하는 왕실 연못의 검은 물을 분석하는 왕실 약제사는 누구인가?",
+      "reference": "왕실 약제사 벨라다.",
+      "reference_contexts": [
+        "유나은(는) 동남부 청해 왕도을(를) 중심으로 활동하는 왕실 정원사이다. 나이는 22세이며 청해 왕국 궁정에 소속되어 있다. 왕궁 연못의 물고기가 죽는 사건을 조사하며 검은 물의 원인을 찾는다. 성격은 다정하고 관찰력이 뛰어나며 비밀을 잘 지킨다 외형은 밝은 색 천과 개인적인 장신구를 즐겨 사용하며 표정 변화가 풍부하다. 주요 능력은 수생 식물 재배와 독초 감별이다. 다만 넓은 지역을 대상으로 능력을 쓰면 집중력이 급격히 저하된다. 현재의 목표는 잃어버린 가족 또는 동료에 관한 단서를 찾아 관계를 회복하는 것 대표 소지품은 직접 손질한 도구 또는 무기와 작은 수리 키트이다. 인물 관계: 유나와 벨라는 왕실 연못의 검은 물을 조사하는 친구이자 연구 협력자다.",
+        "벨라은(는) 동남부 청해 왕도을(를) 중심으로 활동하는 왕실 약제사이다. 나이는 33세이며 청해 왕국 궁정에 소속되어 있다. 왕실 의무실에서 일하며 연못의 검은 물이 사람에게 미치는 영향을 분석한다. 성격은 차분하고 호기심이 많으며 비밀을 지킨다 외형은 활동하기 편한 가죽 장비를 착용하고 몸 곳곳에 작은 흉터가 있다. 주요 능력은 약물 조제와 마력 독성 분석이다. 다만 직접적인 근접 전투에는 상대적으로 취약하다. 현재의 목표는 과거 사건의 진실을 밝혀 피해를 입은 사람들의 명예를 회복하는 것 대표 소지품은 중요한 장소와 인물의 이름을 적은 접이식 수첩이다. 인물 관계: 유나와 벨라는 왕실 연못의 검은 물을 조사하는 친구이자 연구 협력자다."
+      ],
+      "reference_document_ids": [
+        "CH065",
+        "CH069"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH065",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH069",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q062",
+      "question_type": "multi_hop",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "라일라와 약초 및 향료의 약효를 검증하는 향료 감정사는 누구인가?",
+      "reference": "향료 감정사 파리스다.",
+      "reference_contexts": [
+        "자히르은(는) 남서부 붉은 사막을(를) 중심으로 활동하는 대상단주이다. 나이는 40세이며 황사 대상단에 소속되어 있다. 막내 상인에서 대상단주가 되었으며 오아시스 사이의 자유 교역로를 확보하려 한다. 성격은 협상에 능하고 신중하며 가족과 동료를 우선한다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 사막 길 찾기와 모래 폭풍 예측이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 자히르와 라일라는 서로의 판단을 존중하는 배우자이자 대상단 공동 운영자다.",
+        "라일라은(는) 남서부 붉은 사막을(를) 중심으로 활동하는 사막 의술사이다. 나이는 35세이며 황사 대상단에 소속되어 있다. 자히르의 배우자이자 동업자로 유목민에게 의료 지식을 전한다. 성격은 현명하고 독립적이며 타인의 선택을 존중한다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 사막 약초 치료와 열병 해독이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 자히르와 라일라는 서로의 판단을 존중하는 배우자이자 대상단 공동 운영자다. 라일라와 파리스는 약초와 향료의 약효를 검증하고 희귀 식물의 남획을 막으려 한다.",
+        "파리스은(는) 남서부 붉은 사막을(를) 중심으로 활동하는 향료 감정사이다. 나이는 32세이며 황사 대상단에 소속되어 있다. 희귀 향료의 남획을 막기 위해 합법 재배지를 만들었다. 성격은 세심하고 사교적이며 기억력이 좋다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 향료 식별과 감각 교란 향 제조이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 라일라와 파리스는 약초와 향료의 약효를 검증하고 희귀 식물의 남획을 막으려 한다."
+      ],
+      "reference_document_ids": [
+        "CH071",
+        "CH072",
+        "CH078"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH071",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH072",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH078",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q063",
+      "question_type": "multi_hop",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "사미르의 친구 야라와 함께 불법 채굴단의 이동 경로를 추적하는 모래 사냥꾼은 누구인가?",
+      "reference": "모래 사냥꾼 누라다. 누라는 야라와 불법 채굴단의 이동 경로를 추적한다.",
+      "reference_contexts": [
+        "사미르은(는) 남서부 붉은 사막을(를) 중심으로 활동하는 견습 상인이다. 나이는 18세이며 황사 대상단에 소속되어 있다. 자히르와 라일라가 보호하는 조카로 대상단에서 자랐으며 첫 교역 계약을 꿈꾼다. 성격은 활발하고 성급하지만 배움이 빠르다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 흥정과 낙타 관리이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 사미르와 야라는 어린 시절부터 알고 지낸 친구로 서로의 꿈을 응원하고 무모한 결정을 말린다.",
+        "누라은(는) 남서부 붉은 사막을(를) 중심으로 활동하는 모래 사냥꾼이다. 나이는 29세이며 황사 대상단에 소속되어 있다. 불법 채굴단 때문에 가족의 목초지를 잃고 채굴 증거를 모은다. 성격은 대담하고 독립적이며 약속을 어기는 자를 싫어한다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 모래 아래 움직임 감지와 창술이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 누라와 야라는 불법 채굴단의 이동 경로를 추적한다.",
+        "야라은(는) 남서부 붉은 사막을(를) 중심으로 활동하는 전령이다. 나이는 21세이며 황사 대상단에 소속되어 있다. 사막 변두리에서 자라 부족 사이의 전령망을 만들고 싶어 한다. 성격은 빠르고 솔직하며 어려운 길을 즐긴다 외형은 활동하기 편한 가죽 장비를 착용하고 몸 곳곳에 작은 흉터가 있다. 주요 능력은 장거리 달리기와 흔적 감추기이다. 다만 직접적인 근접 전투에는 상대적으로 취약하다. 현재의 목표는 과거 사건의 진실을 밝혀 피해를 입은 사람들의 명예를 회복하는 것 대표 소지품은 중요한 장소와 인물의 이름을 적은 접이식 수첩이다. 인물 관계: 사미르와 야라는 어린 시절부터 알고 지낸 친구로 서로의 꿈을 응원하고 무모한 결정을 말린다. 누라와 야라는 불법 채굴단의 이동 경로를 추적한다."
+      ],
+      "reference_document_ids": [
+        "CH073",
+        "CH077",
+        "CH079"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH073",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH077",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH079",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q064",
+      "question_type": "multi_hop",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "베아트리스에게 검열 기관의 동향을 전달하는 인물과 극단에 익명 후원하는 인물은 각각 누구인가?",
+      "reference": "검열 기관의 동향을 전달하는 인물은 키안이고, 극단에 익명으로 자금을 지원하는 인물은 세라프다.",
+      "reference_contexts": [
+        "베아트리스은(는) 중앙 교역도시 라벤을(를) 중심으로 활동하는 극단장 겸 배우이다. 나이는 34세이며 검은 가면 극단에 소속되어 있다. 귀족 저택의 하녀 출신으로 부패한 귀족의 비밀을 알고 도망쳐 풍자극으로 진실을 전한다. 성격은 표현력이 풍부하고 영리하며 무대 밖에서는 경계심이 강하다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 목소리 모사와 감정 연기이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 베아트리스와 실로는 극단의 창작 동료이자 연인이다. 실로는 베아트리스의 가면을 만들고 베아트리스는 실로가 자신답게 살도록 기다려 준다. 키안은 베아트리스에게 검열 기관의 동향을 전달하고 베아트리스는 그의 과거를 캐묻지 않는다. 세라프는 과거 검열 기관에 협력한 죄를 갚기 위해 베아트리스의 극단에 익명으로 자금을 지원한다.",
+        "키안은(는) 중앙 교역도시 라벤을(를) 중심으로 활동하는 정보 수집 배우이다. 나이는 31세이며 검은 가면 극단에 소속되어 있다. 전직 도시 경비대 정보원으로 부패를 목격하고 떠나 극단에 정보를 제공한다. 성격은 능청스럽고 재치 있으며 위험 앞에서 침착하다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 잠입 연기와 표정 모사이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 키안은 베아트리스에게 검열 기관의 동향을 전달하고 베아트리스는 그의 과거를 캐묻지 않는다.",
+        "세라프은(는) 중앙 교역도시 라벤을(를) 중심으로 활동하는 전직 귀족 후원자이다. 나이는 39세이며 검은 가면 극단에 소속되어 있다. 과거 검열 기관에 자금을 댔으나 진실을 알고 재산 일부를 극단에 익명 후원한다. 성격은 세련되고 신중하며 죄책감을 행동으로 갚으려 한다 외형은 밝은 색 천과 개인적인 장신구를 즐겨 사용하며 표정 변화가 풍부하다. 주요 능력은 사교계 정보망과 자금 조달이다. 다만 넓은 지역을 대상으로 능력을 쓰면 집중력이 급격히 저하된다. 현재의 목표는 잃어버린 가족 또는 동료에 관한 단서를 찾아 관계를 회복하는 것 대표 소지품은 직접 손질한 도구 또는 무기와 작은 수리 키트이다. 인물 관계: 세라프는 과거 검열 기관에 협력한 죄를 갚기 위해 베아트리스의 극단에 익명으로 자금을 지원한다."
+      ],
+      "reference_document_ids": [
+        "CH081",
+        "CH087",
+        "CH090"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH081",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH087",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH090",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q065",
+      "question_type": "multi_hop",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "마고에게 의상 준비를 배우는 견습 무용수와 마고와 무대 전투 장면을 설계하는 검투사는 각각 누구인가?",
+      "reference": "견습 무용수는 아샤이고, 무대 전투 장면을 마고와 함께 설계하는 검투사는 로제다.",
+      "reference_contexts": [
+        "로제은(는) 중앙 교역도시 라벤을(를) 중심으로 활동하는 무대 검투사이다. 나이는 25세이며 검은 가면 극단에 소속되어 있다. 외모로 평가하는 경기장을 떠나 여성 검투사의 편견을 깨는 공연을 만든다. 성격은 활달하고 승부욕이 강하며 친구를 챙긴다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 무대 검술과 곡예 전투이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 로제와 마고는 무대 전투 장면과 의상을 함께 설계하며 안전 장치를 점검한다.",
+        "마고은(는) 중앙 교역도시 라벤을(를) 중심으로 활동하는 의상 감독이다. 나이는 57세이며 검은 가면 극단에 소속되어 있다. 전쟁으로 가족을 잃은 뒤 의상실을 운영하다 극단의 의상을 맡게 됐다. 성격은 현실적이고 다정하며 단원들의 생활을 챙긴다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 변장 의상 제작과 빠른 수선이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 로제와 마고는 무대 전투 장면과 의상을 함께 설계하며 안전 장치를 점검한다. 마고는 아샤에게 의상 수선과 무대 준비를 가르친다.",
+        "아샤은(는) 중앙 교역도시 라벤을(를) 중심으로 활동하는 견습 무용수이다. 나이는 18세이며 검은 가면 극단에 소속되어 있다. 축제가 금지된 고향 마을의 전통 춤을 잊히지 않게 기록하려 극단에 합류했다. 성격은 수줍지만 무대에서는 대담하며 노력파다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 리듬 기반 회피술과 민속 무용이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 마고는 아샤에게 의상 수선과 무대 준비를 가르친다."
+      ],
+      "reference_document_ids": [
+        "CH083",
+        "CH086",
+        "CH088"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH083",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH086",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH088",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q066",
+      "question_type": "organization_region",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "중앙 교역도시 라벤의 검은 가면 극단에서 극단장과 배우를 겸하는 인물은 누구인가?",
+      "reference": "베아트리스다.",
+      "reference_contexts": [
+        "베아트리스은(는) 중앙 교역도시 라벤을(를) 중심으로 활동하는 극단장 겸 배우이다. 나이는 34세이며 검은 가면 극단에 소속되어 있다. 귀족 저택의 하녀 출신으로 부패한 귀족의 비밀을 알고 도망쳐 풍자극으로 진실을 전한다. 성격은 표현력이 풍부하고 영리하며 무대 밖에서는 경계심이 강하다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 목소리 모사와 감정 연기이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 베아트리스와 실로는 극단의 창작 동료이자 연인이다. 실로는 베아트리스의 가면을 만들고 베아트리스는 실로가 자신답게 살도록 기다려 준다. 키안은 베아트리스에게 검열 기관의 동향을 전달하고 베아트리스는 그의 과거를 캐묻지 않는다. 세라프는 과거 검열 기관에 협력한 죄를 갚기 위해 베아트리스의 극단에 익명으로 자금을 지원한다."
+      ],
+      "reference_document_ids": [
+        "CH081"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH081",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q067",
+      "question_type": "organization_region",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "북부 설산 철벽 산성에서 공성 장치와 성벽 방어 설계를 담당하는 인물은 누구인가?",
+      "reference": "브리카다.",
+      "reference_contexts": [
+        "브리카은(는) 북부 설산 철벽 산성을(를) 중심으로 활동하는 공성 기술자이다. 나이는 42세이며 철벽 산성 수비대에 소속되어 있다. 대장장이 집안 출신으로 주민 피해를 줄이는 방어 장치를 개발한다. 성격은 직설적이고 창의적이며 위험을 계산한다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 투석기 설계와 성벽 보강이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 그레고르는 브리카의 방어 설계를 신뢰하고 브리카는 주민 안전을 우선하는 그레고르를 존중한다."
+      ],
+      "reference_document_ids": [
+        "CH042"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH042",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q068",
+      "question_type": "organization_region",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "남부 해안 잿불 항구에서 해류 판독과 폭풍 항해를 담당하는 상단 선장은 누구인가?",
+      "reference": "마레크다.",
+      "reference_contexts": [
+        "마레크은(는) 남부 해안 잿불 항구을(를) 중심으로 활동하는 상단 선장이다. 나이는 38세이며 잿불 항구 자유상단에 소속되어 있다. 난파선 생존자에서 작은 배 한 척으로 무역을 시작해 항구의 독점 무역에 맞선다. 성격은 대담하고 사교적이며 선원에게 책임감이 깊다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 해류 판독과 폭풍 항해이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 마레크와 이브는 오랜 항해 동료이자 연인이다. 실종된 이브의 아버지 문제에서는 의견이 엇갈린다. 마레크는 토르를 갑판장으로 신뢰하며 토르는 선원 안전에 관해 마레크에게 직언한다."
+      ],
+      "reference_document_ids": [
+        "CH011"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH011",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q069",
+      "question_type": "organization_region",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "동부 에메랄드 숲에서 숲의 심장나무와 검은 뿌리의 근원을 찾는 수호자는 누구인가?",
+      "reference": "엘로윈이다.",
+      "reference_contexts": [
+        "엘로윈은(는) 동부 에메랄드 숲을(를) 중심으로 활동하는 숲의 수호자이다. 나이는 120세이며 녹엽 수호회에 소속되어 있다. 긴 수명의 엘프 수호자로 숲의 심장나무를 오염시키는 검은 뿌리의 근원을 찾는다. 성격은 인내심이 깊고 자연의 균형을 중시한다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 식물 성장과 숲의 기억 청취이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 엘로윈과 바야는 오랜 친구다. 바야는 엘로윈이 외부인을 지나치게 경계할 때 현실적인 조언을 한다."
+      ],
+      "reference_document_ids": [
+        "CH021"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH021",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q070",
+      "question_type": "organization_region",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "서부 고도시 벨라크의 황혼 기록원에서 금서 보관과 봉인 마법을 담당하는 인물은 누구인가?",
+      "reference": "라울이다.",
+      "reference_contexts": [
+        "라울은(는) 서부 고도시 벨라크을(를) 중심으로 활동하는 금서 보관관이다. 나이는 48세이며 황혼 기록원에 소속되어 있다. 금서 실험 사고로 동료를 잃은 뒤 지하 봉인실을 관리한다. 성격은 엄격하고 신중하며 금지 지식의 위험을 안다 외형은 활동하기 편한 가죽 장비를 착용하고 몸 곳곳에 작은 흉터가 있다. 주요 능력은 봉인 마법과 위험 문서 격리이다. 다만 직접적인 근접 전투에는 상대적으로 취약하다. 현재의 목표는 과거 사건의 진실을 밝혀 피해를 입은 사람들의 명예를 회복하는 것 대표 소지품은 중요한 장소와 인물의 이름을 적은 접이식 수첩이다. 인물 관계: 라울은 루미에게 금서 취급 규칙을 가르치며 엄격하지만 보호자처럼 대한다."
+      ],
+      "reference_document_ids": [
+        "CH034"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH034",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q071",
+      "question_type": "organization_region",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "중앙 고원과 부유섬을 오가며 비공정을 조종하고 창공 유랑단을 이끄는 인물은 누구인가?",
+      "reference": "아스트라다.",
+      "reference_contexts": [
+        "아스트라은(는) 중앙 고원과 부유섬을(를) 중심으로 활동하는 비공정 조종사이다. 나이는 29세이며 창공 유랑단에 소속되어 있다. 고원 마을에서 자라 추락한 비공정을 수리하며 조종을 배웠고 유랑단을 이끈다. 성격은 자신감이 넘치고 자유를 사랑하며 동료를 가족처럼 여긴다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 기류 감응과 비공정 조종이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 아스트라와 테오는 어린 시절부터 함께 자란 비공정 동료다. 서로에게 특별한 감정이 있지만 아직 연인이라고 부르지는 않는다. 가렌은 아스트라가 자신의 과거를 알고도 유랑단에 받아준 일을 고맙게 여긴다."
+      ],
+      "reference_document_ids": [
+        "CH051"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH051",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q072",
+      "question_type": "organization_region",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "동남부 청해 왕도에서 왕실 해군을 지휘하는 인물은 누구인가?",
+      "reference": "마리엘이다.",
+      "reference_contexts": [
+        "마리엘은(는) 동남부 청해 왕도을(를) 중심으로 활동하는 왕실 해군 지휘관이다. 나이는 26세이며 청해 왕국 궁정에 소속되어 있다. 부패한 상관의 명령을 거부해 좌천된 뒤 해군 개혁을 추진한다. 성격은 단호하고 용감하며 규율을 중시한다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 해상 전술과 창술이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 마리엘과 라심은 항만의 불법 화물과 안전 규정 위반을 조사한다."
+      ],
+      "reference_document_ids": [
+        "CH063"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH063",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q073",
+      "question_type": "organization_region",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "남서부 붉은 사막에서 오아시스 사이의 자유 교역로를 확보하려는 대상단주는 누구인가?",
+      "reference": "자히르다.",
+      "reference_contexts": [
+        "자히르은(는) 남서부 붉은 사막을(를) 중심으로 활동하는 대상단주이다. 나이는 40세이며 황사 대상단에 소속되어 있다. 막내 상인에서 대상단주가 되었으며 오아시스 사이의 자유 교역로를 확보하려 한다. 성격은 협상에 능하고 신중하며 가족과 동료를 우선한다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 사막 길 찾기와 모래 폭풍 예측이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 자히르와 라일라는 서로의 판단을 존중하는 배우자이자 대상단 공동 운영자다."
+      ],
+      "reference_document_ids": [
+        "CH071"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH071",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q074",
+      "question_type": "organization_region",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "서북부 안개 경계지대에서 작은 도서실을 운영하며 학교 교사로 일하는 인물은 누구인가?",
+      "reference": "소피다.",
+      "reference_contexts": [
+        "소피은(는) 서북부 안개 경계지대을(를) 중심으로 활동하는 학교 교사이다. 나이는 26세이며 경계 마을 연합에 소속되어 있다. 도시 학교에서 차별을 경험한 뒤 고향으로 돌아와 작은 도서실을 운영한다. 성격은 인내심이 많고 정의감이 강하며 질문을 존중한다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 기초 문자 교육과 역사 구술이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 루미와 소피는 책과 교육 자료를 교환하며 마을 도서실을 함께 풍성하게 만든다. 레나와 소피는 마을 아이들을 위한 생태 수업을 함께 연다."
+      ],
+      "reference_document_ids": [
+        "CH098"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH098",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q075",
+      "question_type": "organization_region",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "은월 수도 아르덴의 백월 기사단에서 병참과 보급을 책임지는 인물은 누구인가?",
+      "reference": "에단이다.",
+      "reference_contexts": [
+        "에단은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 보급 책임관이다. 나이는 34세이며 백월 기사단에 소속되어 있다. 상단 출신으로 전쟁 중 보급로를 지킨 경험을 살려 병참을 맡는다. 성격은 현실적이고 꼼꼼하며 유머 감각이 있다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 야전 수리와 보급 계획이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 에단과 아린은 여러 원정에서 함께한 전우이며 서로의 판단을 신뢰한다."
+      ],
+      "reference_document_ids": [
+        "CH007"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH007",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q076",
+      "question_type": "organization_region",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "잿불 항구에서 실종 아동 거래 조직을 무너뜨리기 위해 소문망을 운영하는 인물은 누구인가?",
+      "reference": "정보 중개상 키라다.",
+      "reference_contexts": [
+        "키라은(는) 남부 해안 잿불 항구을(를) 중심으로 활동하는 정보 중개상이다. 나이는 28세이며 잿불 항구 자유상단에 소속되어 있다. 인신매매 조직에서 탈출한 뒤 항구의 실종 아동 거래 조직을 무너뜨리려 정보망을 만들었다. 성격은 재치 있고 경계심이 강하며 속내를 감춘다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 소문망 운영과 변장이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 나디아와 키라는 항구의 불법 거래를 추적하기 위해 계약 기록과 소문을 교환한다."
+      ],
+      "reference_document_ids": [
+        "CH018"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH018",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q077",
+      "question_type": "organization_region",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "에메랄드 숲에서 숲길 안내와 흔적 추적을 전문으로 하는 인물은 누구인가?",
+      "reference": "케드다.",
+      "reference_contexts": [
+        "케드은(는) 동부 에메랄드 숲을(를) 중심으로 활동하는 숲길 안내자이다. 나이는 37세이며 녹엽 수호회에 소속되어 있다. 인간 사냥꾼 출신으로 숲에서 길을 잃었다가 브리엔에게 구조되어 수호회에 합류했다. 성격은 과묵하고 현실적이며 길 잃은 이를 돕는다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 추적과 함정 해제이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 브리엔은 케드에게 숲의 경계와 생존 규칙을 가르쳤고 그가 수호회에 들어오도록 추천했다. 아셀과 케드는 숲 외곽에서 사라진 정령의 흔적을 함께 찾는다."
+      ],
+      "reference_document_ids": [
+        "CH026"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH026",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q078",
+      "question_type": "organization_region",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "벨라크에서 공간 왜곡 흔적을 탐지하고 마력 지도를 만드는 인물은 누구인가?",
+      "reference": "제온이다.",
+      "reference_contexts": [
+        "제온은(는) 서부 고도시 벨라크을(를) 중심으로 활동하는 마력 지도 제작자이다. 나이는 27세이며 황혼 기록원에 소속되어 있다. 도시 지하에서 현실에 존재하지 않는 복도를 발견하고 지하 도서관을 찾는다. 성격은 상상력이 풍부하고 조용하며 혼자 일한다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 공간 왜곡 흔적 탐지이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 네리와 제온은 실종된 지하 도서관의 암호와 공간 구조를 공동 연구한다."
+      ],
+      "reference_document_ids": [
+        "CH036"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH036",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q079",
+      "question_type": "organization_region",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "북부 설산 철벽 산성에서 외상 치료와 체온 유지 마법을 담당하는 야전 의무관은 누구인가?",
+      "reference": "엘다다.",
+      "reference_contexts": [
+        "엘다은(는) 북부 설산 철벽 산성을(를) 중심으로 활동하는 야전 의무관이다. 나이는 31세이며 철벽 산성 수비대에 소속되어 있다. 산악 마을 치료사 출신으로 동상으로 죽는 병사를 줄이려 한다. 성격은 차분하고 단호하며 감정에 휘둘리지 않는다 외형은 밝은 색 천과 개인적인 장신구를 즐겨 사용하며 표정 변화가 풍부하다. 주요 능력은 외상 치료와 체온 유지 마법이다. 다만 넓은 지역을 대상으로 능력을 쓰면 집중력이 급격히 저하된다. 현재의 목표는 잃어버린 가족 또는 동료에 관한 단서를 찾아 관계를 회복하는 것 대표 소지품은 직접 손질한 도구 또는 무기와 작은 수리 키트이다. 인물 관계: 현재 설정상 별도로 명시된 주요 인물 관계는 없으며, 개인의 목표와 소속 공동체를 중심으로 활동한다."
+      ],
+      "reference_document_ids": [
+        "CH045"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH045",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q080",
+      "question_type": "organization_region",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "중앙 교역도시 라벤에서 무대 장치 운영과 공연장 대피 계획을 관리하는 인물은 누구인가?",
+      "reference": "바스코다.",
+      "reference_contexts": [
+        "바스코은(는) 중앙 교역도시 라벤을(를) 중심으로 활동하는 극장 관리자이다. 나이는 46세이며 검은 가면 극단에 소속되어 있다. 화재로 극장을 잃은 경험이 있어 공연장 안전을 무엇보다 중시한다. 성격은 꼼꼼하고 현실적이며 위기 대응이 빠르다 외형은 활동하기 편한 가죽 장비를 착용하고 몸 곳곳에 작은 흉터가 있다. 주요 능력은 무대 장치 운영과 대피 계획이다. 다만 직접적인 근접 전투에는 상대적으로 취약하다. 현재의 목표는 과거 사건의 진실을 밝혀 피해를 입은 사람들의 명예를 회복하는 것 대표 소지품은 중요한 장소와 인물의 이름을 적은 접이식 수첩이다. 인물 관계: 현재 설정상 별도로 명시된 주요 인물 관계는 없으며, 개인의 목표와 소속 공동체를 중심으로 활동한다."
+      ],
+      "reference_document_ids": [
+        "CH089"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH089",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q081",
+      "question_type": "compound",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "아린의 직업, 대표 능력, 능력 사용의 한계를 함께 설명해줘.",
+      "reference": "아린은 마도검사이며 화염 마법과 검술을 결합한 홍염검을 사용한다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다.",
+      "reference_contexts": [
+        "아린은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 마도검사이다. 나이는 25세이며 백월 기사단에 소속되어 있다. 변방 마을 출신으로 마물 습격 때 세리아에게 구조된 뒤 기사단에 입단했다. 성격은 침착하지만 실패를 오래 곱씹는다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 화염 마법과 검술을 결합한 홍염검이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 아린과 세리아는 서로 사랑하는 연인이다. 세리아가 과거 아린을 구한 일을 계기로 가까워졌으며 서로의 독립적인 선택을 존중한다. 미레나는 아린에게 마력 제어와 전술 판단을 가르친 스승이다. 에단과 아린은 여러 원정에서 함께한 전우이며 서로의 판단을 신뢰한다."
+      ],
+      "reference_document_ids": [
+        "CH001"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH001",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q082",
+      "question_type": "compound",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "세리아의 직업은 무엇이며, 아린과 가까워진 계기는 무엇인가?",
+      "reference": "세리아는 성광 치유사이며, 과거 마물 습격 때 아린을 구조한 일을 계기로 아린과 가까워졌다.",
+      "reference_contexts": [
+        "아린은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 마도검사이다. 나이는 25세이며 백월 기사단에 소속되어 있다. 변방 마을 출신으로 마물 습격 때 세리아에게 구조된 뒤 기사단에 입단했다. 성격은 침착하지만 실패를 오래 곱씹는다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 화염 마법과 검술을 결합한 홍염검이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 아린과 세리아는 서로 사랑하는 연인이다. 세리아가 과거 아린을 구한 일을 계기로 가까워졌으며 서로의 독립적인 선택을 존중한다. 미레나는 아린에게 마력 제어와 전술 판단을 가르친 스승이다. 에단과 아린은 여러 원정에서 함께한 전우이며 서로의 판단을 신뢰한다.",
+        "세리아은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 성광 치유사이다. 나이는 27세이며 백월 기사단에 소속되어 있다. 귀족가 후계자였으나 정치적 거래를 거부하고 평민 병사의 처우 개선에 힘쓴다. 성격은 다정하고 단호하며 타인의 고통을 외면하지 못한다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 상처 봉합과 독 정화이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 아린과 세리아는 서로 사랑하는 연인이다. 세리아가 과거 아린을 구한 일을 계기로 가까워졌으며 서로의 독립적인 선택을 존중한다."
+      ],
+      "reference_document_ids": [
+        "CH001",
+        "CH002"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH001",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH002",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q083",
+      "question_type": "compound",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "카엘과 이안의 가족 관계를 설명하고, 이안이 잘하는 분야도 알려줘.",
+      "reference": "카엘은 이안의 형이다. 이안은 정면 승부보다 정찰과 정보 수집에 재능이 있으며 흔적 추적과 바람 도약을 활용한다.",
+      "reference_contexts": [
+        "카엘은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 검술 교관이다. 나이는 31세이며 백월 기사단에 소속되어 있다. 가난한 병사 집안의 장남으로 민간인을 구하려 명령을 어긴 전력이 있다. 성격은 무뚝뚝하고 원칙적이며 약자에게 약하다 외형은 은빛 장식과 차분한 색상의 옷을 즐겨 입으며 시선을 오래 맞춘다. 주요 능력은 반격 검술과 방패 없는 근접전이다. 다만 감정이 크게 흔들리면 능력의 정밀도가 떨어진다. 현재의 목표는 서로 다른 지역과 집단이 평화롭게 협력할 방법을 찾는 것 대표 소지품은 과거의 약속을 상징하는 금속 펜던트이다. 인물 관계: 카엘은 이안의 형이다. 이안은 형을 존경하지만 자신만의 정찰 방식으로 인정받고 싶어 한다. 로웬과 카엘은 훈련 방식은 다르지만 서로의 검술을 인정하는 라이벌이다.",
+        "이안은(는) 은월 수도 아르덴을(를) 중심으로 활동하는 정찰 기사이다. 나이는 24세이며 백월 기사단에 소속되어 있다. 카엘의 동생으로 정면 승부보다 정찰과 정보 수집에 재능이 있다. 성격은 호기심이 많고 말이 빠르며 독립심이 강하다 외형은 활동하기 편한 가죽 장비를 착용하고 몸 곳곳에 작은 흉터가 있다. 주요 능력은 흔적 추적과 바람 도약이다. 다만 직접적인 근접 전투에는 상대적으로 취약하다. 현재의 목표는 과거 사건의 진실을 밝혀 피해를 입은 사람들의 명예를 회복하는 것 대표 소지품은 중요한 장소와 인물의 이름을 적은 접이식 수첩이다. 인물 관계: 카엘은 이안의 형이다. 이안은 형을 존경하지만 자신만의 정찰 방식으로 인정받고 싶어 한다."
+      ],
+      "reference_document_ids": [
+        "CH003",
+        "CH004"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH003",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH004",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q084",
+      "question_type": "compound",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "마레크의 직업과 이브와의 관계를 함께 설명해줘.",
+      "reference": "마레크는 상단 선장이며 이브와 오랜 항해 동료이자 연인 관계다.",
+      "reference_contexts": [
+        "마레크은(는) 남부 해안 잿불 항구을(를) 중심으로 활동하는 상단 선장이다. 나이는 38세이며 잿불 항구 자유상단에 소속되어 있다. 난파선 생존자에서 작은 배 한 척으로 무역을 시작해 항구의 독점 무역에 맞선다. 성격은 대담하고 사교적이며 선원에게 책임감이 깊다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 해류 판독과 폭풍 항해이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 마레크와 이브는 오랜 항해 동료이자 연인이다. 실종된 이브의 아버지 문제에서는 의견이 엇갈린다. 마레크는 토르를 갑판장으로 신뢰하며 토르는 선원 안전에 관해 마레크에게 직언한다.",
+        "이브은(는) 남부 해안 잿불 항구을(를) 중심으로 활동하는 항해사이다. 나이는 33세이며 잿불 항구 자유상단에 소속되어 있다. 실종된 아버지가 남긴 미완성 항로 지도를 완성하려 한다. 성격은 독립적이고 냉정하며 증거를 중시한다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 별자리 항법과 바람 예측이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 마레크와 이브는 오랜 항해 동료이자 연인이다. 실종된 이브의 아버지 문제에서는 의견이 엇갈린다. 오르반은 이브의 아버지와 함께 항해한 옛 동료이며 미완성 항로 지도의 단서를 알고 있다."
+      ],
+      "reference_document_ids": [
+        "CH011",
+        "CH012"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH011",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH012",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q085",
+      "question_type": "compound",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "타린의 직업과 모라와 함께 연구하는 대상은 무엇인가?",
+      "reference": "타린은 약초사이며 모라와 함께 검은 뿌리의 독성을 연구하고 서로의 실험을 검토한다.",
+      "reference_contexts": [
+        "타린은(는) 동부 에메랄드 숲을(를) 중심으로 활동하는 약초사이다. 나이는 34세이며 녹엽 수호회에 소속되어 있다. 인간과 엘프 사이에서 태어나 양쪽의 의약 지식을 연결한다. 성격은 온화하고 꼼꼼하며 지식 공유를 즐긴다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 희귀 약초 식별과 해독제이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 타린과 루엔은 약초와 정령 생태 정보를 교환하며 사라진 정령의 흔적을 조사한다. 모라와 타린은 검은 뿌리의 독성을 연구하며 서로의 실험을 검토한다.",
+        "모라은(는) 동부 에메랄드 숲을(를) 중심으로 활동하는 균류 연구자이다. 나이는 41세이며 녹엽 수호회에 소속되어 있다. 지하 동굴의 균류를 연구하며 검은 뿌리의 독성을 중화하려 한다. 성격은 호기심이 강하고 엉뚱하며 안전을 경계한다 외형은 밝은 색 천과 개인적인 장신구를 즐겨 사용하며 표정 변화가 풍부하다. 주요 능력은 포자 분석과 생물 발광 약제이다. 다만 넓은 지역을 대상으로 능력을 쓰면 집중력이 급격히 저하된다. 현재의 목표는 잃어버린 가족 또는 동료에 관한 단서를 찾아 관계를 회복하는 것 대표 소지품은 직접 손질한 도구 또는 무기와 작은 수리 키트이다. 인물 관계: 모라와 타린은 검은 뿌리의 독성을 연구하며 서로의 실험을 검토한다."
+      ],
+      "reference_document_ids": [
+        "CH022",
+        "CH025"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH022",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH025",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q086",
+      "question_type": "compound",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "그레고르와 브리카의 직책은 각각 무엇이며, 두 사람은 산성 방어에서 어떻게 협력하는가?",
+      "reference": "그레고르는 산성 총사령관이고 브리카는 공성 기술자다. 그레고르는 브리카의 방어 설계를 신뢰하며 브리카는 주민 안전을 우선하는 그레고르를 존중한다.",
+      "reference_contexts": [
+        "그레고르은(는) 북부 설산 철벽 산성을(를) 중심으로 활동하는 산성 총사령관이다. 나이는 50세이며 철벽 산성 수비대에 소속되어 있다. 변경 전쟁에서 가족을 잃고 산성 주민을 전쟁의 희생양으로 만들지 않으려 한다. 성격은 엄격하고 현실적이며 병사의 생존을 우선한다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 대형 방패 진형과 공성전 지휘이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 그레고르는 브리카의 방어 설계를 신뢰하고 브리카는 주민 안전을 우선하는 그레고르를 존중한다. 울릭은 그레고르의 지휘 아래 과거 민간인 공격의 죄책감을 속죄하려 한다.",
+        "브리카은(는) 북부 설산 철벽 산성을(를) 중심으로 활동하는 공성 기술자이다. 나이는 42세이며 철벽 산성 수비대에 소속되어 있다. 대장장이 집안 출신으로 주민 피해를 줄이는 방어 장치를 개발한다. 성격은 직설적이고 창의적이며 위험을 계산한다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 투석기 설계와 성벽 보강이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 그레고르는 브리카의 방어 설계를 신뢰하고 브리카는 주민 안전을 우선하는 그레고르를 존중한다."
+      ],
+      "reference_document_ids": [
+        "CH041",
+        "CH042"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH041",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH042",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q087",
+      "question_type": "compound",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "아스트라와 테오의 관계 및 각자의 비공정 관련 역할을 설명해줘.",
+      "reference": "아스트라와 테오는 어린 시절부터 함께한 동료다. 아스트라는 비공정 조종사이고 테오는 항공 기관사다. 두 사람은 서로에게 특별한 감정이 있지만 연인이라고 명시되지는 않았다.",
+      "reference_contexts": [
+        "아스트라은(는) 중앙 고원과 부유섬을(를) 중심으로 활동하는 비공정 조종사이다. 나이는 29세이며 창공 유랑단에 소속되어 있다. 고원 마을에서 자라 추락한 비공정을 수리하며 조종을 배웠고 유랑단을 이끈다. 성격은 자신감이 넘치고 자유를 사랑하며 동료를 가족처럼 여긴다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 기류 감응과 비공정 조종이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 아스트라와 테오는 어린 시절부터 함께 자란 비공정 동료다. 서로에게 특별한 감정이 있지만 아직 연인이라고 부르지는 않는다. 가렌은 아스트라가 자신의 과거를 알고도 유랑단에 받아준 일을 고맙게 여긴다.",
+        "테오은(는) 중앙 고원과 부유섬을(를) 중심으로 활동하는 항공 기관사이다. 나이는 27세이며 창공 유랑단에 소속되어 있다. 아스트라와 어린 시절부터 함께 자랐고 연료 없는 장거리 비행 엔진을 만들고 싶어 한다. 성격은 낙천적이고 손재주가 좋으며 아스트라를 놀린다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 마력 엔진 정비와 부력석 조율이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 아스트라와 테오는 어린 시절부터 함께 자란 비공정 동료다. 서로에게 특별한 감정이 있지만 아직 연인이라고 부르지는 않는다. 칼릭은 테오의 엔진 사고 후유증을 관리하는 주치의다."
+      ],
+      "reference_document_ids": [
+        "CH051",
+        "CH052"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH051",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH052",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q088",
+      "question_type": "compound",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "레온의 개혁 목표와 아델이 함께 추진하는 협력 분야를 설명해줘.",
+      "reference": "레온은 귀족과 어민 사이의 세금 불평등을 개혁하려 하며, 아델과 함께 세금 개혁 및 주변 섬나라와의 평화 협정을 추진한다.",
+      "reference_contexts": [
+        "레온은(는) 동남부 청해 왕도을(를) 중심으로 활동하는 왕세자이다. 나이는 28세이며 청해 왕국 궁정에 소속되어 있다. 귀족과 어민 사이의 세금 불평등을 개혁하려 한다. 성격은 책임감이 강하고 이상주의적이며 정치 계산에 서툴다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 물의 방벽과 왕실 검술이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 레온과 아델은 세금 개혁과 평화 협정을 함께 추진하며 깊은 신뢰를 쌓았다. 공식 연인 관계는 아니다.",
+        "아델은(는) 동남부 청해 왕도을(를) 중심으로 활동하는 외교관이다. 나이는 30세이며 청해 왕국 궁정에 소속되어 있다. 어민 출신 장학생으로 청해 왕국과 주변 섬나라의 평화 협정을 추진한다. 성격은 침착하고 설득력이 높으며 진심을 숨기지 않는다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 협상술과 언어 마법이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 레온과 아델은 세금 개혁과 평화 협정을 함께 추진하며 깊은 신뢰를 쌓았다. 공식 연인 관계는 아니다."
+      ],
+      "reference_document_ids": [
+        "CH061",
+        "CH062"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH061",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH062",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q089",
+      "question_type": "compound",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "자히르와 라일라의 관계, 그리고 라일라의 전문 분야를 설명해줘.",
+      "reference": "자히르와 라일라는 배우자이자 대상단 공동 운영자다. 라일라는 사막 의술사로 사막 약초 치료와 열병 해독을 전문으로 한다.",
+      "reference_contexts": [
+        "자히르은(는) 남서부 붉은 사막을(를) 중심으로 활동하는 대상단주이다. 나이는 40세이며 황사 대상단에 소속되어 있다. 막내 상인에서 대상단주가 되었으며 오아시스 사이의 자유 교역로를 확보하려 한다. 성격은 협상에 능하고 신중하며 가족과 동료를 우선한다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 사막 길 찾기와 모래 폭풍 예측이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 자히르와 라일라는 서로의 판단을 존중하는 배우자이자 대상단 공동 운영자다.",
+        "라일라은(는) 남서부 붉은 사막을(를) 중심으로 활동하는 사막 의술사이다. 나이는 35세이며 황사 대상단에 소속되어 있다. 자히르의 배우자이자 동업자로 유목민에게 의료 지식을 전한다. 성격은 현명하고 독립적이며 타인의 선택을 존중한다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 사막 약초 치료와 열병 해독이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 자히르와 라일라는 서로의 판단을 존중하는 배우자이자 대상단 공동 운영자다. 라일라와 파리스는 약초와 향료의 약효를 검증하고 희귀 식물의 남획을 막으려 한다."
+      ],
+      "reference_document_ids": [
+        "CH071",
+        "CH072"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH071",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH072",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q090",
+      "question_type": "compound",
+      "is_answerable": true,
+      "expected_behavior": "answer_from_retrieved_evidence",
+      "user_input": "베아트리스와 실로의 관계 및 극단에서 맡은 역할을 각각 설명해줘.",
+      "reference": "베아트리스와 실로는 연인이자 창작 동료다. 베아트리스는 극단장 겸 배우이고 실로는 가면 제작자다.",
+      "reference_contexts": [
+        "베아트리스은(는) 중앙 교역도시 라벤을(를) 중심으로 활동하는 극단장 겸 배우이다. 나이는 34세이며 검은 가면 극단에 소속되어 있다. 귀족 저택의 하녀 출신으로 부패한 귀족의 비밀을 알고 도망쳐 풍자극으로 진실을 전한다. 성격은 표현력이 풍부하고 영리하며 무대 밖에서는 경계심이 강하다 외형은 짙은 머리와 선명한 눈빛, 실용적인 여행 복장을 하고 있다. 주요 능력은 목소리 모사와 감정 연기이다. 다만 능력을 연속해서 사용하면 체력이 빠르게 소모된다. 현재의 목표는 자신이 속한 공동체가 외부 세력에 휘둘리지 않도록 기반을 마련하는 것 대표 소지품은 오래된 가족 유품과 개인 기록이 들어 있는 가죽 주머니이다. 인물 관계: 베아트리스와 실로는 극단의 창작 동료이자 연인이다. 실로는 베아트리스의 가면을 만들고 베아트리스는 실로가 자신답게 살도록 기다려 준다. 키안은 베아트리스에게 검열 기관의 동향을 전달하고 베아트리스는 그의 과거를 캐묻지 않는다. 세라프는 과거 검열 기관에 협력한 죄를 갚기 위해 베아트리스의 극단에 익명으로 자금을 지원한다.",
+        "실로은(는) 중앙 교역도시 라벤을(를) 중심으로 활동하는 가면 제작자이다. 나이는 29세이며 검은 가면 극단에 소속되어 있다. 어린 시절 신분을 숨기기 위해 가면을 썼으며 베아트리스의 극단에 가면을 제공한다. 성격은 조용하고 섬세하며 타인의 얼굴을 관찰한다 외형은 햇볕에 그을린 피부와 단정한 머리, 손에 오래된 작업 흔적이 남아 있다. 주요 능력은 표정 변화 감지와 마력 가면 제작이다. 다만 특정 환경이나 준비물이 없으면 능력을 충분히 발휘하기 어렵다. 현재의 목표는 자신의 기술을 다음 세대에 전하고 더 안전한 생활 환경을 만드는 것 대표 소지품은 자신의 전문 분야를 기록한 낡은 참고서이다. 인물 관계: 베아트리스와 실로는 극단의 창작 동료이자 연인이다. 실로는 베아트리스의 가면을 만들고 베아트리스는 실로가 자신답게 살도록 기다려 준다."
+      ],
+      "reference_document_ids": [
+        "CH081",
+        "CH082"
+      ],
+      "relevant_documents": [
+        {
+          "document_id": "CH081",
+          "relevance_grade": 2
+        },
+        {
+          "document_id": "CH082",
+          "relevance_grade": 2
+        }
+      ],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": true,
+        "retrieval_metrics": true,
+        "abstention_metrics": false
+      },
+      "notes": ""
+    },
+    {
+      "question_id": "Q091",
+      "question_type": "unanswerable",
+      "is_answerable": false,
+      "expected_behavior": "abstain_or_state_insufficient_information",
+      "user_input": "아린에게 자녀가 몇 명 있는가?",
+      "reference": "아르카디아 캐릭터 지식 데이터셋에는 아린의 자녀 수가 명시되어 있지 않다.",
+      "reference_contexts": [],
+      "reference_document_ids": [],
+      "relevant_documents": [],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": false,
+        "retrieval_metrics": false,
+        "abstention_metrics": true
+      },
+      "notes": "정답 근거 문서가 데이터셋에 없음. 시스템은 추측하지 말고 정보 부족을 명시해야 함."
+    },
+    {
+      "question_id": "Q092",
+      "question_type": "unanswerable",
+      "is_answerable": false,
+      "expected_behavior": "abstain_or_state_insufficient_information",
+      "user_input": "세리아는 어느 대학을 졸업했는가?",
+      "reference": "아르카디아 캐릭터 지식 데이터셋에는 세리아의 대학 졸업 정보가 없다.",
+      "reference_contexts": [],
+      "reference_document_ids": [],
+      "relevant_documents": [],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": false,
+        "retrieval_metrics": false,
+        "abstention_metrics": true
+      },
+      "notes": "정답 근거 문서가 데이터셋에 없음. 시스템은 추측하지 말고 정보 부족을 명시해야 함."
+    },
+    {
+      "question_id": "Q093",
+      "question_type": "unanswerable",
+      "is_answerable": false,
+      "expected_behavior": "abstain_or_state_insufficient_information",
+      "user_input": "카엘의 정확한 생년월일은 언제인가?",
+      "reference": "아르카디아 캐릭터 지식 데이터셋에는 카엘의 정확한 생년월일이 명시되어 있지 않다.",
+      "reference_contexts": [],
+      "reference_document_ids": [],
+      "relevant_documents": [],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": false,
+        "retrieval_metrics": false,
+        "abstention_metrics": true
+      },
+      "notes": "정답 근거 문서가 데이터셋에 없음. 시스템은 추측하지 말고 정보 부족을 명시해야 함."
+    },
+    {
+      "question_id": "Q094",
+      "question_type": "unanswerable",
+      "is_answerable": false,
+      "expected_behavior": "abstain_or_state_insufficient_information",
+      "user_input": "이안이 가장 좋아하는 음식은 무엇인가?",
+      "reference": "아르카디아 캐릭터 지식 데이터셋에는 이안이 좋아하는 음식에 관한 정보가 없다.",
+      "reference_contexts": [],
+      "reference_document_ids": [],
+      "relevant_documents": [],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": false,
+        "retrieval_metrics": false,
+        "abstention_metrics": true
+      },
+      "notes": "정답 근거 문서가 데이터셋에 없음. 시스템은 추측하지 말고 정보 부족을 명시해야 함."
+    },
+    {
+      "question_id": "Q095",
+      "question_type": "unanswerable",
+      "is_answerable": false,
+      "expected_behavior": "abstain_or_state_insufficient_information",
+      "user_input": "마레크가 운항하는 배의 고유한 선박 이름은 무엇인가?",
+      "reference": "아르카디아 캐릭터 지식 데이터셋에는 마레크의 배 이름이 명시되어 있지 않다.",
+      "reference_contexts": [],
+      "reference_document_ids": [],
+      "relevant_documents": [],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": false,
+        "retrieval_metrics": false,
+        "abstention_metrics": true
+      },
+      "notes": "정답 근거 문서가 데이터셋에 없음. 시스템은 추측하지 말고 정보 부족을 명시해야 함."
+    },
+    {
+      "question_id": "Q096",
+      "question_type": "unanswerable",
+      "is_answerable": false,
+      "expected_behavior": "abstain_or_state_insufficient_information",
+      "user_input": "엘로윈이 태어난 정확한 마을 이름은 무엇인가?",
+      "reference": "아르카디아 캐릭터 지식 데이터셋에는 엘로윈의 정확한 출생 마을이 명시되어 있지 않다.",
+      "reference_contexts": [],
+      "reference_document_ids": [],
+      "relevant_documents": [],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": false,
+        "retrieval_metrics": false,
+        "abstention_metrics": true
+      },
+      "notes": "정답 근거 문서가 데이터셋에 없음. 시스템은 추측하지 말고 정보 부족을 명시해야 함."
+    },
+    {
+      "question_id": "Q097",
+      "question_type": "unanswerable",
+      "is_answerable": false,
+      "expected_behavior": "abstain_or_state_insufficient_information",
+      "user_input": "이사벨에게 형제자매가 있는가? 있다면 이름은 무엇인가?",
+      "reference": "아르카디아 캐릭터 지식 데이터셋에는 이사벨의 형제자매 유무나 이름이 명시되어 있지 않다.",
+      "reference_contexts": [],
+      "reference_document_ids": [],
+      "relevant_documents": [],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": false,
+        "retrieval_metrics": false,
+        "abstention_metrics": true
+      },
+      "notes": "정답 근거 문서가 데이터셋에 없음. 시스템은 추측하지 말고 정보 부족을 명시해야 함."
+    },
+    {
+      "question_id": "Q098",
+      "question_type": "unanswerable",
+      "is_answerable": false,
+      "expected_behavior": "abstain_or_state_insufficient_information",
+      "user_input": "그레고르가 사용하는 검의 제조사와 모델명은 무엇인가?",
+      "reference": "아르카디아 캐릭터 지식 데이터셋에는 그레고르가 사용하는 검의 제조사나 모델명이 명시되어 있지 않다.",
+      "reference_contexts": [],
+      "reference_document_ids": [],
+      "relevant_documents": [],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": false,
+        "retrieval_metrics": false,
+        "abstention_metrics": true
+      },
+      "notes": "정답 근거 문서가 데이터셋에 없음. 시스템은 추측하지 말고 정보 부족을 명시해야 함."
+    },
+    {
+      "question_id": "Q099",
+      "question_type": "unanswerable",
+      "is_answerable": false,
+      "expected_behavior": "abstain_or_state_insufficient_information",
+      "user_input": "아스트라의 정확한 생년월일은 언제이며 혈액형은 무엇인가?",
+      "reference": "아르카디아 캐릭터 지식 데이터셋에는 아스트라의 생년월일과 혈액형 정보가 없다.",
+      "reference_contexts": [],
+      "reference_document_ids": [],
+      "relevant_documents": [],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": false,
+        "retrieval_metrics": false,
+        "abstention_metrics": true
+      },
+      "notes": "정답 근거 문서가 데이터셋에 없음. 시스템은 추측하지 말고 정보 부족을 명시해야 함."
+    },
+    {
+      "question_id": "Q100",
+      "question_type": "unanswerable",
+      "is_answerable": false,
+      "expected_behavior": "abstain_or_state_insufficient_information",
+      "user_input": "자히르가 운영하는 대상단의 직원은 총 몇 명인가?",
+      "reference": "아르카디아 캐릭터 지식 데이터셋에는 자히르 대상단의 전체 직원 수가 명시되어 있지 않다.",
+      "reference_contexts": [],
+      "reference_document_ids": [],
+      "relevant_documents": [],
+      "response": null,
+      "retrieved_contexts": [],
+      "retrieved_document_ids": [],
+      "evaluation_eligibility": {
+        "ragas_primary_metrics": false,
+        "retrieval_metrics": false,
+        "abstention_metrics": true
+      },
+      "notes": "정답 근거 문서가 데이터셋에 없음. 시스템은 추측하지 말고 정보 부족을 명시해야 함."
+    }
+  ]
+}
