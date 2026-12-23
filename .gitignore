@@ -1,5 +1,6 @@
 .env
 .local/
+data/processed/documents.json
 .venv/
 __pycache__/
 *.py[cod]

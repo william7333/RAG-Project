@@ -1,0 +1,10 @@
+- 1. Python 가상환경 및 OpenAI 설정
+- 2. Elasticsearch 로컬 설치 및 연결 확인
+- 3. 캐릭터 데이터셋 로드 및 Document 생성
+- 4. Elasticsearch 인덱스 설계
+- 5. OpenAI Embedding 생성
+- 6. 캐릭터 100명 인덱싱
+- 7. BM25 검색 구현
+- 8. Vector 검색 구현
+- 9. Hybrid 검색 구현
+- 10. 검색 성능 평가

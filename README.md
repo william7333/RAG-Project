@@ -82,6 +82,18 @@ mkdir -m 700 -p .local
 - 캐릭터별 상세 소개, 배경, 성격, 능력, 소속, 활동 지역 등 다양한 속성 포함
 - 캐릭터 간 연인, 가족, 형제자매, 스승과 제자, 동료 등의 관계 정보 포함
 
+#### 검색 문서 생성
+
+프로젝트 루트에서 가상환경을 활성화한 뒤 실행합니다.
+
+```bash
+python -m scripts.build_documents
+```
+
+`data/knowledge/`의 캐릭터 한 명당 LangChain Document 하나를 생성합니다. `page_content`에는 상세 설명과 종족, 기술 목록을 담고, `metadata`에는 캐릭터 ID, 이름, 나이, 종족, 직업, 소속, 지역, 관계 정보를 보존합니다. 문서 ID는 원본 캐릭터 ID와 동일합니다.
+
+생성한 문서 100개는 `data/processed/documents.json`에 저장합니다. 이 파일은 실행할 때마다 다시 생성되며 Git에서 제외합니다. 이 단계에는 OpenAI API 키나 Elasticsearch 서버가 필요하지 않습니다.
+
 ### Evaluation Dataset
 
 RAGAS 및 정보 검색 평가를 위한 질문 100개 구성
@@ -119,7 +131,7 @@ RAGAS 및 정보 검색 평가를 위한 질문 100개 구성
 | Language | Python | 백엔드, RAG 파이프라인 및 오프라인 평가 모듈 개발 |
 | RAG Framework | LangChain | 문서 검색, 컨텍스트 구성, 답변 생성 단계 연결 |
 | LLM | OpenAI API | 검색된 문서를 근거로 답변 생성 |
-| Embedding | text-embedding-3-small | 문서와 질문을 벡터로 변환 |
+| Embedding | text-embedding-3-large | 문서와 질문을 벡터로 변환 |
 | Search Engine | Elasticsearch | 세 검색 전략이 공유하는 인덱스에 문서와 벡터 저장 및 검색 |
 | Keyword Search | BM25 | 질문 임베딩 없이 키워드 기반 검색 수행 |
 | Vector Search | Dense Vector Search | 질문과 문서의 벡터 유사도를 기반으로 의미 검색 수행 |
@@ -143,7 +155,7 @@ RAGAS 및 정보 검색 평가를 위한 질문 100개 구성
   Document Loading
         |
         v
-     Chunking
+  One character per chunk
         |
         v
      Embedding
@@ -178,7 +190,7 @@ RAGAS 및 정보 검색 평가를 위한 질문 100개 구성
 
 ### 5-2. Vector Search
 
-- OpenAI text-embedding-3-small 활용
+- OpenAI text-embedding-3-large 활용
 - 질문과 문서를 벡터로 변환
 - 벡터 유사도를 기반으로 의미적으로 관련된 문서 검색
 - 자연어 표현 및 의미적 유사성에 따른 검색 성능 확인
@@ -241,8 +253,8 @@ Retriever가 정답에 해당하는 문서를 얼마나 정확하게 검색하�
 |---|---|
 | Knowledge Dataset | 캐릭터 100명 |
 | Evaluation Dataset | 질문 100개 |
-| Embedding Model | text-embedding-3-small |
-| Vector Dimension | 1536 |
+| Embedding Model | text-embedding-3-large |
+| Vector Dimension | 3072 |
 | Search Engine | Elasticsearch |
 | 검색 전략 | BM25 / Vector / Hybrid |
 | 검색 결과 | Top 5 |
@@ -254,7 +266,7 @@ Retriever가 정답에 해당하는 문서를 얼마나 정확하게 검색하�
 ### 평가 진행 순서
 
 1. Knowledge Dataset 전처리 및 Document 생성
-2. Chunking 및 Embedding 수행
+2. 캐릭터 1명당 1청크를 유지하고 임베딩 생성
 3. Elasticsearch 인덱스 구축
 4. BM25 Search 구현 및 평가
 5. Vector Search 구현 및 평가
