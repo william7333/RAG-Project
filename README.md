@@ -1,1 +1,261 @@
-RAG Project
+# RAG Chatbot & Retrieval Evaluation
+
+## 1. 프로젝트 개요
+
+가상의 판타지 세계관인 '아르카디아(Arcadia)'의 캐릭터 정보를 활용하여 RAG 기반 챗봇을 개발하고, 다양한 검색 전략에 따른 검색 성능 및 답변 품질을 정량적으로 평가하는 프로젝트입니다.
+
+단순히 RAG 챗봇을 구현하는 것에 그치지 않고, 동일한 데이터셋과 평가 질문을 기반으로 BM25 Search, Vector Search, Hybrid Search의 성능을 비교하고 각 검색 전략이 최종 답변 품질에 미치는 영향을 분석하는 것을 목표로 합니다.
+
+### 프로젝트 목표
+
+- LangChain을 활용한 RAG 파이프라인 구현
+- OpenAI API를 활용한 LLM 및 Embedding 모델 연동
+- Elasticsearch 기반 검색 시스템 구축
+- BM25, Vector, Hybrid Search 구현 및 성능 비교
+- RAGAS를 활용한 RAG 파이프라인 평가
+- 전통적인 정보 검색(IR) 평가 지표를 활용한 검색 성능 분석
+- 검색 전략별 응답시간 및 API 사용 비용 비교
+
+---
+
+## 2. 데이터셋 구성
+
+### Knowledge Dataset
+
+- 가상의 판타지 세계관 '아르카디아' 캐릭터 100명
+- JSON 기반 구조화 데이터
+- 캐릭터별 상세 소개, 배경, 성격, 능력, 소속, 활동 지역 등 다양한 속성 포함
+- 캐릭터 간 연인, 가족, 형제자매, 스승과 제자, 동료 등의 관계 정보 포함
+
+### Evaluation Dataset
+
+RAGAS 및 정보 검색 평가를 위한 질문 100개 구성
+
+| 질문 유형 | 질문 수 |
+|---|---:|
+| 단일 캐릭터 정보 검색 | 25 |
+| 캐릭터 관계 검색 | 20 |
+| 다중 캐릭터 관계 추론 | 20 |
+| 조직 및 지역 기반 검색 | 15 |
+| 복합 조건 검색 | 10 |
+| 답변 불가능한 질문 | 10 |
+| **합계** | **100** |
+
+각 평가 질문에는 다음 정보를 포함합니다.
+
+- Question: 평가 질문
+- Reference: 기준 정답
+- Reference Contexts: 정답 근거 문서
+- Relevant Document IDs: 정답 문서 식별자
+- Relevance Score: 문서별 관련성 등급
+
+---
+
+## 3. 기술 스택
+
+아래는 챗봇과 오프라인 평가 시스템에 사용할 기술 스택과 각 기술의 역할입니다.
+
+| 영역 | 기술 | 역할 |
+|---|---|---|
+| Frontend | Next.js | 채팅 화면과 검색 전략별 평가 결과 대시보드 구현 |
+| Language | TypeScript | 프론트엔드 개발 및 API 요청·응답 타입 정의 |
+| UI | Tailwind CSS | 채팅 화면과 대시보드 스타일링 |
+| Backend | FastAPI | 채팅, 검색, 평가 결과 조회를 위한 REST API 제공 |
+| Language | Python | 백엔드, RAG 파이프라인 및 오프라인 평가 모듈 개발 |
+| RAG Framework | LangChain | 문서 검색, 컨텍스트 구성, 답변 생성 단계 연결 |
+| LLM | OpenAI API | 검색된 문서를 근거로 답변 생성 |
+| Embedding | text-embedding-3-small | 문서와 질문을 벡터로 변환 |
+| Search Engine | Elasticsearch | 세 검색 전략이 공유하는 인덱스에 문서와 벡터 저장 및 검색 |
+| Keyword Search | BM25 | 질문 임베딩 없이 키워드 기반 검색 수행 |
+| Vector Search | Dense Vector Search | 질문과 문서의 벡터 유사도를 기반으로 의미 검색 수행 |
+| Hybrid Search | BM25 + Dense Vector Search | 키워드 검색과 의미 검색을 함께 수행 |
+| Fusion | Reciprocal Rank Fusion (RRF) | 두 검색 결과의 문서 순위를 바탕으로 하이브리드 검색의 최종 순위 산출 |
+| RAG Evaluation | RAGAS | 검색된 컨텍스트와 생성된 답변의 품질 평가 |
+| IR Evaluation | Python | Recall@5, Precision@5, MRR, nDCG@5 계산 |
+| Data Format | JSON | 캐릭터 원본 데이터, 평가 질문·정답 및 실험 결과 저장 |
+
+---
+
+## 4. RAG 파이프라인
+
+```text
+[Knowledge Dataset]
+        |
+        v
+   JSON Parsing
+        |
+        v
+  Document Loading
+        |
+        v
+     Chunking
+        |
+        v
+     Embedding
+        |
+        v
+   Elasticsearch
+        |
+        v
+   Retrieval
+        |
+        v
+   Context Assembly
+        |
+        v
+    OpenAI LLM
+        |
+        v
+   Final Response
+```
+
+---
+
+## 5. 검색 전략별 성능 비교
+
+동일한 Elasticsearch 인덱스와 평가 질문을 사용하여 세 가지 검색 전략을 비교합니다.
+
+### 5-1. BM25 Search (Keyword Search)
+
+- Elasticsearch의 기본 BM25 유사도 알고리즘 활용
+- 검색어와 문서에 포함된 단어의 일치 정도를 기반으로 검색
+- 고유명사 및 정확한 키워드 검색 성능 확인
+
+### 5-2. Vector Search
+
+- OpenAI text-embedding-3-small 활용
+- 질문과 문서를 벡터로 변환
+- 벡터 유사도를 기반으로 의미적으로 관련된 문서 검색
+- 자연어 표현 및 의미적 유사성에 따른 검색 성능 확인
+
+### 5-3. Hybrid Search
+
+- BM25 Search와 Vector Search 결합
+- Reciprocal Rank Fusion(RRF)을 활용한 검색 결과 통합
+- 키워드 기반 검색과 의미 기반 검색의 상호 보완 효과 분석
+
+### 검색 전략 비교 실험
+
+| 실험 | 검색 방식 | 검색 알고리즘 |
+|---|---|---|
+| Experiment A | Keyword Search | BM25 |
+| Experiment B | Vector Search | Dense Vector |
+| Experiment C | Hybrid Search | BM25 + Dense Vector + RRF |
+
+세 가지 검색 전략에 동일한 평가 질문 100개를 적용하여 총 300회의 검색 실험을 진행합니다.
+
+---
+
+## 6. 검색 성능 평가 (Information Retrieval Metrics)
+
+Retriever가 정답에 해당하는 문서를 얼마나 정확하게 검색하는지 평가합니다.
+
+| 평가 지표 | 설명 |
+|---|---|
+| Recall@5 | 검색된 상위 5개 문서에서 전체 정답 문서 중 얼마나 많은 문서를 찾았는지 평가 |
+| Precision@5 | 검색된 상위 5개 문서 중 관련 문서의 비율 평가 |
+| MRR | 첫 번째 정답 문서가 검색 결과에서 얼마나 상위에 위치하는지 평가 |
+| nDCG@5 | 문서의 관련성 등급과 검색 순위를 함께 고려하여 평가 |
+
+추가적으로 검색 응답시간을 측정하여 검색 품질과 성능 사이의 균형을 분석합니다.
+
+---
+
+## 7. RAG 파이프라인 평가 (RAGAS)
+
+검색된 문서를 기반으로 LLM이 생성한 최종 답변의 품질을 평가합니다.
+
+### 평가 지표
+
+| 평가 지표 | 설명 |
+|---|---|
+| Faithfulness | 생성된 답변이 검색된 문서의 내용에 근거하는지 평가 |
+| Answer Relevancy | 생성된 답변이 사용자의 질문과 얼마나 관련성이 높은지 평가 |
+| Context Precision | 검색된 문서 중 관련성이 높은 문서가 상위에 배치되었는지 평가 |
+| Context Recall | 정답 생성에 필요한 정보가 검색된 문서에 얼마나 포함되어 있는지 평가 |
+
+세 가지 검색 전략에 동일한 LLM, Prompt 및 생성 설정을 적용하고 RAGAS 평가 결과를 비교합니다.
+
+---
+
+## 8. 실험 및 평가 환경
+
+### 실험 조건
+
+| 항목 | 설정 |
+|---|---|
+| Knowledge Dataset | 캐릭터 100명 |
+| Evaluation Dataset | 질문 100개 |
+| Embedding Model | text-embedding-3-small |
+| Vector Dimension | 1536 |
+| Search Engine | Elasticsearch |
+| 검색 전략 | BM25 / Vector / Hybrid |
+| 검색 결과 | Top 5 |
+| LLM | OpenAI API |
+| Evaluation Framework | RAGAS |
+
+※ BM25 Search는 Embedding을 사용하지 않으며, Vector Search와 Hybrid Search에 Embedding 모델을 적용합니다.
+
+### 평가 진행 순서
+
+1. Knowledge Dataset 전처리 및 Document 생성
+2. Chunking 및 Embedding 수행
+3. Elasticsearch 인덱스 구축
+4. BM25 Search 구현 및 평가
+5. Vector Search 구현 및 평가
+6. Hybrid Search 구현 및 평가
+7. 동일한 평가 질문 100개를 이용한 검색 성능 비교
+8. 각 검색 전략에 OpenAI LLM 연결
+9. RAGAS를 활용한 답변 품질 평가
+10. 검색 응답시간 및 API 사용 비용 분석
+11. 평가 결과 시각화 및 최종 성능 분석
+
+---
+
+## 9. 최종 성능 비교 및 분석
+
+### 9-1. 검색 성능 비교
+
+| Metric | BM25 | Vector | Hybrid |
+|---|---:|---:|---:|
+| Recall@5 | - | - | - |
+| Precision@5 | - | - | - |
+| MRR | - | - | - |
+| nDCG@5 | - | - | - |
+| Retrieval Latency | - | - | - |
+
+### 9-2. RAGAS 평가 결과
+
+| Metric | BM25 | Vector | Hybrid |
+|---|---:|---:|---:|
+| Faithfulness | - | - | - |
+| Answer Relevancy | - | - | - |
+| Context Precision | - | - | - |
+| Context Recall | - | - | - |
+
+### 9-3. 추가 분석 항목
+
+- 검색 전략에 따른 검색 품질 차이
+- 질문 유형별 검색 성능 차이
+- 검색 품질이 최종 답변 품질에 미치는 영향
+- 검색 전략별 응답시간 비교
+- OpenAI API 호출 비용 비교
+- 답변 불가능한 질문에 대한 환각 및 답변 거부 성능 분석
+
+---
+
+## 10. 프로젝트 최종 목표
+
+본 프로젝트는 RAG 시스템의 검색 및 답변 생성 과정을 직접 구현하고, 서로 다른 검색 전략의 성능을 객관적인 평가 지표를 통해 비교하는 데 목적이 있습니다.
+
+이를 통해 다음과 같은 기술적 역량을 확보하고자 합니다.
+
+- LLM 기반 RAG 아키텍처 설계 및 구현
+- LangChain을 활용한 Document Processing 및 Retrieval Pipeline 구축
+- BM25, Dense Vector, Hybrid Search의 동작 원리 및 차이 이해
+- Elasticsearch 기반 검색 시스템 구축 및 최적화
+- RAGAS를 활용한 LLM 응답 품질 평가
+- 전통적인 IR 평가 지표를 활용한 검색 성능 분석
+- 실험 결과를 기반으로 검색 전략의 장단점을 분석하고 개선 방향 도출
+
+※ 본 프로젝트는 통제된 합성 데이터셋을 활용한 오프라인 평가 프로젝트이며, 실제 서비스 사용자 피드백을 통한 검증은 범위에 포함하지 않습니다.
