@@ -6,6 +6,25 @@
 
 단순히 RAG 챗봇을 구현하는 것에 그치지 않고, 동일한 데이터셋과 평가 질문을 기반으로 BM25 Search, Vector Search, Hybrid Search의 성능을 비교하고 각 검색 전략이 최종 답변 품질에 미치는 영향을 분석하는 것을 목표로 합니다.
 
+### 로컬 개발 환경 준비
+
+프로젝트 루트에서 Python 가상환경을 만들고 의존성을 설치합니다. 이미 `.venv`가 있다면 활성화 단계부터 진행합니다.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+루트의 `.env`에 `.env.example` 형식으로 `OPENAI_API_KEY`를 설정합니다. 셸에 같은 환경변수가 있으면 해당 값이 우선합니다.
+
+```bash
+python -m scripts.check_openai
+python -m unittest discover -s tests
+```
+
+설정 확인은 클라이언트 생성까지만 수행합니다. API 요청이 없어 키의 유효성이나 모델 접근 권한은 확인하지 않습니다.
+
 ### 프로젝트 목표
 
 - LangChain을 활용한 RAG 파이프라인 구현
