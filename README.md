@@ -25,6 +25,42 @@ python -m unittest discover -s tests
 
 설정 확인은 클라이언트 생성까지만 수행합니다. API 요청이 없어 키의 유효성이나 모델 접근 권한은 확인하지 않습니다.
 
+### 로컬 Elasticsearch 실행
+
+프로젝트 루트에서 터미널 두 개를 사용합니다. 서버는 로컬 주소만 사용하며 자동으로 시작되지 않습니다.
+
+1. 첫 번째 터미널에서 `bash scripts/start_elasticsearch.sh`를 실행합니다. 서버를 종료할 때는 이 터미널에서 Ctrl+C를 누릅니다.
+2. 서버 로그에 `started`가 표시되면 두 번째 터미널에서 `.venv/bin/python -m scripts.check_elasticsearch`를 실행합니다. HTTPS로 서버 버전, 클러스터 이름, 노드 수와 상태를 조회합니다.
+
+<details>
+<summary>새 환경에서 최초 설치하기 (Linux x86_64)</summary>
+
+프로젝트 루트에서 [Elastic 공식 압축 배포판](https://www.elastic.co/docs/deploy-manage/deploy/self-managed/install-elasticsearch-from-archive-on-linux-macos)을 받아 검증합니다.
+
+```bash
+mkdir -m 700 -p .local
+(
+  set -e
+  cd .local
+  file=elasticsearch-9.6.0-linux-x86_64.tar.gz
+  curl -fsSLO "https://artifacts.elastic.co/downloads/elasticsearch/$file.sha512"
+  curl -fsSLO "https://artifacts.elastic.co/downloads/elasticsearch/$file"
+  sha512sum -c "$file.sha512"
+  tar -xzf "$file"
+)
+```
+
+첫 번째 터미널에서 서버를 시작하면 인증서가 생성됩니다. 최초 연결 확인 전에 두 번째 터미널에서 아래 명령을 한 번 실행해 로컬 개발용 계정의 비밀번호를 생성합니다.
+
+```bash
+(umask 077; .local/elasticsearch-9.6.0/bin/elasticsearch-reset-password \
+  --url https://127.0.0.1:9200 -u elastic -a -b -s > .local/elastic.password)
+```
+
+`.local/`에는 서버, 인덱스 데이터, 인증서와 비밀번호가 저장됩니다. Git에서 제외되므로 새로 복제한 환경에서는 별도로 준비합니다.
+
+</details>
+
 ### 프로젝트 목표
 
 - LangChain을 활용한 RAG 파이프라인 구현
