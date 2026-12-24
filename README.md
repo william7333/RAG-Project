@@ -129,6 +129,26 @@ python -m scripts.generate_embeddings
 - 모델, 차원, 문서 ID와 본문 해시가 일치하는 유효한 벡터를 재사용합니다. 중단된 경우 같은 명령으로 마지막 저장 이후부터 이어서 처리합니다.
 - 전체 저장 여부는 `complete`로 확인합니다. `last_run`은 마지막 저장 실행의 성공 응답 기준 입력 토큰과 [표준 요금](https://developers.openai.com/api/docs/models/text-embedding-3-large)으로 계산한 추정 비용입니다. 캐시 파일은 Git에서 제외합니다.
 
+#### Elasticsearch에 캐릭터 문서 적재
+
+임베딩 생성 후 로컬 Elasticsearch를 실행하고 프로젝트 루트에서 다음 명령을 사용합니다.
+
+```bash
+.venv/bin/python -m scripts.index_documents
+```
+
+지식 데이터에서 검색 문서를 다시 구성하고 캐시의 문서 ID, 본문 해시, 모델, 벡터 차원과 값을 검사합니다. OpenAI API는 호출하지 않습니다. Bulk API로 최대 50건씩 저장하며 같은 캐릭터 ID의 기존 문서는 교체합니다. 원본에서 사라진 ID는 자동 삭제하지 않습니다.
+
+저장 후 Refresh를 수행하고 전체 문서 수, ID, 본문, 메타데이터와 벡터를 대조합니다. 429 응답은 최대 3회 재시도합니다. 일부 문서가 실패해도 성공한 작업은 유지되므로 원인을 수정한 뒤 다시 실행할 수 있습니다.
+
+저장 결과만 확인하려면 다음 명령을 사용합니다.
+
+```bash
+.venv/bin/python -m scripts.index_documents --verify-only
+```
+
+자세한 동작과 내부 문서 수가 다른 이유는 [Elasticsearch 인덱싱과 RAG 검색 원리](docs/elasticsearch-indexing.md)에 정리했습니다.
+
 ### Evaluation Dataset
 
 RAGAS 및 정보 검색 평가를 위한 질문 100개 구성
