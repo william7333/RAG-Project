@@ -2,3 +2,4 @@ elasticsearch==9.6.2
 langchain-core==1.9.6
 openai==2.54.0
 python-dotenv==1.2.4
+tiktoken==0.14.0

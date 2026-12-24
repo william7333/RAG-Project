@@ -114,6 +114,21 @@ python -m scripts.build_documents
 
 생성한 문서 100개는 `data/processed/documents.json`에 저장합니다. 이 파일은 실행할 때마다 다시 생성되며 Git에서 제외합니다. 이 단계에는 OpenAI API 키나 Elasticsearch 서버가 필요하지 않습니다.
 
+#### 문서 임베딩 생성
+
+가상환경을 활성화한 뒤 프로젝트 루트에서 실행합니다. 첫 번째 명령은 OpenAI 호출 없이 캐시와 예상 사용량을 확인합니다. 두 번째 명령은 새로 생성할 본문을 OpenAI에 전송하므로 비용이 발생할 수 있습니다.
+
+```bash
+python -m scripts.generate_embeddings --dry-run
+python -m scripts.generate_embeddings
+```
+
+문서 로더가 지식 데이터에서 최신 본문을 구성합니다. `documents.json`은 검토용이며 직접 수정해도 임베딩에 반영되지 않습니다. 원본을 수정한 경우 `python -m scripts.build_documents`로 검토용 파일도 갱신합니다.
+
+- `text-embedding-3-large`에 `page_content`만 최대 20건씩 전달하고 3,072차원 벡터를 `data/processed/embeddings.json`에 저장합니다.
+- 모델, 차원, 문서 ID와 본문 해시가 일치하는 유효한 벡터를 재사용합니다. 중단된 경우 같은 명령으로 마지막 저장 이후부터 이어서 처리합니다.
+- 전체 저장 여부는 `complete`로 확인합니다. `last_run`은 마지막 저장 실행의 성공 응답 기준 입력 토큰과 [표준 요금](https://developers.openai.com/api/docs/models/text-embedding-3-large)으로 계산한 추정 비용입니다. 캐시 파일은 Git에서 제외합니다.
+
 ### Evaluation Dataset
 
 RAGAS 및 정보 검색 평가를 위한 질문 100개 구성
