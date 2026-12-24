@@ -47,6 +47,7 @@ mkdir -m 700 -p .local
   curl -fsSLO "https://artifacts.elastic.co/downloads/elasticsearch/$file"
   sha512sum -c "$file.sha512"
   tar -xzf "$file"
+  ./elasticsearch-9.6.0/bin/elasticsearch-plugin install --batch analysis-nori
 )
 ```
 
@@ -60,6 +61,25 @@ mkdir -m 700 -p .local
 `.local/`에는 서버, 인덱스 데이터, 인증서와 비밀번호가 저장됩니다. Git에서 제외되므로 새로 복제한 환경에서는 별도로 준비합니다.
 
 </details>
+
+### 검색 인덱스 준비
+
+기존 설치에 Nori가 빠져 있다면 서버를 정지한 뒤 `.local/elasticsearch-9.6.0/bin/elasticsearch-plugin install --batch analysis-nori`를 한 번 실행합니다.
+서버를 시작한 뒤 프로젝트 루트에서 다음 명령을 실행합니다.
+
+```bash
+.venv/bin/python -m scripts.create_index
+```
+
+`arcadia_characters`가 없으면 빈 인덱스를 생성합니다. 이미 있으면 설정을 검증하고, 불일치 시 기존 데이터를 유지한 채 중단합니다. 단일 노드용 설정은 샤드 1개, 복제본 0개입니다.
+
+| 필드 | 검색 및 저장 방식 |
+|---|---|
+| `page_content` | BM25와 한국어 Nori 분석기. 지식 데이터의 캐릭터 이름을 사용자 사전에 등록 |
+| `embedding` | 3,072차원 벡터, cosine 유사도, HNSW 그래프(M=16, ef_construction=100) |
+| `metadata` | 캐릭터 ID와 속성 보존. 인물 관계는 nested로 매핑 |
+
+색인 단계에서는 캐릭터 ID를 Elasticsearch의 `_id`로 사용하고, 본문에는 위 세 필드만 전달합니다. LangChain 직렬화용 `id`, `type`은 제외합니다.
 
 ### 프로젝트 목표
 
@@ -192,7 +212,8 @@ RAGAS 및 정보 검색 평가를 위한 질문 100개 구성
 
 - OpenAI text-embedding-3-large 활용
 - 질문과 문서를 벡터로 변환
-- 벡터 유사도를 기반으로 의미적으로 관련된 문서 검색
+- HNSW 기반 근사 kNN 검색으로 의미적으로 관련된 문서 검색
+- Hybrid의 벡터 검색에도 같은 방식을 적용하며 전체 문서와 직접 유사도를 계산하는 Exact Search는 사용하지 않음
 - 자연어 표현 및 의미적 유사성에 따른 검색 성능 확인
 
 ### 5-3. Hybrid Search
@@ -206,7 +227,7 @@ RAGAS 및 정보 검색 평가를 위한 질문 100개 구성
 | 실험 | 검색 방식 | 검색 알고리즘 |
 |---|---|---|
 | Experiment A | Keyword Search | BM25 |
-| Experiment B | Vector Search | Dense Vector |
+| Experiment B | Vector Search | Dense Vector (HNSW) |
 | Experiment C | Hybrid Search | BM25 + Dense Vector + RRF |
 
 세 가지 검색 전략에 동일한 평가 질문 100개를 적용하여 총 300회의 검색 실험을 진행합니다.

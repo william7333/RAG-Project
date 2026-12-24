@@ -1,0 +1,19 @@
+{
+  "number_of_shards": 1,
+  "number_of_replicas": 0,
+  "analysis": {
+    "tokenizer": {
+      "arcadia_nori": {
+        "type": "nori_tokenizer",
+        "decompound_mode": "mixed"
+      }
+    },
+    "analyzer": {
+      "arcadia_ko": {
+        "type": "custom",
+        "tokenizer": "arcadia_nori",
+        "filter": ["nori_part_of_speech", "lowercase"]
+      }
+    }
+  }
+}

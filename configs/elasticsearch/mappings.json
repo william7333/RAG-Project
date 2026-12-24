@@ -1,0 +1,41 @@
+{
+  "dynamic": "strict",
+  "properties": {
+    "page_content": {
+      "type": "text",
+      "analyzer": "arcadia_ko",
+      "similarity": "BM25"
+    },
+    "embedding": {
+      "type": "dense_vector",
+      "dims": 3072,
+      "index": true,
+      "similarity": "cosine",
+      "index_options": {
+        "type": "hnsw",
+        "m": 16,
+        "ef_construction": 100
+      }
+    },
+    "metadata": {
+      "properties": {
+        "character_id": {"type": "keyword"},
+        "name": {"type": "keyword"},
+        "age": {"type": "integer"},
+        "species": {"type": "keyword"},
+        "occupation": {"type": "keyword"},
+        "organization": {"type": "keyword"},
+        "region": {"type": "keyword"},
+        "relationships": {
+          "type": "nested",
+          "properties": {
+            "target_character_id": {"type": "keyword"},
+            "target_name": {"type": "keyword"},
+            "relationship_type": {"type": "keyword"},
+            "description": {"type": "text", "index": false}
+          }
+        }
+      }
+    }
+  }
+}
