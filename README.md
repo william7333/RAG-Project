@@ -149,7 +149,7 @@ python -m scripts.generate_embeddings
 .venv/bin/python -m scripts.index_documents --verify-only
 ```
 
-자세한 동작과 내부 문서 수가 다른 이유는 [Elasticsearch 인덱싱과 RAG 검색 원리](docs/elasticsearch-indexing.md)에 정리했습니다.
+자세한 동작과 내부 문서 수가 다른 이유는 [Elasticsearch 인덱싱과 RAG 검색 원리](docs/blog_post/elasticsearch-indexing.md)에 정리했습니다.
 
 ### Evaluation Dataset
 
@@ -244,6 +244,19 @@ RAGAS 및 정보 검색 평가를 위한 질문 100개 구성
 - Elasticsearch의 기본 BM25 유사도 알고리즘 활용
 - 검색어와 문서에 포함된 단어의 일치 정도를 기반으로 검색
 - 고유명사 및 정확한 키워드 검색 성능 확인
+
+로컬 Elasticsearch가 실행 중이고 6단계 적재가 완료된 상태에서 프로젝트 루트에서 실행합니다. OpenAI API는 호출하지 않습니다.
+
+```bash
+.venv/bin/python -m scripts.search_bm25 "아린의 직업과 대표적인 전투 능력은 무엇인가?"
+.venv/bin/python -m scripts.search_bm25 "미레나의 소속" --top-k 3 --json
+```
+
+[BM25 검색 모듈](rag/retrievers/bm25.py)은 `page_content`에 Nori 분석기가 적용되는 `match` 질의를 사용합니다. 분석된 검색어 중 하나 이상이 일치하면 후보에 포함하고, BM25 점수 내림차순과 동점 시 캐릭터 ID 오름차순으로 최대 5건을 반환합니다. 일치하는 문서가 없으면 빈 목록을 반환합니다.
+
+`--json`에는 검색 전략, 질문, 요청한 K, 검색 시간과 순위별 문서 ID·점수·본문·메타데이터가 포함됩니다. `latency_ms`는 Python에서 Elasticsearch 검색 요청을 보내고 응답을 받기까지의 시간입니다. 첫 요청에는 연결 수립 시간이 포함될 수 있습니다.
+
+**Q001 검색 사례** — 위 첫 질문에서 바스코(CH089)가 6.0346점으로 1위, 아린(CH001)이 5.5066점으로 2위였습니다. Elasticsearch의 `_explain`에서 바스코 문서의 ‘무엇’과 ‘전투’가 각각 약 4.47점과 1.55점을 얻었습니다. 이 사례는 이름 일치만으로 1위가 보장되지 않는 이유를 보여줍니다. 비교 기준을 유지하기 위해 별도 이름 가중치나 질문별 규칙을 적용하지 않았습니다.
 
 ### 5-2. Vector Search
 
