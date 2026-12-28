@@ -1,13 +1,12 @@
 """로컬 캐릭터 인덱스에서 BM25로 질문에 관련된 문서를 검색한다."""
 
 import argparse
-import json
-from dataclasses import asdict
 
 from elasticsearch import ApiError, TransportError
 
 from rag.elasticsearch_client import create_elasticsearch_client
 from rag.retrievers.bm25 import search_bm25
+from scripts.search_output import print_result
 
 
 def main():
@@ -26,12 +25,7 @@ def main():
     except ApiError as error:
         raise SystemExit(f"Elasticsearch 검색 실패: {error}") from None
 
-    if args.json:
-        print(json.dumps(asdict(result), ensure_ascii=False, indent=2))
-        return
-    print(f"BM25 | 반환 {len(result.documents)}건 | {result.latency_ms:.2f} ms")
-    for hit in result.documents:
-        print(f"{hit.rank}. {hit.document_id} {hit.metadata['name']} | 점수 {hit.score:.4f}")
+    print_result(result, args.json)
 
 
 if __name__ == "__main__":

@@ -266,6 +266,19 @@ RAGAS 및 정보 검색 평가를 위한 질문 100개 구성
 - Hybrid의 벡터 검색에도 같은 방식을 적용하며 전체 문서와 직접 유사도를 계산하는 Exact Search는 사용하지 않음
 - 자연어 표현 및 의미적 유사성에 따른 검색 성능 확인
 
+로컬 Elasticsearch를 시작한 뒤 실행합니다. 새 질문은 OpenAI로 전송되며 임베딩 비용이 발생합니다.
+
+```bash
+.venv/bin/python -m scripts.search_vector "아린의 직업과 대표적인 전투 능력은 무엇인가?"
+.venv/bin/python -m scripts.search_vector "아린의 직업과 대표적인 전투 능력은 무엇인가?" --top-k 3 --num-candidates 50 --json
+```
+
+- [벡터 검색 모듈](rag/retrievers/vector.py)은 `embedding` 필드의 근사 kNN 검색만 수행합니다. 기본값은 상위 5건, 샤드당 후보 50건입니다. 후보 수는 K 이상 10,000 이하로 지정합니다.
+- [질문 임베딩](rag/embeddings/query.py)은 문서와 동일한 3,072차원 모델을 사용합니다. 앞뒤 공백을 제거한 질문, 모델명과 차원이 같으면 `.local/query_embeddings/`의 벡터를 재사용합니다. 이 캐시는 Git에서 제외되며 질문 원문은 파일에 저장하지 않습니다.
+- `latency_ms`는 BM25와 동일하게 Elasticsearch 왕복 시간만 측정합니다. 임베딩 생성 및 캐시 조회 시간은 제외됩니다. 두 전략의 점수 척도가 달라 순위로 비교합니다.
+
+Q001에서 아린은 Vector 1위, BM25 2위였습니다. [검색 순위 분석](docs/blog_post/bm25-ranking-failure.md)에 기록한 한 사례이며 전체 질문에 대한 성능은 10단계에서 평가합니다.
+
 ### 5-3. Hybrid Search
 
 - BM25 Search와 Vector Search 결합
