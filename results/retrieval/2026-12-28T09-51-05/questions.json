@@ -1,0 +1,6862 @@
+[
+  {
+    "question_id": "Q001",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH001"
+    ],
+    "retrieved_document_ids": [
+      "CH089",
+      "CH001",
+      "CH002",
+      "CH005",
+      "CH007"
+    ],
+    "latency_ms": 13.33605199761223,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "ndcg": 0.6309297535714574
+    }
+  },
+  {
+    "question_id": "Q001",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH001"
+    ],
+    "retrieved_document_ids": [
+      "CH001",
+      "CH002",
+      "CH079",
+      "CH008",
+      "CH045"
+    ],
+    "latency_ms": 26.371437998022884,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q001",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH001"
+    ],
+    "retrieved_document_ids": [
+      "CH001",
+      "CH002",
+      "CH089",
+      "CH079",
+      "CH005"
+    ],
+    "latency_ms": 40.388973990047816,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q002",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH002"
+    ],
+    "retrieved_document_ids": [
+      "CH002",
+      "CH031",
+      "CH058",
+      "CH033",
+      "CH090"
+    ],
+    "latency_ms": 27.106118002848234,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q002",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH002"
+    ],
+    "retrieved_document_ids": [
+      "CH002",
+      "CH001",
+      "CH031",
+      "CH058",
+      "CH082"
+    ],
+    "latency_ms": 38.29250700073317,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q002",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH002"
+    ],
+    "retrieved_document_ids": [
+      "CH002",
+      "CH001",
+      "CH082",
+      "CH089",
+      "CH023"
+    ],
+    "latency_ms": 13.093698995362502,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q003",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH003"
+    ],
+    "retrieved_document_ids": [
+      "CH003",
+      "CH063",
+      "CH070",
+      "CH004",
+      "CH089"
+    ],
+    "latency_ms": 42.578532003972214,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q003",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH003"
+    ],
+    "retrieved_document_ids": [
+      "CH003",
+      "CH004",
+      "CH089",
+      "CH054",
+      "CH063"
+    ],
+    "latency_ms": 13.892766997742001,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q003",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH003"
+    ],
+    "retrieved_document_ids": [
+      "CH070",
+      "CH003",
+      "CH063",
+      "CH087",
+      "CH038"
+    ],
+    "latency_ms": 23.076245000993367,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "ndcg": 0.6309297535714574
+    }
+  },
+  {
+    "question_id": "Q004",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH004"
+    ],
+    "retrieved_document_ids": [
+      "CH004",
+      "CH003",
+      "CH089",
+      "CH083",
+      "CH007"
+    ],
+    "latency_ms": 12.507439001637977,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q004",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH004"
+    ],
+    "retrieved_document_ids": [
+      "CH004",
+      "CH099",
+      "CH012",
+      "CH003",
+      "CH087"
+    ],
+    "latency_ms": 23.082163999788463,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q004",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH004"
+    ],
+    "retrieved_document_ids": [
+      "CH004",
+      "CH003",
+      "CH099",
+      "CH012",
+      "CH089"
+    ],
+    "latency_ms": 36.2913149947417,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q005",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH005"
+    ],
+    "retrieved_document_ids": [
+      "CH005",
+      "CH093",
+      "CH011",
+      "CH001",
+      "CH048"
+    ],
+    "latency_ms": 22.232253002584912,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q005",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH005"
+    ],
+    "retrieved_document_ids": [
+      "CH005",
+      "CH001",
+      "CH093",
+      "CH011",
+      "CH089"
+    ],
+    "latency_ms": 33.1949770115898,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q005",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH005"
+    ],
+    "retrieved_document_ids": [
+      "CH005",
+      "CH001",
+      "CH089",
+      "CH056",
+      "CH070"
+    ],
+    "latency_ms": 11.864236999826971,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q006",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH007"
+    ],
+    "retrieved_document_ids": [
+      "CH007",
+      "CH009",
+      "CH001",
+      "CH010",
+      "CH050"
+    ],
+    "latency_ms": 42.36217500147177,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q006",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH007"
+    ],
+    "retrieved_document_ids": [
+      "CH007",
+      "CH001",
+      "CH010",
+      "CH005",
+      "CH002"
+    ],
+    "latency_ms": 14.547889004461467,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q006",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH007"
+    ],
+    "retrieved_document_ids": [
+      "CH009",
+      "CH007",
+      "CH050",
+      "CH044",
+      "CH089"
+    ],
+    "latency_ms": 15.835416001209524,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "ndcg": 0.6309297535714574
+    }
+  },
+  {
+    "question_id": "Q007",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH008"
+    ],
+    "retrieved_document_ids": [
+      "CH008",
+      "CH010",
+      "CH013",
+      "CH050",
+      "CH055"
+    ],
+    "latency_ms": 9.447010001167655,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q007",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH008"
+    ],
+    "retrieved_document_ids": [
+      "CH008",
+      "CH039",
+      "CH033",
+      "CH002",
+      "CH079"
+    ],
+    "latency_ms": 18.32363600260578,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q007",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH008"
+    ],
+    "retrieved_document_ids": [
+      "CH008",
+      "CH010",
+      "CH039",
+      "CH013",
+      "CH033"
+    ],
+    "latency_ms": 25.459308999415953,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q008",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH011"
+    ],
+    "retrieved_document_ids": [
+      "CH011",
+      "CH048",
+      "CH093",
+      "CH059",
+      "CH015"
+    ],
+    "latency_ms": 14.781822996155825,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q008",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH011"
+    ],
+    "retrieved_document_ids": [
+      "CH011",
+      "CH015",
+      "CH014",
+      "CH048",
+      "CH093"
+    ],
+    "latency_ms": 28.182510985061526,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q008",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH011"
+    ],
+    "retrieved_document_ids": [
+      "CH011",
+      "CH014",
+      "CH015",
+      "CH012",
+      "CH071"
+    ],
+    "latency_ms": 11.036333002266474,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q009",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH012"
+    ],
+    "retrieved_document_ids": [
+      "CH012",
+      "CH019",
+      "CH099",
+      "CH011",
+      "CH067"
+    ],
+    "latency_ms": 26.781054999446496,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q009",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH012"
+    ],
+    "retrieved_document_ids": [
+      "CH012",
+      "CH019",
+      "CH011",
+      "CH089",
+      "CH010"
+    ],
+    "latency_ms": 9.063097997568548,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q009",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH012"
+    ],
+    "retrieved_document_ids": [
+      "CH012",
+      "CH099",
+      "CH067",
+      "CH004",
+      "CH031"
+    ],
+    "latency_ms": 15.651489004085306,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q010",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH014"
+    ],
+    "retrieved_document_ids": [
+      "CH014",
+      "CH011",
+      "CH050",
+      "CH089",
+      "CH018"
+    ],
+    "latency_ms": 8.243007003329694,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q010",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH014"
+    ],
+    "retrieved_document_ids": [
+      "CH014",
+      "CH018",
+      "CH077",
+      "CH033",
+      "CH074"
+    ],
+    "latency_ms": 14.719261002028361,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q010",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH014"
+    ],
+    "retrieved_document_ids": [
+      "CH014",
+      "CH018",
+      "CH011",
+      "CH050",
+      "CH077"
+    ],
+    "latency_ms": 23.364301006949972,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q011",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH015"
+    ],
+    "retrieved_document_ids": [
+      "CH015",
+      "CH049",
+      "CH046",
+      "CH022",
+      "CH052"
+    ],
+    "latency_ms": 14.7827570035588,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q011",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH015"
+    ],
+    "retrieved_document_ids": [
+      "CH015",
+      "CH018",
+      "CH049",
+      "CH046",
+      "CH054"
+    ],
+    "latency_ms": 24.49543499824358,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q011",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH015"
+    ],
+    "retrieved_document_ids": [
+      "CH018",
+      "CH015",
+      "CH054",
+      "CH011",
+      "CH038"
+    ],
+    "latency_ms": 8.20172800013097,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "ndcg": 0.6309297535714574
+    }
+  },
+  {
+    "question_id": "Q012",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH018"
+    ],
+    "retrieved_document_ids": [
+      "CH018",
+      "CH014",
+      "CH087",
+      "CH090",
+      "CH033"
+    ],
+    "latency_ms": 24.5294449996436,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q012",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH018"
+    ],
+    "retrieved_document_ids": [
+      "CH018",
+      "CH090",
+      "CH089",
+      "CH014",
+      "CH092"
+    ],
+    "latency_ms": 10.208694999164436,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q012",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH018"
+    ],
+    "retrieved_document_ids": [
+      "CH018",
+      "CH087",
+      "CH033",
+      "CH014",
+      "CH054"
+    ],
+    "latency_ms": 17.18556199921295,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q013",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH019"
+    ],
+    "retrieved_document_ids": [
+      "CH019",
+      "CH012",
+      "CH011",
+      "CH051",
+      "CH041"
+    ],
+    "latency_ms": 8.021633999305777,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q013",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH019"
+    ],
+    "retrieved_document_ids": [
+      "CH019",
+      "CH012",
+      "CH060",
+      "CH028",
+      "CH099"
+    ],
+    "latency_ms": 14.315502005047165,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q013",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH019"
+    ],
+    "retrieved_document_ids": [
+      "CH019",
+      "CH012",
+      "CH011",
+      "CH060",
+      "CH028"
+    ],
+    "latency_ms": 24.817589001031592,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q014",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH021"
+    ],
+    "retrieved_document_ids": [
+      "CH021",
+      "CH023",
+      "CH001",
+      "CH045",
+      "CH061"
+    ],
+    "latency_ms": 14.479710996965878,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q014",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH021"
+    ],
+    "retrieved_document_ids": [
+      "CH021",
+      "CH028",
+      "CH023",
+      "CH001",
+      "CH089"
+    ],
+    "latency_ms": 30.76258000510279,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q014",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH021"
+    ],
+    "retrieved_document_ids": [
+      "CH028",
+      "CH021",
+      "CH089",
+      "CH048",
+      "CH058"
+    ],
+    "latency_ms": 9.94944400008535,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "ndcg": 0.6309297535714574
+    }
+  },
+  {
+    "question_id": "Q015",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH022"
+    ],
+    "retrieved_document_ids": [
+      "CH022",
+      "CH023",
+      "CH051",
+      "CH013",
+      "CH055"
+    ],
+    "latency_ms": 22.983629001828376,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q015",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH022"
+    ],
+    "retrieved_document_ids": [
+      "CH022",
+      "CH023",
+      "CH055",
+      "CH025",
+      "CH027"
+    ],
+    "latency_ms": 7.6919959974475205,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q015",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH022"
+    ],
+    "retrieved_document_ids": [
+      "CH022",
+      "CH051",
+      "CH013",
+      "CH052",
+      "CH054"
+    ],
+    "latency_ms": 14.351364996400662,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q016",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH025"
+    ],
+    "retrieved_document_ids": [
+      "CH025",
+      "CH022",
+      "CH033",
+      "CH011",
+      "CH012"
+    ],
+    "latency_ms": 7.697508001001552,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q016",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH025"
+    ],
+    "retrieved_document_ids": [
+      "CH025",
+      "CH048",
+      "CH095",
+      "CH093",
+      "CH070"
+    ],
+    "latency_ms": 14.348099997732788,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q016",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH025"
+    ],
+    "retrieved_document_ids": [
+      "CH025",
+      "CH022",
+      "CH048",
+      "CH033",
+      "CH095"
+    ],
+    "latency_ms": 22.738427003787365,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q017",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH029"
+    ],
+    "retrieved_document_ids": [
+      "CH029",
+      "CH082",
+      "CH028",
+      "CH089",
+      "CH031"
+    ],
+    "latency_ms": 14.274615998147056,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q017",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH029"
+    ],
+    "retrieved_document_ids": [
+      "CH029",
+      "CH089",
+      "CH082",
+      "CH028",
+      "CH076"
+    ],
+    "latency_ms": 23.40816999640083,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q017",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH029"
+    ],
+    "retrieved_document_ids": [
+      "CH029",
+      "CH089",
+      "CH076",
+      "CH050",
+      "CH040"
+    ],
+    "latency_ms": 7.579539000289515,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q018",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH032"
+    ],
+    "retrieved_document_ids": [
+      "CH032",
+      "CH040",
+      "CH031",
+      "CH035",
+      "CH055"
+    ],
+    "latency_ms": 23.332094999204855,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q018",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH032"
+    ],
+    "retrieved_document_ids": [
+      "CH032",
+      "CH040",
+      "CH031",
+      "CH089",
+      "CH067"
+    ],
+    "latency_ms": 7.638913004484493,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q018",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH032"
+    ],
+    "retrieved_document_ids": [
+      "CH032",
+      "CH040",
+      "CH035",
+      "CH055",
+      "CH085"
+    ],
+    "latency_ms": 13.57544199709082,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q019",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH037"
+    ],
+    "retrieved_document_ids": [
+      "CH037",
+      "CH031",
+      "CH010",
+      "CH034",
+      "CH041"
+    ],
+    "latency_ms": 12.697808000666555,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q019",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH037"
+    ],
+    "retrieved_document_ids": [
+      "CH037",
+      "CH080",
+      "CH040",
+      "CH034",
+      "CH048"
+    ],
+    "latency_ms": 13.31865200336324,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q019",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH037"
+    ],
+    "retrieved_document_ids": [
+      "CH037",
+      "CH034",
+      "CH031",
+      "CH080",
+      "CH010"
+    ],
+    "latency_ms": 21.945127002254594,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q020",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH041"
+    ],
+    "retrieved_document_ids": [
+      "CH041",
+      "CH044",
+      "CH046",
+      "CH067",
+      "CH042"
+    ],
+    "latency_ms": 16.03051200072514,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q020",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH041"
+    ],
+    "retrieved_document_ids": [
+      "CH041",
+      "CH044",
+      "CH042",
+      "CH046",
+      "CH067"
+    ],
+    "latency_ms": 23.60416600276949,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q020",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH041"
+    ],
+    "retrieved_document_ids": [
+      "CH041",
+      "CH044",
+      "CH042",
+      "CH089",
+      "CH048"
+    ],
+    "latency_ms": 8.210040999983903,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q021",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH042"
+    ],
+    "retrieved_document_ids": [
+      "CH042",
+      "CH041",
+      "CH017",
+      "CH089",
+      "CH046"
+    ],
+    "latency_ms": 22.520507998706307,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q021",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH042"
+    ],
+    "retrieved_document_ids": [
+      "CH042",
+      "CH041",
+      "CH089",
+      "CH046",
+      "CH007"
+    ],
+    "latency_ms": 7.829333997506183,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q021",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH042"
+    ],
+    "retrieved_document_ids": [
+      "CH042",
+      "CH017",
+      "CH041",
+      "CH050",
+      "CH044"
+    ],
+    "latency_ms": 15.256017999490723,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q022",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH046"
+    ],
+    "retrieved_document_ids": [
+      "CH046",
+      "CH049",
+      "CH092",
+      "CH042",
+      "CH089"
+    ],
+    "latency_ms": 9.601101999578532,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q022",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH046"
+    ],
+    "retrieved_document_ids": [
+      "CH046",
+      "CH071",
+      "CH015",
+      "CH049",
+      "CH066"
+    ],
+    "latency_ms": 13.718739006435499,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q022",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH046"
+    ],
+    "retrieved_document_ids": [
+      "CH046",
+      "CH049",
+      "CH071",
+      "CH015",
+      "CH092"
+    ],
+    "latency_ms": 22.62943900859682,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q023",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH051"
+    ],
+    "retrieved_document_ids": [
+      "CH051",
+      "CH052",
+      "CH059",
+      "CH054",
+      "CH056"
+    ],
+    "latency_ms": 12.467879001633264,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q023",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH051"
+    ],
+    "retrieved_document_ids": [
+      "CH051",
+      "CH052",
+      "CH059",
+      "CH054",
+      "CH024"
+    ],
+    "latency_ms": 21.274432001519017,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q023",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH051"
+    ],
+    "retrieved_document_ids": [
+      "CH051",
+      "CH059",
+      "CH052",
+      "CH024",
+      "CH054"
+    ],
+    "latency_ms": 9.55962799343979,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q024",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH053"
+    ],
+    "retrieved_document_ids": [
+      "CH053",
+      "CH089",
+      "CH033",
+      "CH014",
+      "CH048"
+    ],
+    "latency_ms": 19.659347999549937,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q024",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH053"
+    ],
+    "retrieved_document_ids": [
+      "CH053",
+      "CH033",
+      "CH089",
+      "CH048",
+      "CH076"
+    ],
+    "latency_ms": 8.102403997327201,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q024",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH053"
+    ],
+    "retrieved_document_ids": [
+      "CH053",
+      "CH089",
+      "CH014",
+      "CH095",
+      "CH077"
+    ],
+    "latency_ms": 14.422428001125809,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q025",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH057"
+    ],
+    "retrieved_document_ids": [
+      "CH057",
+      "CH052",
+      "CH055",
+      "CH053",
+      "CH016"
+    ],
+    "latency_ms": 7.852343995182309,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q025",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH057"
+    ],
+    "retrieved_document_ids": [
+      "CH057",
+      "CH044",
+      "CH054",
+      "CH072",
+      "CH016"
+    ],
+    "latency_ms": 14.953742000216153,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q025",
+    "question_type": "single_character",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH057"
+    ],
+    "retrieved_document_ids": [
+      "CH057",
+      "CH016",
+      "CH044",
+      "CH052",
+      "CH054"
+    ],
+    "latency_ms": 20.355574000859633,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q026",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH001",
+      "CH002"
+    ],
+    "retrieved_document_ids": [
+      "CH002",
+      "CH001",
+      "CH008",
+      "CH079",
+      "CH022"
+    ],
+    "latency_ms": 12.949764000950381,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q026",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH001",
+      "CH002"
+    ],
+    "retrieved_document_ids": [
+      "CH001",
+      "CH002",
+      "CH007",
+      "CH008",
+      "CH005"
+    ],
+    "latency_ms": 19.104311999399215,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q026",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH001",
+      "CH002"
+    ],
+    "retrieved_document_ids": [
+      "CH001",
+      "CH002",
+      "CH007",
+      "CH005",
+      "CH063"
+    ],
+    "latency_ms": 7.885332001023926,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q027",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH003",
+      "CH004"
+    ],
+    "retrieved_document_ids": [
+      "CH003",
+      "CH004",
+      "CH006",
+      "CH070",
+      "CH001"
+    ],
+    "latency_ms": 20.91417700285092,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q027",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH003",
+      "CH004"
+    ],
+    "retrieved_document_ids": [
+      "CH003",
+      "CH004",
+      "CH006",
+      "CH001",
+      "CH080"
+    ],
+    "latency_ms": 6.8977830014773645,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q027",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH003",
+      "CH004"
+    ],
+    "retrieved_document_ids": [
+      "CH004",
+      "CH003",
+      "CH070",
+      "CH038",
+      "CH087"
+    ],
+    "latency_ms": 12.352826997812372,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q028",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH003",
+      "CH006"
+    ],
+    "retrieved_document_ids": [
+      "CH003",
+      "CH006",
+      "CH004",
+      "CH001",
+      "CH063"
+    ],
+    "latency_ms": 6.409244997485075,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q028",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH003",
+      "CH006"
+    ],
+    "retrieved_document_ids": [
+      "CH003",
+      "CH006",
+      "CH061",
+      "CH063",
+      "CH023"
+    ],
+    "latency_ms": 13.374160000239499,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q028",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH003",
+      "CH006"
+    ],
+    "retrieved_document_ids": [
+      "CH003",
+      "CH006",
+      "CH063",
+      "CH004",
+      "CH061"
+    ],
+    "latency_ms": 19.551837001927197,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q029",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH008",
+      "CH010"
+    ],
+    "retrieved_document_ids": [
+      "CH010",
+      "CH033",
+      "CH008",
+      "CH039",
+      "CH079"
+    ],
+    "latency_ms": 12.405203997332137,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 0.9197207891481876
+    }
+  },
+  {
+    "question_id": "Q029",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH008",
+      "CH010"
+    ],
+    "retrieved_document_ids": [
+      "CH010",
+      "CH008",
+      "CH033",
+      "CH045",
+      "CH039"
+    ],
+    "latency_ms": 18.8777790099266,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q029",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH008",
+      "CH010"
+    ],
+    "retrieved_document_ids": [
+      "CH010",
+      "CH008",
+      "CH045",
+      "CH050",
+      "CH020"
+    ],
+    "latency_ms": 6.544324001879431,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q030",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH011",
+      "CH012"
+    ],
+    "retrieved_document_ids": [
+      "CH011",
+      "CH012",
+      "CH015",
+      "CH048",
+      "CH019"
+    ],
+    "latency_ms": 21.428562991786748,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q030",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH011",
+      "CH012"
+    ],
+    "retrieved_document_ids": [
+      "CH011",
+      "CH012",
+      "CH015",
+      "CH019",
+      "CH045"
+    ],
+    "latency_ms": 8.14746900141472,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q030",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH011",
+      "CH012"
+    ],
+    "retrieved_document_ids": [
+      "CH011",
+      "CH012",
+      "CH048",
+      "CH093",
+      "CH005"
+    ],
+    "latency_ms": 15.030348004074767,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q031",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH011",
+      "CH015"
+    ],
+    "retrieved_document_ids": [
+      "CH011",
+      "CH015",
+      "CH012",
+      "CH055",
+      "CH022"
+    ],
+    "latency_ms": 8.16559499799041,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q031",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH011",
+      "CH015"
+    ],
+    "retrieved_document_ids": [
+      "CH011",
+      "CH015",
+      "CH048",
+      "CH093",
+      "CH083"
+    ],
+    "latency_ms": 14.181170998199377,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q031",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH011",
+      "CH015"
+    ],
+    "retrieved_document_ids": [
+      "CH011",
+      "CH015",
+      "CH012",
+      "CH048",
+      "CH055"
+    ],
+    "latency_ms": 20.470461997319944,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q032",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH012",
+      "CH019"
+    ],
+    "retrieved_document_ids": [
+      "CH012",
+      "CH019",
+      "CH055",
+      "CH099",
+      "CH029"
+    ],
+    "latency_ms": 12.197061005281284,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q032",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH012",
+      "CH019"
+    ],
+    "retrieved_document_ids": [
+      "CH012",
+      "CH019",
+      "CH011",
+      "CH055",
+      "CH091"
+    ],
+    "latency_ms": 18.037513007584494,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q032",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH012",
+      "CH019"
+    ],
+    "retrieved_document_ids": [
+      "CH012",
+      "CH019",
+      "CH011",
+      "CH091",
+      "CH020"
+    ],
+    "latency_ms": 6.612732002395205,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q033",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH014",
+      "CH018"
+    ],
+    "retrieved_document_ids": [
+      "CH014",
+      "CH018",
+      "CH033",
+      "CH077",
+      "CH078"
+    ],
+    "latency_ms": 20.707574003608897,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q033",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH014",
+      "CH018"
+    ],
+    "retrieved_document_ids": [
+      "CH018",
+      "CH014",
+      "CH033",
+      "CH078",
+      "CH098"
+    ],
+    "latency_ms": 7.090831997629721,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q033",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH014",
+      "CH018"
+    ],
+    "retrieved_document_ids": [
+      "CH014",
+      "CH018",
+      "CH033",
+      "CH077",
+      "CH079"
+    ],
+    "latency_ms": 12.054676000843756,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q034",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH021",
+      "CH028"
+    ],
+    "retrieved_document_ids": [
+      "CH028",
+      "CH021",
+      "CH022",
+      "CH043",
+      "CH061"
+    ],
+    "latency_ms": 6.5811890017357655,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q034",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH021",
+      "CH028"
+    ],
+    "retrieved_document_ids": [
+      "CH028",
+      "CH021",
+      "CH069",
+      "CH023",
+      "CH079"
+    ],
+    "latency_ms": 12.244539997482207,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q034",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH021",
+      "CH028"
+    ],
+    "retrieved_document_ids": [
+      "CH028",
+      "CH021",
+      "CH022",
+      "CH069",
+      "CH023"
+    ],
+    "latency_ms": 18.846822997147683,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q035",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH022",
+      "CH025"
+    ],
+    "retrieved_document_ids": [
+      "CH022",
+      "CH025",
+      "CH048",
+      "CH035",
+      "CH100"
+    ],
+    "latency_ms": 11.868401998071931,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q035",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH022",
+      "CH025"
+    ],
+    "retrieved_document_ids": [
+      "CH022",
+      "CH025",
+      "CH023",
+      "CH048",
+      "CH027"
+    ],
+    "latency_ms": 18.095451989211142,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q035",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH022",
+      "CH025"
+    ],
+    "retrieved_document_ids": [
+      "CH022",
+      "CH025",
+      "CH023",
+      "CH027",
+      "CH033"
+    ],
+    "latency_ms": 6.200791001901962,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q036",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH024",
+      "CH026"
+    ],
+    "retrieved_document_ids": [
+      "CH024",
+      "CH026",
+      "CH027",
+      "CH054",
+      "CH050"
+    ],
+    "latency_ms": 19.73398099653423,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q036",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH024",
+      "CH026"
+    ],
+    "retrieved_document_ids": [
+      "CH026",
+      "CH024",
+      "CH027"
+    ],
+    "latency_ms": 5.97424000443425,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q036",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH024",
+      "CH026"
+    ],
+    "retrieved_document_ids": [
+      "CH024",
+      "CH026",
+      "CH054",
+      "CH050",
+      "CH009"
+    ],
+    "latency_ms": 13.17107499926351,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q037",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH031",
+      "CH032"
+    ],
+    "retrieved_document_ids": [
+      "CH031",
+      "CH032",
+      "CH084",
+      "CH023",
+      "CH091"
+    ],
+    "latency_ms": 7.286796004336793,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q037",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH031",
+      "CH032"
+    ],
+    "retrieved_document_ids": [
+      "CH031",
+      "CH032",
+      "CH035",
+      "CH033",
+      "CH038"
+    ],
+    "latency_ms": 13.759697001660243,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q037",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH031",
+      "CH032"
+    ],
+    "retrieved_document_ids": [
+      "CH031",
+      "CH032",
+      "CH035",
+      "CH084",
+      "CH023"
+    ],
+    "latency_ms": 22.90298200387042,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q038",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH034",
+      "CH039"
+    ],
+    "retrieved_document_ids": [
+      "CH039",
+      "CH034",
+      "CH006",
+      "CH085",
+      "CH023"
+    ],
+    "latency_ms": 17.610689996217843,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q038",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH034",
+      "CH039"
+    ],
+    "retrieved_document_ids": [
+      "CH039",
+      "CH034",
+      "CH006",
+      "CH098",
+      "CH001"
+    ],
+    "latency_ms": 23.395232994516846,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q038",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH034",
+      "CH039"
+    ],
+    "retrieved_document_ids": [
+      "CH039",
+      "CH034",
+      "CH098",
+      "CH001",
+      "CH063"
+    ],
+    "latency_ms": 7.045338999887463,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q039",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH041",
+      "CH042"
+    ],
+    "retrieved_document_ids": [
+      "CH041",
+      "CH042",
+      "CH044",
+      "CH046",
+      "CH048"
+    ],
+    "latency_ms": 19.645348002086394,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q039",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH041",
+      "CH042"
+    ],
+    "retrieved_document_ids": [
+      "CH041",
+      "CH042",
+      "CH046",
+      "CH044",
+      "CH038"
+    ],
+    "latency_ms": 7.921696997073013,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q039",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH041",
+      "CH042"
+    ],
+    "retrieved_document_ids": [
+      "CH041",
+      "CH042",
+      "CH044",
+      "CH048",
+      "CH017"
+    ],
+    "latency_ms": 13.48611000139499,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q040",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH046",
+      "CH049"
+    ],
+    "retrieved_document_ids": [
+      "CH049",
+      "CH046",
+      "CH029",
+      "CH045",
+      "CH050"
+    ],
+    "latency_ms": 7.621242999448441,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q040",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH046",
+      "CH049"
+    ],
+    "retrieved_document_ids": [
+      "CH049",
+      "CH046",
+      "CH052",
+      "CH015",
+      "CH029"
+    ],
+    "latency_ms": 11.936297007196117,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q040",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH046",
+      "CH049"
+    ],
+    "retrieved_document_ids": [
+      "CH049",
+      "CH046",
+      "CH029",
+      "CH052",
+      "CH015"
+    ],
+    "latency_ms": 17.964861013751943,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q041",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH051",
+      "CH052"
+    ],
+    "retrieved_document_ids": [
+      "CH052",
+      "CH051",
+      "CH049",
+      "CH081",
+      "CH022"
+    ],
+    "latency_ms": 12.241869000717998,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q041",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH051",
+      "CH052"
+    ],
+    "retrieved_document_ids": [
+      "CH052",
+      "CH051",
+      "CH049",
+      "CH059",
+      "CH057"
+    ],
+    "latency_ms": 22.39240000199061,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q041",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH051",
+      "CH052"
+    ],
+    "retrieved_document_ids": [
+      "CH052",
+      "CH051",
+      "CH059",
+      "CH057",
+      "CH054"
+    ],
+    "latency_ms": 7.4665720021585,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q042",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH061",
+      "CH062"
+    ],
+    "retrieved_document_ids": [
+      "CH061",
+      "CH062",
+      "CH001",
+      "CH023",
+      "CH002"
+    ],
+    "latency_ms": 20.351634004327934,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q042",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH061",
+      "CH062"
+    ],
+    "retrieved_document_ids": [
+      "CH061",
+      "CH062",
+      "CH001",
+      "CH002",
+      "CH082"
+    ],
+    "latency_ms": 6.91693699627649,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q042",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH061",
+      "CH062"
+    ],
+    "retrieved_document_ids": [
+      "CH061",
+      "CH062",
+      "CH023",
+      "CH008",
+      "CH083"
+    ],
+    "latency_ms": 13.144999997166451,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q043",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH065",
+      "CH069"
+    ],
+    "retrieved_document_ids": [
+      "CH065",
+      "CH069",
+      "CH035",
+      "CH089",
+      "CH031"
+    ],
+    "latency_ms": 6.164938000438269,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q043",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH065",
+      "CH069"
+    ],
+    "retrieved_document_ids": [
+      "CH069",
+      "CH065",
+      "CH095",
+      "CH035",
+      "CH077"
+    ],
+    "latency_ms": 11.667931998090353,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q043",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH065",
+      "CH069"
+    ],
+    "retrieved_document_ids": [
+      "CH065",
+      "CH069",
+      "CH035",
+      "CH095",
+      "CH089"
+    ],
+    "latency_ms": 19.134089001454413,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q044",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH071",
+      "CH072"
+    ],
+    "retrieved_document_ids": [
+      "CH072",
+      "CH071",
+      "CH078",
+      "CH073",
+      "CH039"
+    ],
+    "latency_ms": 11.748012999305502,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q044",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH071",
+      "CH072"
+    ],
+    "retrieved_document_ids": [
+      "CH072",
+      "CH071",
+      "CH073",
+      "CH078",
+      "CH039"
+    ],
+    "latency_ms": 18.970705001265742,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q044",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH071",
+      "CH072"
+    ],
+    "retrieved_document_ids": [
+      "CH072",
+      "CH071",
+      "CH073",
+      "CH078",
+      "CH045"
+    ],
+    "latency_ms": 5.6457249957020395,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q045",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH081",
+      "CH082"
+    ],
+    "retrieved_document_ids": [
+      "CH081",
+      "CH082",
+      "CH002",
+      "CH087",
+      "CH029"
+    ],
+    "latency_ms": 18.01985200290801,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q045",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH081",
+      "CH082"
+    ],
+    "retrieved_document_ids": [
+      "CH082",
+      "CH081",
+      "CH087",
+      "CH090",
+      "CH045"
+    ],
+    "latency_ms": 6.503666001663078,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q045",
+    "question_type": "relationship",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH081",
+      "CH082"
+    ],
+    "retrieved_document_ids": [
+      "CH081",
+      "CH082",
+      "CH002",
+      "CH029",
+      "CH001"
+    ],
+    "latency_ms": 11.56266700127162,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q046",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH001",
+      "CH002",
+      "CH005"
+    ],
+    "retrieved_document_ids": [
+      "CH001",
+      "CH005",
+      "CH002",
+      "CH046",
+      "CH007"
+    ],
+    "latency_ms": 6.471715001680423,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q046",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH001",
+      "CH002",
+      "CH005"
+    ],
+    "retrieved_document_ids": [
+      "CH002",
+      "CH001",
+      "CH005",
+      "CH008",
+      "CH051"
+    ],
+    "latency_ms": 11.828819995571394,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q046",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH001",
+      "CH002",
+      "CH005"
+    ],
+    "retrieved_document_ids": [
+      "CH001",
+      "CH002",
+      "CH005",
+      "CH008",
+      "CH046"
+    ],
+    "latency_ms": 18.18064500548644,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q047",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH003",
+      "CH004",
+      "CH006"
+    ],
+    "retrieved_document_ids": [
+      "CH004",
+      "CH003",
+      "CH087",
+      "CH070",
+      "CH038"
+    ],
+    "latency_ms": 11.984207994828466,
+    "metrics": {
+      "recall": 0.6666666666666666,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 0.7653606369886218
+    }
+  },
+  {
+    "question_id": "Q047",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH003",
+      "CH004",
+      "CH006"
+    ],
+    "retrieved_document_ids": [
+      "CH003",
+      "CH004",
+      "CH006",
+      "CH087",
+      "CH070"
+    ],
+    "latency_ms": 17.98628899268806,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q047",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH003",
+      "CH004",
+      "CH006"
+    ],
+    "retrieved_document_ids": [
+      "CH003",
+      "CH004",
+      "CH006",
+      "CH091",
+      "CH008"
+    ],
+    "latency_ms": 6.492093001725152,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q048",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH011",
+      "CH012",
+      "CH019"
+    ],
+    "retrieved_document_ids": [
+      "CH012",
+      "CH011",
+      "CH019",
+      "CH015",
+      "CH091"
+    ],
+    "latency_ms": 18.020016999798827,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q048",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH011",
+      "CH012",
+      "CH019"
+    ],
+    "retrieved_document_ids": [
+      "CH012",
+      "CH011",
+      "CH019",
+      "CH091",
+      "CH015"
+    ],
+    "latency_ms": 6.785540004784707,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q048",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH011",
+      "CH012",
+      "CH019"
+    ],
+    "retrieved_document_ids": [
+      "CH012",
+      "CH011",
+      "CH019",
+      "CH015",
+      "CH063"
+    ],
+    "latency_ms": 11.757195003156085,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q049",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH022",
+      "CH023"
+    ],
+    "retrieved_document_ids": [
+      "CH023",
+      "CH022",
+      "CH027",
+      "CH026",
+      "CH091"
+    ],
+    "latency_ms": 6.592571000510361,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q049",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH022",
+      "CH023"
+    ],
+    "retrieved_document_ids": [
+      "CH022",
+      "CH023",
+      "CH029",
+      "CH001",
+      "CH002"
+    ],
+    "latency_ms": 11.847034002130385,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q049",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH022",
+      "CH023"
+    ],
+    "retrieved_document_ids": [
+      "CH022",
+      "CH023",
+      "CH027",
+      "CH029",
+      "CH001"
+    ],
+    "latency_ms": 19.26629600347951,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q050",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH024",
+      "CH026",
+      "CH027"
+    ],
+    "retrieved_document_ids": [
+      "CH026",
+      "CH024",
+      "CH027",
+      "CH003",
+      "CH023"
+    ],
+    "latency_ms": 11.14007699652575,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q050",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH024",
+      "CH026",
+      "CH027"
+    ],
+    "retrieved_document_ids": [
+      "CH026",
+      "CH027",
+      "CH024",
+      "CH023",
+      "CH003"
+    ],
+    "latency_ms": 18.359181987761986,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q050",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH024",
+      "CH026",
+      "CH027"
+    ],
+    "retrieved_document_ids": [
+      "CH027",
+      "CH026",
+      "CH023",
+      "CH024",
+      "CH022"
+    ],
+    "latency_ms": 6.25542200577911,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 0.9674679834891694
+    }
+  },
+  {
+    "question_id": "Q051",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH031",
+      "CH032"
+    ],
+    "retrieved_document_ids": [
+      "CH031",
+      "CH032",
+      "CH040",
+      "CH035",
+      "CH078"
+    ],
+    "latency_ms": 19.75226200738689,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q051",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH031",
+      "CH032"
+    ],
+    "retrieved_document_ids": [
+      "CH032",
+      "CH031",
+      "CH040",
+      "CH078",
+      "CH091"
+    ],
+    "latency_ms": 7.296440002392046,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q051",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH031",
+      "CH032"
+    ],
+    "retrieved_document_ids": [
+      "CH031",
+      "CH035",
+      "CH032",
+      "CH040",
+      "CH014"
+    ],
+    "latency_ms": 11.219734005862847,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 0.9197207891481876
+    }
+  },
+  {
+    "question_id": "Q052",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH033",
+      "CH036"
+    ],
+    "retrieved_document_ids": [
+      "CH033",
+      "CH036",
+      "CH039",
+      "CH025",
+      "CH055"
+    ],
+    "latency_ms": 8.149089000653476,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q052",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH033",
+      "CH036"
+    ],
+    "retrieved_document_ids": [
+      "CH033",
+      "CH014",
+      "CH036",
+      "CH010",
+      "CH077"
+    ],
+    "latency_ms": 12.374589998216834,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 0.9197207891481876
+    }
+  },
+  {
+    "question_id": "Q052",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH033",
+      "CH036"
+    ],
+    "retrieved_document_ids": [
+      "CH033",
+      "CH036",
+      "CH014",
+      "CH039",
+      "CH010"
+    ],
+    "latency_ms": 16.868920996785164,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q053",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH034",
+      "CH039",
+      "CH098"
+    ],
+    "retrieved_document_ids": [
+      "CH039",
+      "CH034",
+      "CH098",
+      "CH085",
+      "CH055"
+    ],
+    "latency_ms": 11.709076999977697,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q053",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH034",
+      "CH039",
+      "CH098"
+    ],
+    "retrieved_document_ids": [
+      "CH039",
+      "CH034",
+      "CH098",
+      "CH085",
+      "CH091"
+    ],
+    "latency_ms": 16.615808999631554,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q053",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH034",
+      "CH039",
+      "CH098"
+    ],
+    "retrieved_document_ids": [
+      "CH039",
+      "CH098",
+      "CH034",
+      "CH091",
+      "CH031"
+    ],
+    "latency_ms": 7.541627004684415,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q054",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH041",
+      "CH044"
+    ],
+    "retrieved_document_ids": [
+      "CH041",
+      "CH044",
+      "CH054",
+      "CH038",
+      "CH089"
+    ],
+    "latency_ms": 18.98189300118247,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q054",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH041",
+      "CH044"
+    ],
+    "retrieved_document_ids": [
+      "CH044",
+      "CH041",
+      "CH038",
+      "CH090",
+      "CH054"
+    ],
+    "latency_ms": 6.276988999161404,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q054",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH041",
+      "CH044"
+    ],
+    "retrieved_document_ids": [
+      "CH041",
+      "CH044",
+      "CH089",
+      "CH054",
+      "CH009"
+    ],
+    "latency_ms": 9.756186002050526,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q055",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH043",
+      "CH047"
+    ],
+    "retrieved_document_ids": [
+      "CH047",
+      "CH043",
+      "CH024",
+      "CH045",
+      "CH050"
+    ],
+    "latency_ms": 6.23983299738029,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q055",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH043",
+      "CH047"
+    ],
+    "retrieved_document_ids": [
+      "CH043",
+      "CH047",
+      "CH097",
+      "CH045",
+      "CH096"
+    ],
+    "latency_ms": 10.224320001725573,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q055",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH043",
+      "CH047"
+    ],
+    "retrieved_document_ids": [
+      "CH043",
+      "CH047",
+      "CH045",
+      "CH024",
+      "CH097"
+    ],
+    "latency_ms": 16.55934000154957,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q056",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH046",
+      "CH049"
+    ],
+    "retrieved_document_ids": [
+      "CH046",
+      "CH049",
+      "CH066",
+      "CH015",
+      "CH044"
+    ],
+    "latency_ms": 9.848294001130853,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q056",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH046",
+      "CH049"
+    ],
+    "retrieved_document_ids": [
+      "CH046",
+      "CH049",
+      "CH066",
+      "CH092",
+      "CH015"
+    ],
+    "latency_ms": 16.351778998796362,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q056",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH046",
+      "CH049"
+    ],
+    "retrieved_document_ids": [
+      "CH049",
+      "CH046",
+      "CH092",
+      "CH042",
+      "CH091"
+    ],
+    "latency_ms": 6.318293999356683,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q057",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH051",
+      "CH052",
+      "CH057"
+    ],
+    "retrieved_document_ids": [
+      "CH052",
+      "CH051",
+      "CH057",
+      "CH091",
+      "CH054"
+    ],
+    "latency_ms": 16.418996994616464,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q057",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH051",
+      "CH052",
+      "CH057"
+    ],
+    "retrieved_document_ids": [
+      "CH052",
+      "CH057",
+      "CH051",
+      "CH091",
+      "CH054"
+    ],
+    "latency_ms": 7.459869004378561,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q057",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH051",
+      "CH052",
+      "CH057"
+    ],
+    "retrieved_document_ids": [
+      "CH052",
+      "CH051",
+      "CH057",
+      "CH091",
+      "CH054"
+    ],
+    "latency_ms": 10.418074998597149,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q058",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH053",
+      "CH055"
+    ],
+    "retrieved_document_ids": [
+      "CH055",
+      "CH053",
+      "CH036",
+      "CH082",
+      "CH070"
+    ],
+    "latency_ms": 6.331051998131443,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q058",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH053",
+      "CH055"
+    ],
+    "retrieved_document_ids": [
+      "CH053",
+      "CH055",
+      "CH012",
+      "CH036",
+      "CH014"
+    ],
+    "latency_ms": 10.625701994285919,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q058",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH053",
+      "CH055"
+    ],
+    "retrieved_document_ids": [
+      "CH053",
+      "CH055",
+      "CH036",
+      "CH012",
+      "CH082"
+    ],
+    "latency_ms": 16.876973008038476,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q059",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH061",
+      "CH062"
+    ],
+    "retrieved_document_ids": [
+      "CH061",
+      "CH062",
+      "CH023",
+      "CH054",
+      "CH047"
+    ],
+    "latency_ms": 10.975201999826822,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q059",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH061",
+      "CH062"
+    ],
+    "retrieved_document_ids": [
+      "CH061",
+      "CH062",
+      "CH023",
+      "CH063",
+      "CH050"
+    ],
+    "latency_ms": 45.47732200444443,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q059",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH061",
+      "CH062"
+    ],
+    "retrieved_document_ids": [
+      "CH062",
+      "CH061",
+      "CH063",
+      "CH050",
+      "CH064"
+    ],
+    "latency_ms": 6.3223950055544265,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q060",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH063",
+      "CH068"
+    ],
+    "retrieved_document_ids": [
+      "CH063",
+      "CH068",
+      "CH011",
+      "CH032",
+      "CH015"
+    ],
+    "latency_ms": 17.598671998712234,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q060",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH063",
+      "CH068"
+    ],
+    "retrieved_document_ids": [
+      "CH068",
+      "CH063",
+      "CH032",
+      "CH040",
+      "CH091"
+    ],
+    "latency_ms": 6.16179400094552,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q060",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH063",
+      "CH068"
+    ],
+    "retrieved_document_ids": [
+      "CH063",
+      "CH011",
+      "CH068",
+      "CH015",
+      "CH093"
+    ],
+    "latency_ms": 11.049904001993127,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 0.9197207891481876
+    }
+  },
+  {
+    "question_id": "Q061",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH065",
+      "CH069"
+    ],
+    "retrieved_document_ids": [
+      "CH069",
+      "CH065",
+      "CH038",
+      "CH066",
+      "CH005"
+    ],
+    "latency_ms": 6.620599000598304,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q061",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH065",
+      "CH069"
+    ],
+    "retrieved_document_ids": [
+      "CH065",
+      "CH069",
+      "CH091",
+      "CH005",
+      "CH061"
+    ],
+    "latency_ms": 10.363692999817431,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q061",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH065",
+      "CH069"
+    ],
+    "retrieved_document_ids": [
+      "CH065",
+      "CH069",
+      "CH005",
+      "CH038",
+      "CH091"
+    ],
+    "latency_ms": 17.442750999180134,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q062",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH071",
+      "CH072",
+      "CH078"
+    ],
+    "retrieved_document_ids": [
+      "CH072",
+      "CH078",
+      "CH022",
+      "CH079",
+      "CH016"
+    ],
+    "latency_ms": 11.741093003365677,
+    "metrics": {
+      "recall": 0.6666666666666666,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 0.7653606369886218
+    }
+  },
+  {
+    "question_id": "Q062",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH071",
+      "CH072",
+      "CH078"
+    ],
+    "retrieved_document_ids": [
+      "CH072",
+      "CH078",
+      "CH022",
+      "CH032",
+      "CH079"
+    ],
+    "latency_ms": 18.07167300285073,
+    "metrics": {
+      "recall": 0.6666666666666666,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 0.7653606369886218
+    }
+  },
+  {
+    "question_id": "Q062",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH071",
+      "CH072",
+      "CH078"
+    ],
+    "retrieved_document_ids": [
+      "CH078",
+      "CH072",
+      "CH032",
+      "CH091",
+      "CH022"
+    ],
+    "latency_ms": 6.825846998253837,
+    "metrics": {
+      "recall": 0.6666666666666666,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 0.7653606369886218
+    }
+  },
+  {
+    "question_id": "Q063",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH073",
+      "CH077",
+      "CH079"
+    ],
+    "retrieved_document_ids": [
+      "CH079",
+      "CH077",
+      "CH073",
+      "CH072",
+      "CH100"
+    ],
+    "latency_ms": 18.572494009276852,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q063",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH073",
+      "CH077",
+      "CH079"
+    ],
+    "retrieved_document_ids": [
+      "CH077",
+      "CH079",
+      "CH073",
+      "CH100",
+      "CH047"
+    ],
+    "latency_ms": 6.874508995679207,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q063",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH073",
+      "CH077",
+      "CH079"
+    ],
+    "retrieved_document_ids": [
+      "CH079",
+      "CH073",
+      "CH077",
+      "CH072",
+      "CH074"
+    ],
+    "latency_ms": 13.627289001306053,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q064",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH081",
+      "CH087",
+      "CH090"
+    ],
+    "retrieved_document_ids": [
+      "CH090",
+      "CH081",
+      "CH087",
+      "CH082",
+      "CH084"
+    ],
+    "latency_ms": 5.751702003180981,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q064",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH081",
+      "CH087",
+      "CH090"
+    ],
+    "retrieved_document_ids": [
+      "CH081",
+      "CH089",
+      "CH084",
+      "CH087",
+      "CH051"
+    ],
+    "latency_ms": 11.590869005885907,
+    "metrics": {
+      "recall": 0.6666666666666666,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 0.6713860725233042
+    }
+  },
+  {
+    "question_id": "Q064",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH081",
+      "CH087",
+      "CH090"
+    ],
+    "retrieved_document_ids": [
+      "CH081",
+      "CH087",
+      "CH084",
+      "CH090",
+      "CH089"
+    ],
+    "latency_ms": 17.1423580031842,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 0.9674679834891694
+    }
+  },
+  {
+    "question_id": "Q065",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH083",
+      "CH086",
+      "CH088"
+    ],
+    "retrieved_document_ids": [
+      "CH086",
+      "CH083",
+      "CH088",
+      "CH089",
+      "CH049"
+    ],
+    "latency_ms": 10.15444299991941,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q065",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH083",
+      "CH086",
+      "CH088"
+    ],
+    "retrieved_document_ids": [
+      "CH083",
+      "CH086",
+      "CH088",
+      "CH049",
+      "CH027"
+    ],
+    "latency_ms": 19.52321600401774,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q065",
+    "question_type": "multi_hop",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH083",
+      "CH086",
+      "CH088"
+    ],
+    "retrieved_document_ids": [
+      "CH083",
+      "CH088",
+      "CH086",
+      "CH027",
+      "CH049"
+    ],
+    "latency_ms": 7.053779001580551,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.6,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q066",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH081"
+    ],
+    "retrieved_document_ids": [
+      "CH081",
+      "CH087",
+      "CH089",
+      "CH084",
+      "CH082"
+    ],
+    "latency_ms": 21.63725499121938,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q066",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH081"
+    ],
+    "retrieved_document_ids": [
+      "CH081",
+      "CH084",
+      "CH087",
+      "CH082",
+      "CH088"
+    ],
+    "latency_ms": 7.639552997716237,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q066",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH081"
+    ],
+    "retrieved_document_ids": [
+      "CH089",
+      "CH081",
+      "CH087",
+      "CH085",
+      "CH083"
+    ],
+    "latency_ms": 13.772851998510305,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "ndcg": 0.6309297535714574
+    }
+  },
+  {
+    "question_id": "Q067",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH042"
+    ],
+    "retrieved_document_ids": [
+      "CH042",
+      "CH041",
+      "CH046",
+      "CH044",
+      "CH048"
+    ],
+    "latency_ms": 7.471509001334198,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q067",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH042"
+    ],
+    "retrieved_document_ids": [
+      "CH042",
+      "CH043",
+      "CH050",
+      "CH041",
+      "CH044"
+    ],
+    "latency_ms": 13.30338299885625,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q067",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH042"
+    ],
+    "retrieved_document_ids": [
+      "CH042",
+      "CH041",
+      "CH044",
+      "CH043",
+      "CH046"
+    ],
+    "latency_ms": 23.00782700331183,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q068",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH011"
+    ],
+    "retrieved_document_ids": [
+      "CH011",
+      "CH015",
+      "CH068",
+      "CH012",
+      "CH017"
+    ],
+    "latency_ms": 14.28250600292813,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q068",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH011"
+    ],
+    "retrieved_document_ids": [
+      "CH011",
+      "CH012",
+      "CH015",
+      "CH019",
+      "CH068"
+    ],
+    "latency_ms": 20.542125996144023,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q068",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH011"
+    ],
+    "retrieved_document_ids": [
+      "CH011",
+      "CH012",
+      "CH019",
+      "CH020",
+      "CH013"
+    ],
+    "latency_ms": 7.606947001477238,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q069",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH021"
+    ],
+    "retrieved_document_ids": [
+      "CH021",
+      "CH028",
+      "CH025",
+      "CH026",
+      "CH024"
+    ],
+    "latency_ms": 22.075442000641488,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q069",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH021"
+    ],
+    "retrieved_document_ids": [
+      "CH021",
+      "CH025",
+      "CH028",
+      "CH023",
+      "CH022"
+    ],
+    "latency_ms": 8.25780000013765,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q069",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH021"
+    ],
+    "retrieved_document_ids": [
+      "CH021",
+      "CH026",
+      "CH024",
+      "CH029",
+      "CH028"
+    ],
+    "latency_ms": 13.672164997842629,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q070",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH034"
+    ],
+    "retrieved_document_ids": [
+      "CH034",
+      "CH031",
+      "CH039",
+      "CH033",
+      "CH038"
+    ],
+    "latency_ms": 9.032513000420295,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q070",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH034"
+    ],
+    "retrieved_document_ids": [
+      "CH031",
+      "CH034",
+      "CH069",
+      "CH009",
+      "CH035"
+    ],
+    "latency_ms": 14.442052000958938,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "ndcg": 0.6309297535714574
+    }
+  },
+  {
+    "question_id": "Q070",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH034"
+    ],
+    "retrieved_document_ids": [
+      "CH031",
+      "CH034",
+      "CH039",
+      "CH069",
+      "CH009"
+    ],
+    "latency_ms": 20.186730005661957,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "ndcg": 0.6309297535714574
+    }
+  },
+  {
+    "question_id": "Q071",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH051"
+    ],
+    "retrieved_document_ids": [
+      "CH054",
+      "CH055",
+      "CH058",
+      "CH051",
+      "CH068"
+    ],
+    "latency_ms": 11.886129002959933,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.25,
+      "ndcg": 0.4306765580733931
+    }
+  },
+  {
+    "question_id": "Q071",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH051"
+    ],
+    "retrieved_document_ids": [
+      "CH051",
+      "CH054",
+      "CH058",
+      "CH055",
+      "CH059"
+    ],
+    "latency_ms": 20.10119301121449,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q071",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH051"
+    ],
+    "retrieved_document_ids": [
+      "CH051",
+      "CH059",
+      "CH058",
+      "CH054",
+      "CH053"
+    ],
+    "latency_ms": 6.488023995188996,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q072",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH063"
+    ],
+    "retrieved_document_ids": [
+      "CH063",
+      "CH066",
+      "CH069",
+      "CH068",
+      "CH065"
+    ],
+    "latency_ms": 21.084407009766437,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q072",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH063"
+    ],
+    "retrieved_document_ids": [
+      "CH063",
+      "CH069",
+      "CH066",
+      "CH065",
+      "CH064"
+    ],
+    "latency_ms": 6.18899600522127,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q072",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH063"
+    ],
+    "retrieved_document_ids": [
+      "CH063",
+      "CH066",
+      "CH068",
+      "CH070",
+      "CH007"
+    ],
+    "latency_ms": 12.32423199689947,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q073",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH071"
+    ],
+    "retrieved_document_ids": [
+      "CH071",
+      "CH080",
+      "CH072",
+      "CH075",
+      "CH079"
+    ],
+    "latency_ms": 7.372592001047451,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q073",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH071"
+    ],
+    "retrieved_document_ids": [
+      "CH071",
+      "CH092",
+      "CH083",
+      "CH009",
+      "CH007"
+    ],
+    "latency_ms": 10.928843003057409,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q073",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH071"
+    ],
+    "retrieved_document_ids": [
+      "CH071",
+      "CH080",
+      "CH092",
+      "CH072",
+      "CH083"
+    ],
+    "latency_ms": 20.065728000190575,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q074",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH098"
+    ],
+    "retrieved_document_ids": [
+      "CH098",
+      "CH097",
+      "CH045",
+      "CH091",
+      "CH095"
+    ],
+    "latency_ms": 11.18324299750384,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q074",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH098"
+    ],
+    "retrieved_document_ids": [
+      "CH098",
+      "CH091",
+      "CH095",
+      "CH097",
+      "CH045"
+    ],
+    "latency_ms": 17.604946995561477,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q074",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH098"
+    ],
+    "retrieved_document_ids": [
+      "CH098",
+      "CH091",
+      "CH092",
+      "CH095",
+      "CH094"
+    ],
+    "latency_ms": 6.0895889982930385,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q075",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH007"
+    ],
+    "retrieved_document_ids": [
+      "CH007",
+      "CH010",
+      "CH009",
+      "CH005",
+      "CH006"
+    ],
+    "latency_ms": 18.194804004451726,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q075",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH007"
+    ],
+    "retrieved_document_ids": [
+      "CH007",
+      "CH010",
+      "CH005",
+      "CH001",
+      "CH008"
+    ],
+    "latency_ms": 6.871370002045296,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q075",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH007"
+    ],
+    "retrieved_document_ids": [
+      "CH007",
+      "CH009",
+      "CH006",
+      "CH010",
+      "CH003"
+    ],
+    "latency_ms": 10.746601998107508,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q076",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH018"
+    ],
+    "retrieved_document_ids": [
+      "CH018",
+      "CH014",
+      "CH017",
+      "CH012",
+      "CH011"
+    ],
+    "latency_ms": 8.380539002246223,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q076",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH018"
+    ],
+    "retrieved_document_ids": [
+      "CH018",
+      "CH068",
+      "CH014",
+      "CH012",
+      "CH095"
+    ],
+    "latency_ms": 12.870246995589696,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q076",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH018"
+    ],
+    "retrieved_document_ids": [
+      "CH018",
+      "CH014",
+      "CH012",
+      "CH068",
+      "CH017"
+    ],
+    "latency_ms": 19.77462799550267,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q077",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH026"
+    ],
+    "retrieved_document_ids": [
+      "CH026",
+      "CH021",
+      "CH022",
+      "CH074",
+      "CH030"
+    ],
+    "latency_ms": 14.131657997495495,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q077",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH026"
+    ],
+    "retrieved_document_ids": [
+      "CH026",
+      "CH021",
+      "CH022",
+      "CH093",
+      "CH027"
+    ],
+    "latency_ms": 20.643842995923478,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q077",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH026"
+    ],
+    "retrieved_document_ids": [
+      "CH026",
+      "CH093",
+      "CH027",
+      "CH021",
+      "CH022"
+    ],
+    "latency_ms": 7.250745999044739,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q078",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH036"
+    ],
+    "retrieved_document_ids": [
+      "CH036",
+      "CH035",
+      "CH033",
+      "CH055",
+      "CH069"
+    ],
+    "latency_ms": 20.74805198935792,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q078",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH036"
+    ],
+    "retrieved_document_ids": [
+      "CH036",
+      "CH033",
+      "CH055",
+      "CH032",
+      "CH037"
+    ],
+    "latency_ms": 7.6784430057159625,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q078",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH036"
+    ],
+    "retrieved_document_ids": [
+      "CH035",
+      "CH036",
+      "CH069",
+      "CH009",
+      "CH097"
+    ],
+    "latency_ms": 11.858828998811077,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 0.5,
+      "ndcg": 0.6309297535714574
+    }
+  },
+  {
+    "question_id": "Q079",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH045"
+    ],
+    "retrieved_document_ids": [
+      "CH045",
+      "CH016",
+      "CH046",
+      "CH043",
+      "CH091"
+    ],
+    "latency_ms": 6.645353998464998,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q079",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH045"
+    ],
+    "retrieved_document_ids": [
+      "CH045",
+      "CH043",
+      "CH091",
+      "CH044",
+      "CH047"
+    ],
+    "latency_ms": 11.964998004259542,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q079",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH045"
+    ],
+    "retrieved_document_ids": [
+      "CH045",
+      "CH043",
+      "CH091",
+      "CH016",
+      "CH046"
+    ],
+    "latency_ms": 18.287959006556775,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q080",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH089"
+    ],
+    "retrieved_document_ids": [
+      "CH089",
+      "CH054",
+      "CH085",
+      "CH083",
+      "CH087"
+    ],
+    "latency_ms": 13.142666000931058,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q080",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH089"
+    ],
+    "retrieved_document_ids": [
+      "CH089",
+      "CH083",
+      "CH085",
+      "CH054",
+      "CH086"
+    ],
+    "latency_ms": 18.774087002384476,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q080",
+    "question_type": "organization_region",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH089"
+    ],
+    "retrieved_document_ids": [
+      "CH089",
+      "CH086",
+      "CH083",
+      "CH088",
+      "CH085"
+    ],
+    "latency_ms": 8.206907004932873,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q081",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH001"
+    ],
+    "retrieved_document_ids": [
+      "CH001",
+      "CH002",
+      "CH005",
+      "CH079",
+      "CH007"
+    ],
+    "latency_ms": 20.76547400065465,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q081",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH001"
+    ],
+    "retrieved_document_ids": [
+      "CH001",
+      "CH005",
+      "CH002",
+      "CH007",
+      "CH035"
+    ],
+    "latency_ms": 5.800444996566512,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q081",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH001"
+    ],
+    "retrieved_document_ids": [
+      "CH001",
+      "CH002",
+      "CH079",
+      "CH075",
+      "CH022"
+    ],
+    "latency_ms": 11.914289003470913,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.2,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q082",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH001",
+      "CH002"
+    ],
+    "retrieved_document_ids": [
+      "CH001",
+      "CH002",
+      "CH089",
+      "CH014",
+      "CH005"
+    ],
+    "latency_ms": 6.129997003881726,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q082",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH001",
+      "CH002"
+    ],
+    "retrieved_document_ids": [
+      "CH002",
+      "CH001",
+      "CH008",
+      "CH033",
+      "CH022"
+    ],
+    "latency_ms": 10.679599006834906,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q082",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH001",
+      "CH002"
+    ],
+    "retrieved_document_ids": [
+      "CH001",
+      "CH002",
+      "CH008",
+      "CH089",
+      "CH014"
+    ],
+    "latency_ms": 16.505130006407853,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q083",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH003",
+      "CH004"
+    ],
+    "retrieved_document_ids": [
+      "CH004",
+      "CH003",
+      "CH070",
+      "CH087",
+      "CH057"
+    ],
+    "latency_ms": 12.040412999340333,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q083",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH003",
+      "CH004"
+    ],
+    "retrieved_document_ids": [
+      "CH003",
+      "CH004",
+      "CH006",
+      "CH070",
+      "CH010"
+    ],
+    "latency_ms": 16.275240006507374,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q083",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH003",
+      "CH004"
+    ],
+    "retrieved_document_ids": [
+      "CH003",
+      "CH004",
+      "CH006",
+      "CH010",
+      "CH032"
+    ],
+    "latency_ms": 6.044728994311299,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q084",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH011",
+      "CH012"
+    ],
+    "retrieved_document_ids": [
+      "CH011",
+      "CH012",
+      "CH015",
+      "CH048",
+      "CH019"
+    ],
+    "latency_ms": 19.492911007546354,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q084",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH011",
+      "CH012"
+    ],
+    "retrieved_document_ids": [
+      "CH011",
+      "CH012",
+      "CH015",
+      "CH019",
+      "CH045"
+    ],
+    "latency_ms": 6.216880996362306,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q084",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH011",
+      "CH012"
+    ],
+    "retrieved_document_ids": [
+      "CH011",
+      "CH012",
+      "CH048",
+      "CH093",
+      "CH005"
+    ],
+    "latency_ms": 12.576804001582786,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q085",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH022",
+      "CH025"
+    ],
+    "retrieved_document_ids": [
+      "CH025",
+      "CH022",
+      "CH089",
+      "CH055",
+      "CH065"
+    ],
+    "latency_ms": 6.601643995963968,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q085",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH022",
+      "CH025"
+    ],
+    "retrieved_document_ids": [
+      "CH025",
+      "CH022",
+      "CH048",
+      "CH049",
+      "CH072"
+    ],
+    "latency_ms": 13.070821005385369,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q085",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH022",
+      "CH025"
+    ],
+    "retrieved_document_ids": [
+      "CH025",
+      "CH022",
+      "CH048",
+      "CH089",
+      "CH049"
+    ],
+    "latency_ms": 15.38221199734835,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q086",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH041",
+      "CH042"
+    ],
+    "retrieved_document_ids": [
+      "CH041",
+      "CH042",
+      "CH044",
+      "CH048",
+      "CH050"
+    ],
+    "latency_ms": 9.958283997548278,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q086",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH041",
+      "CH042"
+    ],
+    "retrieved_document_ids": [
+      "CH041",
+      "CH042",
+      "CH044",
+      "CH046",
+      "CH048"
+    ],
+    "latency_ms": 15.941795987600926,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q086",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH041",
+      "CH042"
+    ],
+    "retrieved_document_ids": [
+      "CH042",
+      "CH041",
+      "CH044",
+      "CH046",
+      "CH038"
+    ],
+    "latency_ms": 6.184295998536982,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q087",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH051",
+      "CH052"
+    ],
+    "retrieved_document_ids": [
+      "CH051",
+      "CH052",
+      "CH059",
+      "CH081",
+      "CH049"
+    ],
+    "latency_ms": 18.26014199468773,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q087",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH051",
+      "CH052"
+    ],
+    "retrieved_document_ids": [
+      "CH051",
+      "CH052",
+      "CH059",
+      "CH054",
+      "CH057"
+    ],
+    "latency_ms": 6.346779999148566,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q087",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH051",
+      "CH052"
+    ],
+    "retrieved_document_ids": [
+      "CH052",
+      "CH051",
+      "CH081",
+      "CH049",
+      "CH027"
+    ],
+    "latency_ms": 11.301240003376734,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q088",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH061",
+      "CH062"
+    ],
+    "retrieved_document_ids": [
+      "CH062",
+      "CH061",
+      "CH063",
+      "CH050",
+      "CH064"
+    ],
+    "latency_ms": 5.823888997838367,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q088",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH061",
+      "CH062"
+    ],
+    "retrieved_document_ids": [
+      "CH062",
+      "CH061",
+      "CH023",
+      "CH008",
+      "CH007"
+    ],
+    "latency_ms": 11.66400899819564,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q088",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH061",
+      "CH062"
+    ],
+    "retrieved_document_ids": [
+      "CH062",
+      "CH061",
+      "CH023",
+      "CH063",
+      "CH008"
+    ],
+    "latency_ms": 16.37063399539329,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q089",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH071",
+      "CH072"
+    ],
+    "retrieved_document_ids": [
+      "CH072",
+      "CH071",
+      "CH078",
+      "CH039",
+      "CH073"
+    ],
+    "latency_ms": 10.627382005623076,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q089",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH071",
+      "CH072"
+    ],
+    "retrieved_document_ids": [
+      "CH072",
+      "CH071",
+      "CH078",
+      "CH073",
+      "CH039"
+    ],
+    "latency_ms": 16.202381004404742,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q089",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH071",
+      "CH072"
+    ],
+    "retrieved_document_ids": [
+      "CH072",
+      "CH071",
+      "CH073",
+      "CH078",
+      "CH007"
+    ],
+    "latency_ms": 5.375364999054,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q090",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "hybrid",
+    "reference_document_ids": [
+      "CH081",
+      "CH082"
+    ],
+    "retrieved_document_ids": [
+      "CH081",
+      "CH082",
+      "CH029",
+      "CH087",
+      "CH002"
+    ],
+    "latency_ms": 15.737143003207166,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q090",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "bm25",
+    "reference_document_ids": [
+      "CH081",
+      "CH082"
+    ],
+    "retrieved_document_ids": [
+      "CH082",
+      "CH081",
+      "CH087",
+      "CH086",
+      "CH090"
+    ],
+    "latency_ms": 5.590084001596551,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q090",
+    "question_type": "compound",
+    "is_answerable": true,
+    "strategy": "vector",
+    "reference_document_ids": [
+      "CH081",
+      "CH082"
+    ],
+    "retrieved_document_ids": [
+      "CH081",
+      "CH082",
+      "CH029",
+      "CH002",
+      "CH089"
+    ],
+    "latency_ms": 13.397274000453763,
+    "metrics": {
+      "recall": 1.0,
+      "precision": 0.4,
+      "rr": 1.0,
+      "ndcg": 1.0
+    }
+  },
+  {
+    "question_id": "Q091",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "bm25",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH001",
+      "CH002",
+      "CH007",
+      "CH005",
+      "CH019"
+    ],
+    "latency_ms": 6.776167996576987,
+    "metrics": null
+  },
+  {
+    "question_id": "Q091",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "vector",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH001",
+      "CH002",
+      "CH008",
+      "CH079",
+      "CH022"
+    ],
+    "latency_ms": 12.236399001267273,
+    "metrics": null
+  },
+  {
+    "question_id": "Q091",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "hybrid",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH001",
+      "CH002",
+      "CH007",
+      "CH008",
+      "CH005"
+    ],
+    "latency_ms": 19.43580000079237,
+    "metrics": null
+  },
+  {
+    "question_id": "Q092",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "vector",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH002",
+      "CH033",
+      "CH031",
+      "CH016",
+      "CH081"
+    ],
+    "latency_ms": 9.939154995663557,
+    "metrics": null
+  },
+  {
+    "question_id": "Q092",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "hybrid",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH002",
+      "CH001",
+      "CH033",
+      "CH031",
+      "CH016"
+    ],
+    "latency_ms": 16.52071399439592,
+    "metrics": null
+  },
+  {
+    "question_id": "Q092",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "bm25",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH002",
+      "CH001"
+    ],
+    "latency_ms": 4.978699995263014,
+    "metrics": null
+  },
+  {
+    "question_id": "Q093",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "hybrid",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH003",
+      "CH004",
+      "CH070",
+      "CH006",
+      "CH063"
+    ],
+    "latency_ms": 14.689709008962382,
+    "metrics": null
+  },
+  {
+    "question_id": "Q093",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "bm25",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH003",
+      "CH004",
+      "CH006"
+    ],
+    "latency_ms": 6.042046996299177,
+    "metrics": null
+  },
+  {
+    "question_id": "Q093",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "vector",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH003",
+      "CH070",
+      "CH004",
+      "CH063",
+      "CH100"
+    ],
+    "latency_ms": 10.493359004613012,
+    "metrics": null
+  },
+  {
+    "question_id": "Q094",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "bm25",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH004",
+      "CH003",
+      "CH089",
+      "CH078",
+      "CH028"
+    ],
+    "latency_ms": 6.230457998753991,
+    "metrics": null
+  },
+  {
+    "question_id": "Q094",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "vector",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH004",
+      "CH099",
+      "CH020",
+      "CH012",
+      "CH087"
+    ],
+    "latency_ms": 10.33331000508042,
+    "metrics": null
+  },
+  {
+    "question_id": "Q094",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "hybrid",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH004",
+      "CH003",
+      "CH099",
+      "CH020",
+      "CH089"
+    ],
+    "latency_ms": 15.29320899862796,
+    "metrics": null
+  },
+  {
+    "question_id": "Q095",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "vector",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH011",
+      "CH015",
+      "CH063",
+      "CH093",
+      "CH048"
+    ],
+    "latency_ms": 10.04509799531661,
+    "metrics": null
+  },
+  {
+    "question_id": "Q095",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "hybrid",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH011",
+      "CH015",
+      "CH063",
+      "CH089",
+      "CH013"
+    ],
+    "latency_ms": 15.404578996822238,
+    "metrics": null
+  },
+  {
+    "question_id": "Q095",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "bm25",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH015",
+      "CH011",
+      "CH089",
+      "CH013",
+      "CH016"
+    ],
+    "latency_ms": 6.162369994854089,
+    "metrics": null
+  },
+  {
+    "question_id": "Q096",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "hybrid",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH021",
+      "CH089",
+      "CH023",
+      "CH028",
+      "CH045"
+    ],
+    "latency_ms": 15.429891005624086,
+    "metrics": null
+  },
+  {
+    "question_id": "Q096",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "bm25",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH089",
+      "CH028",
+      "CH021",
+      "CH016",
+      "CH022"
+    ],
+    "latency_ms": 4.650147995562293,
+    "metrics": null
+  },
+  {
+    "question_id": "Q096",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "vector",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH021",
+      "CH023",
+      "CH045",
+      "CH001",
+      "CH008"
+    ],
+    "latency_ms": 8.625608999864198,
+    "metrics": null
+  },
+  {
+    "question_id": "Q097",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "bm25",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH084",
+      "CH089",
+      "CH031",
+      "CH091",
+      "CH032"
+    ],
+    "latency_ms": 5.394548999902327,
+    "metrics": null
+  },
+  {
+    "question_id": "Q097",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "vector",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH031",
+      "CH010",
+      "CH004",
+      "CH008",
+      "CH027"
+    ],
+    "latency_ms": 9.509160001471173,
+    "metrics": null
+  },
+  {
+    "question_id": "Q097",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "hybrid",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH031",
+      "CH084",
+      "CH010",
+      "CH089",
+      "CH004"
+    ],
+    "latency_ms": 17.249795993848238,
+    "metrics": null
+  },
+  {
+    "question_id": "Q098",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "vector",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH041",
+      "CH086",
+      "CH083",
+      "CH044",
+      "CH054"
+    ],
+    "latency_ms": 10.137093006051145,
+    "metrics": null
+  },
+  {
+    "question_id": "Q098",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "hybrid",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH041",
+      "CH044",
+      "CH086",
+      "CH089",
+      "CH042"
+    ],
+    "latency_ms": 15.135309004108422,
+    "metrics": null
+  },
+  {
+    "question_id": "Q098",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "bm25",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH041",
+      "CH089",
+      "CH042",
+      "CH044",
+      "CH025"
+    ],
+    "latency_ms": 5.491706993780099,
+    "metrics": null
+  },
+  {
+    "question_id": "Q099",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "hybrid",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH051",
+      "CH052",
+      "CH059",
+      "CH081",
+      "CH089"
+    ],
+    "latency_ms": 14.872338993882295,
+    "metrics": null
+  },
+  {
+    "question_id": "Q099",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "bm25",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH052",
+      "CH051",
+      "CH089",
+      "CH054",
+      "CH059"
+    ],
+    "latency_ms": 5.117745000461582,
+    "metrics": null
+  },
+  {
+    "question_id": "Q099",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "vector",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH051",
+      "CH052",
+      "CH081",
+      "CH067",
+      "CH059"
+    ],
+    "latency_ms": 9.287433000281453,
+    "metrics": null
+  },
+  {
+    "question_id": "Q100",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "bm25",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH071",
+      "CH072",
+      "CH073",
+      "CH018",
+      "CH068"
+    ],
+    "latency_ms": 4.727653998997994,
+    "metrics": null
+  },
+  {
+    "question_id": "Q100",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "vector",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH071",
+      "CH072",
+      "CH076",
+      "CH046",
+      "CH073"
+    ],
+    "latency_ms": 8.45736899645999,
+    "metrics": null
+  },
+  {
+    "question_id": "Q100",
+    "question_type": "unanswerable",
+    "is_answerable": false,
+    "strategy": "hybrid",
+    "reference_document_ids": [],
+    "retrieved_document_ids": [
+      "CH071",
+      "CH072",
+      "CH073",
+      "CH076",
+      "CH018"
+    ],
+    "latency_ms": 21.83600499847671,
+    "metrics": null
+  }
+]

@@ -1,0 +1,388 @@
+{
+  "created_at": "2026-12-28T09:51:05.253282+00:00",
+  "dataset": "arcadia_rag_evaluation_dataset_100.json",
+  "version": "1.0.0",
+  "searches": 300,
+  "index": "arcadia_characters",
+  "elasticsearch": "9.6.0",
+  "model": "text-embedding-3-large",
+  "dimensions": 3072,
+  "embedding_usage": {
+    "new_queries": 99,
+    "input_tokens": 3548
+  },
+  "top_k": 5,
+  "num_candidates": 50,
+  "rank_window_size": 5,
+  "rank_constant": 60,
+  "bootstrap_samples": 2000,
+  "bootstrap_seed": 42,
+  "strategies": {
+    "bm25": {
+      "overall": {
+        "questions": 100,
+        "scored": 90,
+        "latency_ms": {
+          "mean": 7.476437909863307,
+          "median": 6.907359998876927,
+          "p95": 12.507439001637977
+        },
+        "metrics": {
+          "recall@5": 0.9962962962962963,
+          "precision@5": 0.3288888888888889,
+          "mrr@5": 0.9833333333333333,
+          "ndcg@5": 0.9847290875688018
+        },
+        "ci95": {
+          "recall@5": [
+            0.9888888888888889,
+            1.0
+          ],
+          "precision@5": [
+            0.3022222222222223,
+            0.3577777777777778
+          ],
+          "mrr@5": [
+            0.9611111111111111,
+            1.0
+          ],
+          "ndcg@5": [
+            0.9687062144366771,
+            0.9970314291164198
+          ]
+        }
+      },
+      "by_type": {
+        "compound": {
+          "questions": 10,
+          "scored": 10,
+          "latency_ms": {
+            "mean": 6.011410998326028,
+            "median": 6.087362999096513,
+            "p95": 6.601643995963968
+          },
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.38,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0
+          }
+        },
+        "multi_hop": {
+          "questions": 20,
+          "scored": 20,
+          "latency_ms": {
+            "mean": 6.691057951320545,
+            "median": 6.542332001117757,
+            "p95": 7.541627004684415
+          },
+          "metrics": {
+            "recall@5": 0.9833333333333333,
+            "precision@5": 0.49,
+            "mrr@5": 1.0,
+            "ndcg@5": 0.9866414310238896
+          }
+        },
+        "organization_region": {
+          "questions": 15,
+          "scored": 15,
+          "latency_ms": {
+            "mean": 7.412058800885764,
+            "median": 7.471509001334198,
+            "p95": 9.032513000420295
+          },
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0
+          }
+        },
+        "relationship": {
+          "questions": 20,
+          "scored": 20,
+          "latency_ms": {
+            "mean": 6.954122250317596,
+            "median": 6.907359998876927,
+            "p95": 8.14746900141472
+          },
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0
+          }
+        },
+        "single_character": {
+          "questions": 25,
+          "scored": 25,
+          "latency_ms": {
+            "mean": 9.914945959462784,
+            "median": 9.447010001167655,
+            "p95": 13.892766997742001
+          },
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr@5": 0.94,
+            "ndcg@5": 0.9557115704285749
+          }
+        },
+        "unanswerable": {
+          "questions": 10,
+          "scored": 0,
+          "latency_ms": {
+            "mean": 5.557154597045155,
+            "median": 5.443127996841213,
+            "p95": 6.776167996576987
+          },
+          "metrics": null
+        }
+      }
+    },
+    "vector": {
+      "overall": {
+        "questions": 100,
+        "scored": 90,
+        "latency_ms": {
+          "mean": 13.086886810488068,
+          "median": 12.284385997190839,
+          "p95": 18.32363600260578
+        },
+        "metrics": {
+          "recall@5": 0.9888888888888889,
+          "precision@5": 0.3244444444444445,
+          "mrr@5": 0.9638888888888889,
+          "ndcg@5": 0.9607368425447109
+        },
+        "ci95": {
+          "recall@5": [
+            0.9740740740740741,
+            1.0
+          ],
+          "precision@5": [
+            0.2977777777777778,
+            0.35111111111111115
+          ],
+          "mrr@5": [
+            0.9333333333333333,
+            0.9888888888888889
+          ],
+          "ndcg@5": [
+            0.9360787894790884,
+            0.9832377022939479
+          ]
+        }
+      },
+      "by_type": {
+        "compound": {
+          "questions": 10,
+          "scored": 10,
+          "latency_ms": {
+            "mean": 11.72301150218118,
+            "median": 11.789149000833277,
+            "p95": 13.397274000453763
+          },
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.38,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0
+          }
+        },
+        "multi_hop": {
+          "questions": 20,
+          "scored": 20,
+          "latency_ms": {
+            "mean": 11.211790250308695,
+            "median": 11.179905501194298,
+            "p95": 12.374589998216834
+          },
+          "metrics": {
+            "recall@5": 0.95,
+            "precision@5": 0.47000000000000003,
+            "mrr@5": 1.0,
+            "ndcg@5": 0.9480634856972555
+          }
+        },
+        "organization_region": {
+          "questions": 15,
+          "scored": 15,
+          "latency_ms": {
+            "mean": 12.700693666314086,
+            "median": 12.870246995589696,
+            "p95": 14.442052000958938
+          },
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr@5": 0.85,
+            "ndcg@5": 0.888231054585851
+          }
+        },
+        "relationship": {
+          "questions": 20,
+          "scored": 20,
+          "latency_ms": {
+            "mean": 12.949375150128617,
+            "median": 12.379015497572254,
+            "p95": 15.030348004074767
+          },
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "mrr@5": 1.0,
+            "ndcg@5": 0.9959860394574094
+          }
+        },
+        "single_character": {
+          "questions": 25,
+          "scored": 25,
+          "latency_ms": {
+            "mean": 16.746434720698744,
+            "median": 14.7827570035588,
+            "p95": 26.371437998022884
+          },
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr@5": 0.96,
+            "ndcg@5": 0.9704743802857166
+          }
+        },
+        "unanswerable": {
+          "questions": 10,
+          "scored": 0,
+          "latency_ms": {
+            "mean": 9.906398500606883,
+            "median": 9.992126495490083,
+            "p95": 12.236399001267273
+          },
+          "metrics": null
+        }
+      }
+    },
+    "hybrid": {
+      "overall": {
+        "questions": 100,
+        "scored": 90,
+        "latency_ms": {
+          "mean": 21.080935280624544,
+          "median": 19.598592502006795,
+          "p95": 36.2913149947417
+        },
+        "metrics": {
+          "recall@5": 0.9962962962962963,
+          "precision@5": 0.3288888888888889,
+          "mrr@5": 0.9944444444444445,
+          "ndcg@5": 0.9929306486005472
+        },
+        "ci95": {
+          "recall@5": [
+            0.9888888888888889,
+            1.0
+          ],
+          "precision@5": [
+            0.3022222222222223,
+            0.3577777777777778
+          ],
+          "mrr@5": [
+            0.9833333333333333,
+            1.0
+          ],
+          "ndcg@5": [
+            0.9817605166852218,
+            1.0
+          ]
+        }
+      },
+      "by_type": {
+        "compound": {
+          "questions": 10,
+          "scored": 10,
+          "latency_ms": {
+            "mean": 17.093306300375843,
+            "median": 16.322937000950333,
+            "p95": 20.76547400065465
+          },
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.38,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0
+          }
+        },
+        "multi_hop": {
+          "questions": 20,
+          "scored": 20,
+          "latency_ms": {
+            "mean": 19.203344450943405,
+            "median": 18.003152996243443,
+            "p95": 19.75226200738689
+          },
+          "metrics": {
+            "recall@5": 0.9833333333333333,
+            "precision@5": 0.49,
+            "mrr@5": 1.0,
+            "ndcg@5": 0.9866414310238896
+          }
+        },
+        "organization_region": {
+          "questions": 15,
+          "scored": 15,
+          "latency_ms": {
+            "mean": 20.181935200525913,
+            "median": 20.186730005661957,
+            "p95": 23.00782700331183
+          },
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr@5": 0.9666666666666667,
+            "ndcg@5": 0.9753953169047638
+          }
+        },
+        "relationship": {
+          "questions": 20,
+          "scored": 20,
+          "latency_ms": {
+            "mean": 19.92727885117347,
+            "median": 19.598592502006795,
+            "p95": 22.90298200387042
+          },
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.4,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0
+          }
+        },
+        "single_character": {
+          "questions": 25,
+          "scored": 25,
+          "latency_ms": {
+            "mean": 27.438064800517168,
+            "median": 24.49543499824358,
+            "p95": 42.36217500147177
+          },
+          "metrics": {
+            "recall@5": 1.0,
+            "precision@5": 0.2,
+            "mrr@5": 1.0,
+            "ndcg@5": 1.0
+          }
+        },
+        "unanswerable": {
+          "questions": 10,
+          "scored": 0,
+          "latency_ms": {
+            "mean": 16.586735099554062,
+            "median": 15.417235001223162,
+            "p95": 21.83600499847671
+          },
+          "metrics": null
+        }
+      }
+    }
+  }
+}
