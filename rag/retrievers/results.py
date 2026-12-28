@@ -20,3 +20,9 @@ class SearchResult:
     top_k: int
     latency_ms: float
     documents: list[SearchHit]
+
+
+@dataclass
+class HybridHit(SearchHit):
+    bm25_rank: int | None
+    vector_rank: int | None

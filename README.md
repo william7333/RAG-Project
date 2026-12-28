@@ -285,6 +285,26 @@ Q001에서 아린은 Vector 1위, BM25 2위였습니다. [검색 순위 분석](
 - Reciprocal Rank Fusion(RRF)을 활용한 검색 결과 통합
 - 키워드 기반 검색과 의미 기반 검색의 상호 보완 효과 분석
 
+Elasticsearch를 실행하고 프로젝트 루트에서 아래 명령을 사용합니다. Vector 검색과 질문 임베딩 캐시를 공유하므로 캐시가 없는 질문에만 OpenAI API 비용이 발생합니다.
+
+```bash
+.venv/bin/python -m scripts.search_hybrid "아린의 직업과 대표적인 전투 능력은 무엇인가?"
+.venv/bin/python -m scripts.search_hybrid "아린의 직업과 대표적인 전투 능력은 무엇인가?" --top-k 5 --rank-window-size 10 --rank-constant 60 --num-candidates 50 --json
+```
+
+[Hybrid 검색 모듈](rag/retrievers/hybrid.py)은 두 전략을 순차 실행한 뒤 Python에서 문서 ID별로 각 목록의 `1 / (순위 상수 + 순위)`를 더합니다. 순위는 1부터 시작하고, 목록에 없는 문서의 기여도는 0입니다. 동점이면 캐릭터 ID 오름차순으로 정렬합니다.
+
+| 옵션 | 기본값 | 의미 |
+|---|---:|---|
+| `--top-k` | 5 | 통합 후 반환할 최대 문서 수 |
+| `--rank-window-size` | Top-K와 동일 | 각 전략에서 합산할 상위 문서 수. Top-K 이상 |
+| `--rank-constant` | 60 | RRF 순위 상수. 클수록 상위 순위 간 점수 차이가 작아짐 |
+| `--num-candidates` | 50 | 샤드당 HNSW 후보 수. 각 전략에서 합산할 문서 수 이상 |
+
+기본 설정의 Q001에서 아린은 BM25 2위, Vector 1위로 `1/62 + 1/61 ≈ 0.032522`를 얻어 통합 1위였습니다. BM25 1위 바스코는 Vector 상위 5건에 없어 `1/61 ≈ 0.016393`으로 통합 3위였습니다. 후보 범위를 바꾸면 순위도 달라질 수 있습니다.
+
+JSON의 `score`는 RRF 점수이며 `bm25_rank`와 `vector_rank`는 각 후보 목록에서의 순위입니다. 해당 목록에 없으면 `null`입니다. `latency_ms`는 두 Elasticsearch 요청의 왕복 시간과 순위 통합 시간을 합산하며 질문 임베딩과 캐시 조회 시간은 제외합니다.
+
 ### 검색 전략 비교 실험
 
 | 실험 | 검색 방식 | 검색 알고리즘 |
